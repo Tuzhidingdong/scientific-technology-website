@@ -1,0 +1,57 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { services } from "@/data/services";
+---
+<BaseLayout title="Computational Research Services" description="DFT, AIMD, enhanced sampling, machine-learning interatomic potentials, and data-driven materials research services from Aequo.">
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Research services</span></div>
+      <div class="page-hero-grid">
+        <div>
+          <div class="hero-eyebrow"><span class="eyebrow-dot"></span> COMPUTATIONAL RESEARCH</div>
+          <h1>From a scientific question<br/>to a <em>computational answer.</em></h1>
+        </div>
+        <p>Research-oriented computational support spanning first-principles calculations, atomistic dynamics, machine-learning potentials, and data-driven materials analysis.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="METHODS & CAPABILITIES" title="A connected set of <em>computational methods.</em>" text="The appropriate method depends on the scientific question, system size, timescale, available evidence, and required level of theory. Project scope and feasibility are assessed before work begins." />
+      <div class="service-catalogue">
+        {services.map((service) => (
+          <article class="service-detail">
+            <div class="service-detail-number">{service.number}</div>
+            <div class="service-detail-main">
+              <span class="eyebrow-small">{service.eyebrow}</span>
+              <h3>{service.title}</h3>
+              <p>{service.summary}</p>
+              <div class="detail-two-col service-detail-lists">
+                <div><strong>Methods</strong><ul>{service.methods.map((method) => <li>{method}</li>)}</ul></div>
+                <div><strong>Potential deliverables</strong><ul>{service.deliverables.map((item) => <li>{item}</li>)}</ul></div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section-process">
+    <div class="container">
+      <SectionHeading eyebrow="HOW COLLABORATION WORKS" title="A clear path from scope to <em>deliverables.</em>" text="Every project starts with scientific scoping. The final methods, computational settings, deliverables, and timeline are agreed for the specific research question." />
+      <div class="process-grid">
+        <div><span>01</span><h3>Scope</h3><p>Discuss the scientific question, system, existing data, and intended research outcome.</p></div>
+        <div><span>02</span><h3>Design</h3><p>Assess feasibility and propose models, methods, validation checks, and a project plan.</p></div>
+        <div><span>03</span><h3>Compute</h3><p>Build and run the agreed calculations or machine-learning workflow with documented settings.</p></div>
+        <div><span>04</span><h3>Interpret</h3><p>Analyse results, document limitations, and prepare figures and technical deliverables.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="dark-cta">
+    <div class="container dark-cta-inner">
+      <div><span class="section-kicker section-kicker--light">START WITH THE SCIENCE</span><h2>Let's scope your<br/>research question.</h2><p>Share the system, the question, and what you need to understand.</p></div>
+      <a class="button button-outline-light" href="/contact/">Discuss a project <span>↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

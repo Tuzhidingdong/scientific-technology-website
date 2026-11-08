@@ -1,0 +1,21 @@
+---
+import type { Product } from "@/data/products";
+interface Props { product: Product; }
+const { product } = Astro.props;
+const statusClass = product.status === "Open-source" ? "status--open" : product.status === "Preview" ? "status--preview" : "status--progress";
+---
+<article class="product-card">
+  <div class="product-card-top">
+    <span class="product-number">{product.number}</span>
+    <span class:list={["status-pill", statusClass]}>{product.status}</span>
+  </div>
+  <div class="product-card-content">
+    <span class="eyebrow-small">{product.category}</span>
+    <h3><a href={`/products/${product.slug}/`}>{product.name}<span aria-hidden="true"> ↗</span></a></h3>
+    <p>{product.summary}</p>
+  </div>
+  <div class="product-card-bottom">
+    <div class="tag-list">{product.stack.slice(0, 3).map((tag) => <span>{tag}</span>)}</div>
+    <a class="text-link" href={`/products/${product.slug}/`}>Explore product <span aria-hidden="true">→</span></a>
+  </div>
+</article>

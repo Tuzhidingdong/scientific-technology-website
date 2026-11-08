@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ProductCard from "@/components/ProductCard.astro";
+import { products } from "@/data/products";
+---
+<BaseLayout title="Scientific AI Products" description="Explore Aequo research Agent Skills, scientific software, and automation workflows for chemistry and materials science.">
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Products</span></div>
+      <div class="page-hero-grid">
+        <div>
+          <div class="hero-eyebrow"><span class="eyebrow-dot"></span> AEQUO PRODUCT COLLECTION</div>
+          <h1>Tools that move<br/><em>research forward.</em></h1>
+        </div>
+        <p>Purpose-built Agent Skills, scientific software, and research automation workflows. Each product is designed around a defined research task, transparent inputs, and usable outputs.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section-products-page">
+    <div class="container">
+      <SectionHeading eyebrow="THE PRODUCT COLLECTION" title="Scientific work, made <em>more coherent.</em>" text="The catalogue will grow as additional Aequo tools complete validation and packaging. Availability is shown on each product." />
+      <div class="product-grid product-grid--catalogue">
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+      <div class="catalogue-note">
+        <span class="note-mark">i</span>
+        <p>Some workflows are currently offered as previews while packaging and validation progress. No purchase price or licence terms are implied until they are explicitly published.</p>
+      </div>
+    </div>
+  </section>
+  <section class="dark-cta">
+    <div class="container dark-cta-inner">
+      <div><span class="section-kicker section-kicker--light">LOOKING FOR A SPECIFIC WORKFLOW?</span><h2>Tell us what slows<br/>your research down.</h2></div>
+      <a class="button button-outline-light" href="/contact/">Discuss a tool or workflow <span>↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

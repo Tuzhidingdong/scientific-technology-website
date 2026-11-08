@@ -1,0 +1,15 @@
+---
+import type { ResearchService } from "@/data/services";
+interface Props { service: ResearchService; }
+const { service } = Astro.props;
+---
+<article class="service-card">
+  <div class="service-number">{service.number}</div>
+  <div class="service-body">
+    <span class="eyebrow-small">{service.eyebrow}</span>
+    <h3>{service.title}</h3>
+    <p>{service.summary}</p>
+    <div class="tag-list">{service.methods.slice(0, 3).map((method) => <span>{method}</span>)}</div>
+  </div>
+  <a class="round-arrow" href="/services/" aria-label={`Learn about ${service.title}`}>↗</a>
+</article>

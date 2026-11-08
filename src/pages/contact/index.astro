@@ -1,0 +1,43 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site } from "@/config/site";
+---
+<BaseLayout title="Contact & Research Collaboration" description="Contact Aequo about scientific AI products, computational research, machine-learning workflows, and research collaboration.">
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Contact</span></div>
+      <div class="page-hero-grid">
+        <div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> CONTACT / COLLABORATION</div><h1>Start with the<br/><em>research question.</em></h1></div>
+        <p>Tell us what you are working on, what you want to understand, or which workflow could make your research more effective.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section contact-section" id="inquiry">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <span class="eyebrow-small">PROJECT & PRODUCT ENQUIRIES</span>
+        <h2>Let's find the right<br/><em>way forward.</em></h2>
+        <p>For computational projects, a short description of the system, research question, available data, and intended outcome is a useful starting point.</p>
+        <div class="contact-options">
+          <div><span class="contact-icon">01</span><div><strong>Computational research</strong><small>DFT · AIMD · MLIP · Materials ML</small></div></div>
+          <div><span class="contact-icon">02</span><div><strong>Scientific AI products</strong><small>Skills · Software · Research workflows</small></div></div>
+          <div><span class="contact-icon">03</span><div><strong>Research collaboration</strong><small>Methods development · Workflow integration</small></div></div>
+        </div>
+      </div>
+      <div class="contact-form-panel">
+        {site.contact.formUrl ? (
+          <iframe src={site.contact.formUrl} title="Aequo project enquiry form" loading="lazy" class="tally-frame"></iframe>
+        ) : (
+          <div class="form-placeholder">
+            <div class="form-placeholder-mark">一</div>
+            <span class="eyebrow-small">ENQUIRY PORTAL</span>
+            <h3>Project enquiries are being set up.</h3>
+            <p>The hosted enquiry form will appear here once its URL has been added to the site configuration.</p>
+            <div class="setup-hint"><strong>Launch configuration</strong><code>src/config/site.ts</code><span>Set <code>contact.formUrl</code> to the published Tally form URL.</span></div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+  <section class="section contact-note-section"><div class="container contact-note"><span>PRIVACY NOTE</span><p>Please do not send unpublished manuscripts, confidential datasets, credentials, or institution-restricted materials through an unconfigured or public channel. A secure transfer method can be agreed when the project scope is discussed.</p></div></section>
+</BaseLayout>

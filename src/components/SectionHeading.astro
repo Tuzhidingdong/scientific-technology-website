@@ -1,0 +1,19 @@
+---
+interface Props {
+  index?: string;
+  eyebrow: string;
+  title: string;
+  text?: string;
+  align?: "left" | "center";
+  tone?: "dark" | "light";
+}
+const { index, eyebrow, title, text, align = "left", tone = "dark" } = Astro.props;
+---
+<div class:list={["section-heading", `section-heading--${align}`, `section-heading--${tone}`]}>
+  <div class="section-kicker">
+    {index && <span class="section-index">{index}</span>}
+    <span>{eyebrow}</span>
+  </div>
+  <h2 set:html={title}></h2>
+  {text && <p>{text}</p>}
+</div>

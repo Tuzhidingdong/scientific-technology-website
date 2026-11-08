@@ -1,0 +1,64 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { products, getProduct } from "@/data/products";
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug } }));
+}
+
+const product = getProduct(Astro.params.slug ?? "");
+if (!product) throw new Error("Product not found");
+const statusClass = product.status === "Open-source" ? "status--open" : product.status === "Preview" ? "status--preview" : "status--progress";
+---
+<BaseLayout title={product.name} description={product.summary}>
+  <section class="page-hero page-hero--detail">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/products/">Products</a><span>/</span><span>{product.name}</span></div>
+      <div class="detail-hero-grid">
+        <div>
+          <div class="hero-eyebrow"><span class="eyebrow-dot"></span> {product.category.toUpperCase()}</div>
+          <div class="detail-number">AEQUO PRODUCT / {product.number}</div>
+          <h1>{product.name}</h1>
+          <p class="detail-lede">{product.summary}</p>
+          <div class="detail-status-row"><span class:list={["status-pill", statusClass]}>{product.status}</span><span class="detail-audience">{product.audience}</span></div>
+        </div>
+        <div class="detail-visual">
+          <div class="detail-visual-grid"></div>
+          <div class="detail-visual-orbit orbit-one"></div>
+          <div class="detail-visual-orbit orbit-two"></div>
+          <div class="detail-visual-core">A<span>Q</span></div>
+          <div class="detail-visual-label">RESEARCH WORKFLOW<br/>/{product.number}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section detail-content">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        <div class="section-kicker"><span>OVERVIEW</span></div>
+        <h2>Designed around the <em>research task.</em></h2>
+        <p class="detail-description">{product.description}</p>
+        <div class="detail-block">
+          <h3>Core capabilities</h3>
+          <ul class="check-list">{product.capabilities.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div class="detail-two-col">
+          <div class="detail-block"><h3>Typical inputs</h3><ul>{product.inputs.map((item) => <li>{item}</li>)}</ul></div>
+          <div class="detail-block"><h3>Research outputs</h3><ul>{product.outputs.map((item) => <li>{item}</li>)}</ul></div>
+        </div>
+        <div class="detail-block"><h3>Technology</h3><div class="tag-list tag-list--large">{product.stack.map((tag) => <span>{tag}</span>)}</div></div>
+      </div>
+      <aside class="detail-aside">
+        <span class="eyebrow-small">AVAILABILITY</span>
+        <h3>{product.status}</h3>
+        <p>{product.availability}</p>
+        <a class="button button-primary button-full" href="/contact/">Enquire about this product <span>↗</span></a>
+        {product.repository && <a class="text-link detail-repo" href={product.repository} target="_blank" rel="noreferrer">{product.repositoryLabel ?? "View project"} <span>↗</span></a>}
+        <div class="aside-rule"></div>
+        <span class="eyebrow-small">NEED A RELATED SOLUTION?</span>
+        <p>We can discuss adapting a workflow to your research environment or combining tools with a computational project.</p>
+        <a class="text-link" href="/services/">Explore research services <span>→</span></a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

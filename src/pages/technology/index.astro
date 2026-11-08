@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+---
+<BaseLayout title="Technology & Methodology" description="Explore Aequo's approach to scientific automation, reproducible computational workflows, evidence-aware data systems, and machine-learning research.">
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Technology</span></div>
+      <div class="page-hero-grid">
+        <div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> TECHNOLOGY & METHODOLOGY</div><h1>Engineering the work<br/>behind <em>discovery.</em></h1></div>
+        <p>We build research tools around the realities of scientific work: complex source material, computational constraints, evidence quality, and the need to reproduce and inspect results.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container technology-principles">
+      <SectionHeading eyebrow="OUR ENGINEERING PRINCIPLES" title="Automation should make research <em>more rigorous.</em>" text="A useful workflow does not hide uncertainty or replace scientific judgement. It reduces repetitive work while keeping methods, decisions, and outputs inspectable." />
+      <div class="principle-grid">
+        <article><span>01 / DATA</span><h3>Preserve the source</h3><p>Keep original research files distinguishable from derived data, extracted text, and downstream outputs.</p></article>
+        <article><span>02 / EVIDENCE</span><h3>Keep claims traceable</h3><p>Connect extracted values and scientific statements to their available source evidence and context.</p></article>
+        <article><span>03 / COMPUTE</span><h3>Make workflows explicit</h3><p>Use structured inputs, documented settings, deterministic processing, and bounded computational tasks.</p></article>
+        <article><span>04 / REVIEW</span><h3>Keep researchers in control</h3><p>Use explicit review points for scope, scientific interpretation, exclusions, and decisions that require expertise.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section section-technology">
+    <div class="container technology-grid technology-grid--reverse">
+      <div class="technology-visual"><img src="/images/research-interface.svg" alt="Scientific workflow illustration" loading="lazy" /><div class="technology-caption"><span>METHOD / DATA / EVIDENCE</span><span>AEQUO / 03</span></div></div>
+      <div class="technology-copy">
+        <div class="section-kicker"><span class="section-index">01</span><span>INTEGRATED RESEARCH WORKFLOWS</span></div>
+        <h2>Connect tools across the <em>research lifecycle.</em></h2>
+        <p>From literature preparation and result extraction to simulation analysis and manuscript development, Aequo's product direction is to connect specialised tools without hiding their boundaries.</p>
+        <div class="capability-lines"><div><span>01</span> Literature and source preparation</div><div><span>02</span> Structured data and model workflows</div><div><span>03</span> Computational analysis and reporting</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-stack">
+    <div class="container">
+      <SectionHeading eyebrow="SELECTED TECHNOLOGY ECOSYSTEM" title="Built around tools researchers <em>already use.</em>" text="The exact software stack is selected for each project; these are examples from the current development and research toolkit." />
+      <div class="stack-wall">
+        {["CP2K","VASP","ORCA","ASE","pymatgen","PLUMED","MACE","LAMMPS","Python","MDAnalysis","NumPy","SciPy","GNN","Matplotlib","OpenCode","Agent Skills"].map((name) => <span>{name}</span>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

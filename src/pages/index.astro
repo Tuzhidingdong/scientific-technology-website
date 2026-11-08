@@ -1,0 +1,128 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ProductCard from "@/components/ProductCard.astro";
+import ServiceCard from "@/components/ServiceCard.astro";
+import { products } from "@/data/products";
+import { services } from "@/data/services";
+import { site } from "@/config/site";
+const featuredProducts = products.filter((product) => product.featured);
+---
+<BaseLayout
+  title="Scientific AI Products & Computational Research"
+  description="Aequo (一合) develops scientific AI products and delivers computational research services for chemistry, materials science, and environmental research."
+>
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> 一合 · AEQUO / RESEARCH TECHNOLOGY</div>
+        <h1>Tools for research.<br /><em>Computation</em> for discovery.</h1>
+        <p class="hero-lede">Scientific AI products and advanced computational research for chemistry, materials, and environmental science.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/products/">Explore products <span>↗</span></a>
+          <a class="button button-quiet" href="/services/">Research services <span>→</span></a>
+        </div>
+        <div class="hero-proof">
+          <span class="proof-label">BUILT AROUND</span>
+          <div class="proof-tags">
+            <span>Scientific AI</span><span>First-principles</span><span>Machine learning</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual-wrap">
+        <div class="hero-visual-frame">
+          <img src="/images/hero-network.svg" alt="Original scientific visualisation of an atomistic interface, molecular coordination network, and computational data" />
+          <div class="visual-label visual-label--top"><span class="visual-live"></span> ATOMISTIC MODELLING / 01</div>
+          <div class="visual-label visual-label--bottom">STRUCTURE · DYNAMICS · ENERGY</div>
+          <div class="visual-index">AEQ—001</div>
+        </div>
+        <div class="hero-side-note">RESEARCH<br/>IN MOTION</div>
+      </div>
+    </div>
+    <div class="hero-bottom-line">
+      <div class="container hero-bottom-inner">
+        <span>INDEPENDENT RESEARCH TECHNOLOGY</span>
+        <span>SCIENTIFIC SOFTWARE <i>·</i> COMPUTATIONAL MODELLING <i>·</i> AI WORKFLOWS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-strip">
+    <div class="container intro-grid">
+      <p class="intro-lead">A more connected way to do scientific work.</p>
+      <p class="intro-text">Aequo brings together purpose-built research tools, structured scientific workflows, and atomistic modelling to help researchers move from complex data to clearer scientific insight.</p>
+    </div>
+  </section>
+
+  <section class="section section-products" id="products">
+    <div class="container">
+      <SectionHeading index="01" eyebrow="SCIENTIFIC AI PRODUCTS" title="Research tools, <em>engineered</em> for real work." text="Agent Skills, scientific software, and integrated workflows designed around the practical demands of research." />
+      <div class="product-grid">
+        {featuredProducts.map((product) => <ProductCard product={product} />)}
+      </div>
+      <div class="section-bottom-link">
+        <span>Explore the Aequo product collection</span>
+        <a class="text-link" href="/products/">View all products <span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-services">
+    <div class="container">
+      <div class="services-intro">
+        <SectionHeading index="02" eyebrow="COMPUTATIONAL RESEARCH SERVICES" title="From atomic models to <em>research insight.</em>" text="Method-driven computational support for research questions that benefit from atomistic simulation, data-driven modelling, and mechanistic analysis." />
+        <a class="button button-dark" href="/services/">Explore research services <span>↗</span></a>
+      </div>
+      <div class="service-list">
+        {services.slice(0, 4).map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-technology">
+    <div class="container technology-grid">
+      <div class="technology-visual">
+        <img src="/images/research-interface.svg" alt="Custom scientific illustration combining an interface structure, energy profile, and data analysis" loading="lazy" />
+        <div class="technology-caption"><span>COMPUTATIONAL WORKFLOW</span><span>AEQUO / 02</span></div>
+      </div>
+      <div class="technology-copy">
+        <div class="section-kicker"><span class="section-index">03</span><span>METHODS & TECHNOLOGY</span></div>
+        <h2>Built on scientific methods.<br/><em>Designed for reproducibility.</em></h2>
+        <p>Useful research automation is more than a prompt. It requires well-defined inputs, deterministic processing, traceable evidence, explicit review points, and outputs that researchers can inspect and reuse.</p>
+        <div class="capability-lines">
+          <div><span>01</span> Evidence-aware data workflows</div>
+          <div><span>02</span> First-principles and molecular simulation</div>
+          <div><span>03</span> Machine-learning research pipelines</div>
+        </div>
+        <a class="text-link" href="/technology/">Explore our approach <span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="research-band">
+    <div class="container research-band-inner">
+      <div>
+        <div class="section-kicker section-kicker--light"><span class="section-index">04</span><span>RESEARCH DOMAINS</span></div>
+        <h2>Focused on complex<br/><em>chemical systems.</em></h2>
+      </div>
+      <div class="domain-grid">
+        <div><span>01</span><strong>Electrochemical interfaces</strong><small>Ion solvation · Interphases · Aqueous batteries</small></div>
+        <div><span>02</span><strong>Reaction and surface chemistry</strong><small>Catalysis · Adsorption · Energy landscapes</small></div>
+        <div><span>03</span><strong>Environmental chemistry</strong><small>Transformation pathways · Interface processes</small></div>
+        <div><span>04</span><strong>Materials informatics</strong><small>Data extraction · ML models · Screening</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cta">
+    <div class="container cta-panel">
+      <div class="cta-decoration" aria-hidden="true">一</div>
+      <div class="cta-copy">
+        <div class="section-kicker"><span>LET'S WORK ON WHAT'S NEXT</span></div>
+        <h2>Have a research challenge<br/>worth <em>solving?</em></h2>
+        <p>Explore a research tool, discuss a computational project, or enquire about a workflow for your group.</p>
+      </div>
+      <a class="button button-primary" href="/contact/">Start a conversation <span>↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

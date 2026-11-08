@@ -1,0 +1,60 @@
+---
+import "../styles/global.css";
+import { site } from "@/config/site";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  eyebrow?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title = "Scientific AI Products & Computational Research",
+  description = site.description,
+  noIndex = false,
+} = Astro.props;
+
+const pageTitle = title === "Aequo" ? title : `${title} — ${site.name}`;
+const canonical = site.url ? new URL(Astro.url.pathname, site.url).toString() : undefined;
+const ogImage = site.url ? new URL(site.defaultOgImage, site.url).toString() : site.defaultOgImage;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101c2c" />
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{pageTitle}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: site.name,
+      alternateName: site.nameZh,
+      description: site.description,
+      url: site.url || undefined,
+      sameAs: [site.social.github],
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

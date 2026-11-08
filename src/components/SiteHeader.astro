@@ -1,0 +1,46 @@
+---
+import BrandMark from "@/components/BrandMark.astro";
+import { site } from "@/config/site";
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <BrandMark />
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {site.navigation.map((item) => (
+        <a class:list={["nav-link", currentPath.startsWith(item.href) && "is-active"]} href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+    <a class="header-cta" href="/contact/">
+      Start a conversation
+      <span aria-hidden="true">↗</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
+    {site.navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href="/contact/">Start a conversation ↗</a>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const mobileNav = document.querySelector<HTMLElement>("#mobile-navigation");
+  toggle?.addEventListener("click", () => {
+    if (!mobileNav) return;
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+    mobileNav.hidden = isOpen;
+    document.body.classList.toggle("menu-open", !isOpen);
+  });
+  mobileNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileNav.hidden = true;
+      toggle?.setAttribute("aria-expanded", "false");
+      toggle?.setAttribute("aria-label", "Open navigation");
+      document.body.classList.remove("menu-open");
+    });
+  });
+</script>

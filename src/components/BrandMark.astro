@@ -1,0 +1,21 @@
+---
+interface Props {
+  compact?: boolean;
+  light?: boolean;
+}
+const { compact = false, light = false } = Astro.props;
+---
+<a class:list={["brand", compact && "brand--compact", light && "brand--light"]} href="/" aria-label="Aequo — 一合 home">
+  <span class="brand-symbol" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none">
+      <path d="M8 14.5 24 5l16 9.5v19L24 43 8 33.5v-19Z" stroke="currentColor" stroke-width="1.6"/>
+      <path d="m8.8 14.8 15.2 9 15.2-9M24 24v18.2" stroke="currentColor" stroke-width="1.5"/>
+      <path d="m15 10.4 18 10.7M33 10.4 15 21.1" stroke="currentColor" stroke-width="1.1" opacity=".62"/>
+      <circle cx="24" cy="24" r="3.2" fill="currentColor"/>
+    </svg>
+  </span>
+  <span class="brand-wordmark">
+    <span class="brand-name">AEQUO</span>
+    {!compact && <span class="brand-sub">一合 · RESEARCH TECHNOLOGY</span>}
+  </span>
+</a>
