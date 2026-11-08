@@ -13,7 +13,7 @@ const switchPath = isZh ? (currentPath.replace(/^\/zh(?=\/|$)/, "") || "/") : `/
     <BrandMark />
     <nav class="desktop-nav" aria-label={isZh ? "主导航" : "Main navigation"}>
       {t.nav.map((item) => (
-        <a class:list={["nav-link", currentPath.startsWith(item.href) && item.href !== "/zh/" && "is-active", currentPath === item.href && "is-active"]} href={item.href}>{item.label}</a>
+        <a class:list={["nav-link", (currentPath.startsWith(item.href) || currentPath === item.href) && "is-active"]} href={item.href}>{item.label}</a>
       ))}
     </nav>
     <div class="header-actions">
