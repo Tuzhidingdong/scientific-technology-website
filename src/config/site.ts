@@ -11,9 +11,10 @@ export const site = {
   locale: "en",
   defaultOgImage: "/images/hero-network.svg",
   contact: {
-    // Add a dedicated business email before public launch.
-    email: "",
-    // Add a Tally or equivalent hosted form URL before enabling the enquiry form.
+    // Public business address. Cloudflare Email Routing forwards inbound mail to the configured mailbox.
+    // Outbound send-as for this address is a separate email-provider configuration.
+    email: "info@aequoai.com",
+    // Optional hosted enquiry form; intentionally blank until one is published.
     formUrl: "",
   },
   social: {

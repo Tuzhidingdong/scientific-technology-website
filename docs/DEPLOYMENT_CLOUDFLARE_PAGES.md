@@ -118,3 +118,14 @@ The contact pages are bilingual, but the hosted form endpoint is intentionally n
 - 若域名用于邮箱，必须保留现有 MX、SPF、DKIM 和 DMARC 记录。
 - 在安全文件传输流程建立之前，联系表单应提醒访客不要上传未发表或保密材料。
 - 产品成熟度和许可证描述必须与各仓库实际情况一致。
+
+
+## Business email / 商务邮箱
+
+The public contact address is `info@aequoai.com`. A Cloudflare Email Routing rule is active and forwards inbound mail for this exact address to the destination mailbox configured by the owner. The catch-all Drop rule is not enabled, so this documentation does not imply that arbitrary addresses at the domain are delivered.
+
+网站公开联系邮箱为 `info@aequoai.com`。该地址的 Cloudflare Email Routing 专属转发规则已启用，会将发给这个地址的邮件转发至账户所有者配置的目标邮箱。Catch-all Drop 规则未启用，因此不代表域名下任意邮箱地址都能收信。
+
+Cloudflare Email Routing handles inbound forwarding only. It does not, by itself, configure a mailbox or authenticated outbound sending as `info@aequoai.com`. Configure a separate sending provider before using the address for outbound business correspondence or automated replies.
+
+Cloudflare Email Routing 仅负责入站转发，本身不会创建可登录邮箱，也不会自动配置以 `info@aequoai.com` 身份认证发信的能力。需要以该地址对外发送商务邮件或自动回复时，应另行配置邮件发送服务。

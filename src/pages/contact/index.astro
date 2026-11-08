@@ -30,14 +30,20 @@ import { site } from "@/config/site";
         ) : (
           <div class="form-placeholder">
             <div class="form-placeholder-mark">一</div>
-            <span class="eyebrow-small">ENQUIRY PORTAL</span>
-            <h3>Project enquiries are being set up.</h3>
-            <p>The hosted enquiry form will appear here once its URL has been added to the site configuration.</p>
-            <div class="setup-hint"><strong>Launch configuration</strong><code>src/config/site.ts</code><span>Set <code>contact.formUrl</code> to the published Tally form URL.</span></div>
+            <span class="eyebrow-small">EMAIL ENQUIRIES</span>
+            <h3>Tell us about your research.</h3>
+            <p>For project, product, and collaboration enquiries, write to Aequo. A brief outline of your research question, system, available data, and intended outcome will help us understand your needs.</p>
+            {site.contact.email && (
+              <div class="setup-hint">
+                <strong>Business email</strong>
+                <a class="text-link" href={`mailto:${site.contact.email}`}>{site.contact.email} <span aria-hidden="true">↗</span></a>
+                <span>Messages sent to this address are forwarded to the configured enquiry mailbox.</span>
+              </div>
+            )}
           </div>
         )}
       </div>
     </div>
   </section>
-  <section class="section contact-note-section"><div class="container contact-note"><span>PRIVACY NOTE</span><p>Please do not send unpublished manuscripts, confidential datasets, credentials, or institution-restricted materials through an unconfigured or public channel. A secure transfer method can be agreed when the project scope is discussed.</p></div></section>
+  <section class="section contact-note-section"><div class="container contact-note"><span>PRIVACY NOTE</span><p>Please do not email unpublished manuscripts, confidential datasets, credentials, or institution-restricted materials. A secure transfer method can be agreed after the project scope is discussed.</p></div></section>
 </BaseLayout>

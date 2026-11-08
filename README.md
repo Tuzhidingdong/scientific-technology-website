@@ -108,3 +108,10 @@ GitHub Actions runs `npm run build` on pushes and pull requests to `main`. The s
 ---
 
 © Aequo · 一合. All rights reserved, except where individual product or asset licences state otherwise.
+
+
+## Contact email / 商务联系邮箱
+
+The public contact address is `info@aequoai.com`. Cloudflare Email Routing is configured to forward inbound messages for this address to the mailbox selected by the site owner. This is an inbound forwarding route; sending outbound messages with `info@aequoai.com` as the sender requires a separate SMTP/email-sending provider configuration.
+
+网站公开联系邮箱为 `info@aequoai.com`。Cloudflare Email Routing 已配置将该地址收到的邮件转发至站点所有者指定的邮箱。这是入站邮件转发；若要以 `info@aequoai.com` 作为发件人主动发送邮件，还需要单独配置 SMTP 或邮件发送服务。
