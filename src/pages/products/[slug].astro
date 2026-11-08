@@ -42,11 +42,23 @@ const statusClass = product.status === "Open-source" ? "status--open" : product.
           <h3>Core capabilities</h3>
           <ul class="check-list">{product.capabilities.map((item) => <li>{item}</li>)}</ul>
         </div>
+        <div class="detail-block product-workflow">
+          <h3>Workflow in practice</h3>
+          <div class="product-workflow-grid">
+            {product.workflow.map((step, index) => (
+              <article class="product-workflow-step">
+                <span class="product-workflow-number">{String(index + 1).padStart(2, "0")}</span>
+                <div><h4>{step.title}</h4><p>{step.detail}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
         <div class="detail-two-col">
           <div class="detail-block"><h3>Typical inputs</h3><ul>{product.inputs.map((item) => <li>{item}</li>)}</ul></div>
           <div class="detail-block"><h3>Research outputs</h3><ul>{product.outputs.map((item) => <li>{item}</li>)}</ul></div>
         </div>
         <div class="detail-block"><h3>Technology</h3><div class="tag-list tag-list--large">{product.stack.map((tag) => <span>{tag}</span>)}</div></div>
+        <div class="product-boundary"><span class="eyebrow-small">SCOPE & LIMITATIONS</span><p>{product.boundary}</p></div>
       </div>
       <aside class="detail-aside">
         <span class="eyebrow-small">AVAILABILITY</span>
