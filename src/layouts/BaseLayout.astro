@@ -15,7 +15,7 @@ interface Props {
 const {
   title = "Scientific AI Products & Computational Research",
   description = site.description,
-  noIndex = false,
+  noIndex: noIndexProp = false,
   locale: localeProp,
 } = Astro.props;
 
@@ -28,6 +28,8 @@ const canonical = site.url ? new URL(pathname, site.url).toString() : undefined;
 const englishUrl = site.url ? new URL(englishPath, site.url).toString() : undefined;
 const chineseUrl = site.url ? new URL(chinesePath, site.url).toString() : undefined;
 const ogImage = site.url ? new URL(site.defaultOgImage, site.url).toString() : site.defaultOgImage;
+// Preview and local builds deliberately remain non-indexable. Production receives SITE_URL.
+const noIndex = noIndexProp || !site.url;
 const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";
 ---
 <!doctype html>

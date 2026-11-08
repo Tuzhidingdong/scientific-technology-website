@@ -1,97 +1,112 @@
 # Cloudflare Pages deployment / Cloudflare Pages 部署说明
 
-This project is a static Astro site. It does not need a Cloudflare Worker adapter, database, or server process for the current V1.
+This repository is deployed as a static Astro site on Cloudflare Pages. The production project is already connected to GitHub.
 
-当前网站是 Astro 静态站点。V1 不需要 Cloudflare Worker 适配器、数据库或常驻服务器。
+本仓库使用 Cloudflare Pages 部署为 Astro 静态网站，生产项目已连接 GitHub。
 
-## 1. Connect the GitHub repository / 连接 GitHub 仓库
+## Current production configuration / 当前生产配置
 
-1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. Open **Workers & Pages**.
-3. Select **Create application** → **Pages** → **Connect to Git**.
-4. Authorise Cloudflare Pages to access GitHub.
-5. When GitHub asks which repositories Cloudflare can access, grant access to **only** `Tuzhidingdong/scientific-technology-website` where possible.
-6. Select that repository and begin setup.
-
-1. 登录 [Cloudflare 控制台](https://dash.cloudflare.com/)。
-2. 进入 **Workers & Pages**。
-3. 选择 **Create application** → **Pages** → **Connect to Git**。
-4. 授权 Cloudflare Pages 连接 GitHub。
-5. GitHub 询问仓库访问范围时，尽量只授权 `Tuzhidingdong/scientific-technology-website`，不必开放全部仓库。
-6. 选择该仓库并进入部署设置。
-
-## 2. Build settings / 构建设置
-
-Use these exact values:
-
-| Field | Value |
+| Setting | Value |
 |---|---|
-| Project name | `aequo` (if available; otherwise choose a short Aequo-based name) |
+| GitHub repository | `Tuzhidingdong/scientific-technology-website` |
+| Cloudflare Pages project | `aequoai` |
 | Production branch | `main` |
 | Framework preset | `Astro` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Root directory | `/` |
+| Node.js | `22.23.4` (`.nvmrc`) |
+| Production `SITE_URL` | `https://aequoai.com` |
 
-Cloudflare Pages currently documents the Astro build command as `npm run build` and output directory as `dist`.
+Cloudflare Pages automatically builds new production deployments when commits are pushed to `main`.
 
-Cloudflare 当前官方 Astro 部署指南使用 `npm run build` 和 `dist` 作为构建命令与输出目录。
+向 `main` 推送新提交后，Cloudflare Pages 会自动构建新的生产部署。
 
-## 3. Environment variables / 环境变量
+## Environment variables / 环境变量
 
-In **Settings → Environment variables**, set the following for **Production** and **Preview** environments as appropriate:
+Set this variable in **Settings → Variables and secrets → Production**:
 
 | Variable | Value |
 |---|---|
-| `NODE_VERSION` | `22.23.4` |
-| `SITE_URL` | Leave unset until the canonical public URL is confirmed |
+| `SITE_URL` | `https://aequoai.com` |
 
-After the first successful deployment, Cloudflare will assign a `*.pages.dev` URL. Decide whether the custom domain or the Pages subdomain will be canonical. Then set `SITE_URL` to that exact HTTPS origin, for example `https://aequo.example`, and redeploy.
+Keep `SITE_URL` out of the Preview environment. When it is absent, the build deliberately:
+- omits production canonical and hreflang URLs;
+- adds `noindex, nofollow` to generated HTML pages;
+- writes a `robots.txt` that disallows crawling;
+- skips the production sitemap.
 
-在 **Settings → Environment variables** 中，为生产及预览环境按需设置：
+只在 **Production** 环境设置 `SITE_URL`，Preview 环境不要设置。未设置该变量时，构建会省略正式域名的 canonical/hreflang，添加 `noindex, nofollow`，并生成禁止爬取的 `robots.txt)，同时跳过正式 sitemap。
 
-| 变量 | 值 |
+## Canonical domain and DNS / 主域名与 DNS
+
+The intended canonical website origin is:
+
+- `https://aequoai.com`
+
+The Pages project has both `aequoai.com` and `www.aequoai.com` listed as custom domains. The DNS records previously configured in Cloudflare are proxied CNAME records pointing to `aequoai.pages.dev`.
+
+正式 canonical 域名为 `https://aequoai.com`。Pages 项目已添加 `aequoai.com` 和 `www.aequoai.com)，Cloudflare DNS 中的两条记录为开启代理的 CNAME，目标为 `aequoai.pages.dev`。
+
+Do not delete or replace these records casually. A host redirect is configured separately from the Pages custom-domain mapping.
+
+不要随意删除或替换现有 DNS 记录。主机名跳转与 Pages 自定义域名绑定是两个独立配置。
+
+## Optional www → apex redirect / 可选的 www → 主域名跳转
+
+To make `aequoai.com` the single public hostname, create a Cloudflare Bulk Redirect:
+
+| Field | Value |
 |---|---|
-| `NODE_VERSION` | `22.23.4` |
-| `SITE_URL` | 正式访问地址确认之前先留空 |
+| Source URL | `https://www.aequoai.com` |
+| Target URL | `https://aequoai.com` |
+| Status code | `301` |
+| Preserve query string | Enabled |
+| Subpath matching | Enabled |
+| Preserve path suffix | Enabled |
+| Include subdomains | Disabled |
 
-首次部署成功后，Cloudflare 会分配一个 `*.pages.dev` 地址。确定最终使用自定义域名还是 Pages 子域名作为 canonical 地址后，再将 `SITE_URL` 设置为准确的 HTTPS 根地址，并重新部署。
+In the Cloudflare dashboard:
+1. Open **Rules → Bulk Redirects** (the exact navigation label may appear under **Rules**).
+2. Create a redirect list and add the source and target above.
+3. Save the list, then create and enable a Bulk Redirect rule that uses it.
+4. Verify that `https://www.aequoai.com/products/` redirects to `https://aequoai.com/products/` with HTTP 301 and preserves the path.
 
-Do not enter a guessed domain. An incorrect `SITE_URL` would create incorrect canonical links and sitemap URLs.
+在 Cloudflare 控制台中：
+1. 打开 **Rules → Bulk Redirects**（具体入口可能显示在 Rules 下）。
+2. 创建 Redirect List，填入上述来源地址和目标地址。
+3. 保存列表，再创建并启用引用该列表的 Bulk Redirect 规则。
+4. 检查 `https://www.aequoai.com/products/` 是否以 HTTP 301 跳转到 `https://aequoai.com/products/`，并保留路径。
 
-不要填写猜测的域名，否则可能生成错误的 canonical 地址与 sitemap 链接。
+Cloudflare's current Pages guide documents this Bulk Redirect pattern. Do not create a second rule if an equivalent redirect is already active.
 
-## 4. Deploy and verify / 部署与检查
+Cloudflare 当前 Pages 官方指南采用 Bulk Redirect 方式实现该跳转。如已存在等效规则，不要重复创建。
 
-1. Select **Save and Deploy**.
-2. Wait for the first deployment result in Cloudflare Pages.
-3. Open the assigned `pages.dev` URL.
-4. Verify:
-   - English home: `/`
-   - Chinese home: `/zh/`
-   - Product list: `/products/` and `/zh/products/`
-   - Product detail routes work in both languages.
-   - Navigation, language switching, mobile layout, and footer links.
-5. After the canonical domain is configured, verify `/sitemap.xml` and `/robots.txt`.
+## SEO build checks / SEO 构建检查
 
-1. 点击 **Save and Deploy**。
-2. 在 Cloudflare Pages 查看首次部署结果。
-3. 打开分配的 `pages.dev` 地址。
-4. 检查英文首页、中文首页、中英文产品列表及商品详情、导航、语言切换、手机布局和页脚。
-5. 正式域名确定并重新部署后，检查 `/sitemap.xml` 和 `/robots.txt`。
+The production build:
+1. Runs `astro check`.
+2. Builds all static English and Chinese routes.
+3. Generates `sitemap.xml` from the built HTML files, including matching `en`, `zh-CN`, and `x-default` alternates where both language routes exist.
+4. Adds the absolute sitemap URL to `robots.txt`.
+5. Runs `scripts/validate-seo.mjs` to check every canonical URL, language alternate, sitemap location, and robots sitemap directive.
 
-## 5. Custom domain / 绑定正式域名
+生产构建将执行 Astro 检查、生成中英文静态路由、生成双语 sitemap 与 robots 声明，并由 `scripts/validate-seo.mjs` 校验 canonical、hreflang、sitemap 覆盖和 robots 声明。
 
-In the Pages project, open **Custom domains** → **Set up a custom domain**, then follow the DNS instructions Cloudflare displays for the chosen domain.
+## Contact form / 联系表单
 
-在 Pages 项目中进入 **Custom domains** → **Set up a custom domain**，然后按照 Cloudflare 为所选域名提供的 DNS 指引操作。
+The contact pages are bilingual, but the hosted form endpoint is intentionally not configured yet. Before activating the enquiry form, publish a hosted form (for example, Tally), then set `contact.formUrl` in `src/config/site.ts` to its public URL. Do not invent an email address or point the form to an unmonitored inbox.
 
-Do not change nameservers or existing DNS records until the current domain's email and other services have been checked. If the domain already hosts email or other services, preserve those records.
+中英文联系页面已建立，但托管表单地址尚未配置。启用询单表单前，需要先发布托管表单（例如 Tally），再将公开地址填入 `src/config/site.ts` 的 `contact.formUrl`。不要编造商务邮箱，也不要把表单指向无人维护的收件箱。
 
-如果域名已经用于邮箱或其他服务，先检查并保留现有 DNS 记录，不要未经检查就修改 Nameserver 或覆盖记录。
+## Security and operations / 安全与运维
 
-## Current blocker / 当前需要账户持有人操作的步骤
+- Do not paste Cloudflare passwords, API tokens, or GitHub credentials into chat.
+- Keep existing MX, SPF, DKIM, and DMARC records if the domain is used for email.
+- The contact form should warn visitors not to upload unpublished or confidential materials until a secure transfer workflow exists.
+- Product maturity and licence labels must reflect each repository's actual status.
 
-The repository and production build are ready. The remaining deployment action requires signing in to the user's Cloudflare account and authorising the GitHub repository connection. No Cloudflare account credentials or API tokens should be pasted into chat.
-
-仓库和生产构建已经准备好。剩余部署步骤需要账户持有人登录 Cloudflare 并授权连接 GitHub 仓库。不要把 Cloudflare 密码或 API Token 粘贴到聊天中。
+- 不要在聊天中粘贴 Cloudflare 密码、API Token 或 GitHub 凭据。
+- 若域名用于邮箱，必须保留现有 MX、SPF、DKIM 和 DMARC 记录。
+- 在安全文件传输流程建立之前，联系表单应提醒访客不要上传未发表或保密材料。
+- 产品成熟度和许可证描述必须与各仓库实际情况一致。

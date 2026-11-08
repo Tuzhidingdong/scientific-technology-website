@@ -12,8 +12,10 @@ Aequo (一合) is an independent research technology brand focused on practical 
 
 ## Website / 网站
 
-- English: `/`
-- 简体中文: `/zh/`
+- Official domain / 正式域名: https://aequoai.com
+- English: https://aequoai.com/
+- 简体中文: https://aequoai.com/zh/
+- Cloudflare Pages project: `aequoai` (`aequoai.pages.dev` is the platform deployment hostname)
 
 Both languages have independent, statically generated pages and matching product detail routes. The language switcher keeps visitors on the equivalent page where available.
 
@@ -30,7 +32,7 @@ Both languages have independent, statically generated pages and matching product
 - TypeScript
 - Tailwind CSS 4 via `@tailwindcss/vite`
 - Static output for Cloudflare Pages
-- Node.js `22.23.4` or newer
+- Node.js `22.23.4` (pinned by `.nvmrc`)
 
 ## Local development / 本地开发
 
@@ -46,28 +48,30 @@ npm run build
 npm run preview
 ```
 
-The production site is generated in `dist/`.
+The production site is generated in `dist/`. The build runs Astro type checks, generates the static pages, creates the sitemap and then validates canonical URLs, bilingual hreflang, sitemap coverage, and robots directives.
 
-When `SITE_URL` is configured, the post-build script creates `dist/sitemap.xml` with English/Chinese alternate-language links and adds its URL to `robots.txt`. Without a confirmed public URL, sitemap generation is intentionally skipped rather than publishing placeholder URLs.
-
-配置 `SITE_URL` 后，构建脚本会自动生成包含中英文 alternate link 的 sitemap，并将地址写入 `robots.txt`。尚未确认正式域名前，不会发布虚假的站点地址。
+生产构建会依次执行 Astro 检查、静态页面生成、sitemap 生成和 SEO 一致性校验。
 
 ## Cloudflare Pages deployment / Cloudflare Pages 部署
 
-See [docs/DEPLOYMENT_CLOUDFLARE_PAGES.md](docs/DEPLOYMENT_CLOUDFLARE_PAGES.md) for the step-by-step bilingual setup.
+The live project is connected to `Tuzhidingdong/scientific-technology-website`:
 
-Dashboard build settings:
-
-| Setting | Value |
+| Setting | Production value |
 |---|---|
-| Framework preset | Astro |
+| Cloudflare Pages project | `aequoai` |
 | Production branch | `main` |
+| Framework preset | Astro |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Environment variable | `NODE_VERSION=22.23.4` |
-| Environment variable | `SITE_URL=https://your-confirmed-domain` |
+| Root directory | `/` |
+| Node.js | `22.23.4` |
+| `SITE_URL` (Production) | `https://aequoai.com` |
 
-Keep `SITE_URL` unset until the Pages URL or custom domain is confirmed. After adding a custom domain, set `SITE_URL` to the canonical HTTPS origin and trigger a new deployment.
+Set `SITE_URL` only in the Production environment. Leave it unset in Preview builds: pages without a production canonical origin receive `noindex, nofollow`, and their `robots.txt` disallows crawling. This prevents preview deployments from competing with the canonical production domain.
+
+仅在 Production 环境设置 `SITE_URL=https://aequoai.com`。Preview 环境不要设置该变量：预览页面会输出 `noindex, nofollow`，并通过 `robots.txt` 禁止爬取，避免和正式域名竞争索引。
+
+For the optional `www` → apex 301 redirect, use a Cloudflare Bulk Redirect from `https://www.aequoai.com` to `https://aequoai.com`, preserving query strings and path suffixes. See the bilingual deployment guide.
 
 ## Site configuration / 网站配置
 
@@ -78,6 +82,8 @@ Keep `SITE_URL` unset until the Pages URL or custom domain is confirmed. After a
 - `src/i18n/services.zh.ts` — Chinese service copy.
 - `src/i18n/labels.ts` — interface labels and navigation.
 - `SITE_URL` — public canonical site URL, supplied at build time.
+- `scripts/generate-sitemap.mjs` — sitemap and robots generation.
+- `scripts/validate-seo.mjs` — production SEO build gate.
 
 ## Content and launch safeguards / 内容与上线规范
 
@@ -91,13 +97,13 @@ Keep `SITE_URL` unset until the Pages URL or custom domain is confirmed. After a
 - 商品页面明确区分开源、预览及开发中产品。
 - 不编造价格、支付链接、交付承诺或授权条款。
 - 科研案例和论文成果必须有真实依据，并取得公开展示许可。
-- 正式上线前必须配置商务联系方式和询单入口。
+- 正式配置商务联系方式和询单入口前，不应暗示表单已经可用。
 - 不公开凭据、私有源码、机构访问 Cookie、未发表数据或私有仓库链接。
 - 尊重底层项目真实许可证，不将开源代码宣传为独占产品。
 
 ## Build verification / 构建验证
 
-GitHub Actions runs `npm run build` on pushes and pull requests to `main`.
+GitHub Actions runs `npm run build` on pushes and pull requests to `main`. The same production SEO checks run in Cloudflare Pages when `SITE_URL` is set for Production.
 
 ---
 

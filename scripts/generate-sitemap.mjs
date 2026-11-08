@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const outputDirectory = path.resolve("dist");
-const siteUrl = (process.env.SITE_URL ?? "").trim().replace(/\/+$/, "");
+const configuredSiteUrl = (process.env.SITE_URL ?? "").trim().replace(/\/+$/, "");
 
 async function collectHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -21,7 +21,7 @@ async function collectHtmlFiles(directory) {
 function routeFromFile(filePath) {
   const relative = path.relative(outputDirectory, filePath).split(path.sep).join("/");
   if (relative === "index.html") return "/";
-  return `/${relative.replace(/index\.html$/, "").replace(/\.html$/, "")}`.replace(/([^/])$/, "$1/");
+  return "/" + relative.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/([^/])$/, "$1/");
 }
 
 function escapeXml(value) {
@@ -33,10 +33,25 @@ function escapeXml(value) {
     .replaceAll("'", "&apos;");
 }
 
-if (!siteUrl) {
-  console.log("[sitemap] SITE_URL is not configured; skipped sitemap generation.");
+const robotsPath = path.join(outputDirectory, "robots.txt");
+
+if (!configuredSiteUrl) {
+  // Preview and local builds must not compete with the canonical production domain.
+  await writeFile(robotsPath, "User-agent: *\nDisallow: /\n", "utf8");
+  console.log("[sitemap] SITE_URL is not configured; sitemap skipped and robots.txt blocks crawling.");
   process.exit(0);
 }
+
+let site;
+try {
+  site = new URL(configuredSiteUrl);
+} catch {
+  throw new Error("[sitemap] SITE_URL is not a valid absolute URL: " + configuredSiteUrl);
+}
+if (site.protocol !== "https:" || site.pathname !== "/" || site.search || site.hash) {
+  throw new Error("[sitemap] SITE_URL must be an HTTPS origin only, for example https://aequoai.com.");
+}
+const siteUrl = site.origin;
 
 const htmlFiles = await collectHtmlFiles(outputDirectory);
 const routes = [...new Set(htmlFiles.map(routeFromFile))].sort();
@@ -47,27 +62,27 @@ function alternatePaths(route) {
     const english = route.replace(/^\/zh(?=\/|$)/, "") || "/";
     return { english, chinese: route };
   }
-  return { english: route, chinese: `/zh${route === "/" ? "/" : route}` };
+  return { english: route, chinese: "/zh" + (route === "/" ? "/" : route) };
 }
 
 const urlEntries = routes.map((route) => {
   const alternates = alternatePaths(route);
-  const canonical = `${siteUrl}${route}`;
+  const canonical = siteUrl + route;
   const links = [
     routeSet.has(alternates.english)
-      ? `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(`${siteUrl}${alternates.english}`)}" />`
+      ? '    <xhtml:link rel="alternate" hreflang="en" href="' + escapeXml(siteUrl + alternates.english) + '" />'
       : "",
     routeSet.has(alternates.chinese)
-      ? `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${escapeXml(`${siteUrl}${alternates.chinese}`)}" />`
+      ? '    <xhtml:link rel="alternate" hreflang="zh-CN" href="' + escapeXml(siteUrl + alternates.chinese) + '" />'
       : "",
     routeSet.has(alternates.english)
-      ? `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${siteUrl}${alternates.english}`)}" />`
+      ? '    <xhtml:link rel="alternate" hreflang="x-default" href="' + escapeXml(siteUrl + alternates.english) + '" />'
       : "",
   ].filter(Boolean).join("\n");
 
   return [
     "  <url>",
-    `    <loc>${escapeXml(canonical)}</loc>`,
+    "    <loc>" + escapeXml(canonical) + "</loc>",
     links,
     "  </url>",
   ].filter(Boolean).join("\n");
@@ -83,17 +98,16 @@ const sitemap = [
 
 await writeFile(path.join(outputDirectory, "sitemap.xml"), sitemap, "utf8");
 
-const robotsPath = path.join(outputDirectory, "robots.txt");
-let robots = "";
+let robots;
 try {
   robots = await readFile(robotsPath, "utf8");
 } catch {
   robots = "User-agent: *\nAllow: /\n";
 }
-const sitemapLine = `Sitemap: ${siteUrl}/sitemap.xml`;
-if (!robots.split(/\r?\n/).some((line) => line.trim() === sitemapLine)) {
-  robots = `${robots.trimEnd()}\n${sitemapLine}\n`;
-  await writeFile(robotsPath, robots, "utf8");
-}
+const lines = robots.split(/\r?\n/).map((line) => line.trimEnd()).filter((line) => !/^Sitemap:/i.test(line));
+if (!lines.some((line) => /^User-agent:\s*\*/i.test(line))) lines.unshift("User-agent: *");
+if (!lines.some((line) => /^Allow:\s*\//i.test(line) || /^Disallow:\s*\//i.test(line))) lines.push("Allow: /");
+lines.push("Sitemap: " + siteUrl + "/sitemap.xml");
+await writeFile(robotsPath, lines.filter(Boolean).join("\n") + "\n", "utf8");
 
-console.log(`[sitemap] Generated sitemap.xml for ${routes.length} pages at ${siteUrl}.`);
+console.log("[sitemap] Generated sitemap.xml for " + routes.length + " pages at " + siteUrl + ".");
