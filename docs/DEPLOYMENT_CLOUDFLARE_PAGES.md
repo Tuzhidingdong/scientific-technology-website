@@ -36,51 +36,59 @@ Keep `SITE_URL` out of the Preview environment. When it is absent, the build del
 - writes a `robots.txt` that disallows crawling;
 - skips the production sitemap.
 
-只在 **Production** 环境设置 `SITE_URL`，Preview 环境不要设置。未设置该变量时，构建会省略正式域名的 canonical/hreflang，添加 `noindex, nofollow`，并生成禁止爬取的 `robots.txt)，同时跳过正式 sitemap。
+只在 **Production** 环境设置 `SITE_URL`，Preview 环境不要设置。未设置该变量时，构建会省略正式域名的 canonical/hreflang，添加 `noindex, nofollow`，并生成禁止爬取的 `robots.txt`，同时跳过正式 sitemap。
 
 ## Canonical domain and DNS / 主域名与 DNS
 
-The intended canonical website origin is:
+The intended canonical website origin is `https://aequoai.com`.
 
-- `https://aequoai.com`
+Pages lists both `aequoai.com` and `www.aequoai.com` as custom domains. The Cloudflare DNS records shown during setup are proxied CNAME records pointing to `aequoai.pages.dev`.
 
-The Pages project has both `aequoai.com` and `www.aequoai.com` listed as custom domains. The DNS records previously configured in Cloudflare are proxied CNAME records pointing to `aequoai.pages.dev`.
+正式 canonical 域名为 `https://aequoai.com`。Pages 项目已添加 `aequoai.com` 和 `www.aequoai.com`，Cloudflare DNS 中现有记录为开启代理的 CNAME，目标为 `aequoai.pages.dev`。
 
-正式 canonical 域名为 `https://aequoai.com`。Pages 项目已添加 `aequoai.com` 和 `www.aequoai.com)，Cloudflare DNS 中的两条记录为开启代理的 CNAME，目标为 `aequoai.pages.dev`。
+Keep the `www` record proxied if using a Cloudflare Single Redirect. Single Redirects require incoming traffic for the hostname to be proxied by Cloudflare.
 
-Do not delete or replace these records casually. A host redirect is configured separately from the Pages custom-domain mapping.
-
-不要随意删除或替换现有 DNS 记录。主机名跳转与 Pages 自定义域名绑定是两个独立配置。
+使用 Cloudflare Single Redirect 时，`www` 的 DNS 记录必须保持 Proxied（已代理）；Single Redirect 需要流量经过 Cloudflare 代理。
 
 ## Optional www → apex redirect / 可选的 www → 主域名跳转
 
-To make `aequoai.com` the single public hostname, create a Cloudflare Bulk Redirect:
+To make `aequoai.com` the single public hostname, create one Cloudflare **Single Redirect**. No Worker or Pages Function is needed.
 
-| Field | Value |
-|---|---|
-| Source URL | `https://www.aequoai.com` |
-| Target URL | `https://aequoai.com` |
-| Status code | `301` |
-| Preserve query string | Enabled |
-| Subpath matching | Enabled |
-| Preserve path suffix | Enabled |
-| Include subdomains | Disabled |
+为了统一正式入口为 `aequoai.com`，创建一条 Cloudflare **Single Redirect** 即可，不需要 Worker 或 Pages Function。
 
 In the Cloudflare dashboard:
-1. Open **Rules → Bulk Redirects** (the exact navigation label may appear under **Rules**).
-2. Create a redirect list and add the source and target above.
-3. Save the list, then create and enable a Bulk Redirect rule that uses it.
-4. Verify that `https://www.aequoai.com/products/` redirects to `https://aequoai.com/products/` with HTTP 301 and preserves the path.
+1. Select the `aequoai.com` zone.
+2. Open **Rules → Overview** and select **Create rule → Redirect Rule**.
+3. Name the rule `www-to-apex`.
+4. Under **When incoming requests match**, select **Custom filter expression** and enter:
+   ```
+   (http.host eq "www.aequoai.com")
+   ```
+5. Under the redirect action, select **Dynamic** and enter:
+   ```
+   concat("https://aequoai.com", http.request.uri.path)
+   ```
+6. Set status code to `301` and enable **Preserve query string**.
+7. Select **Deploy**.
 
 在 Cloudflare 控制台中：
-1. 打开 **Rules → Bulk Redirects**（具体入口可能显示在 Rules 下）。
-2. 创建 Redirect List，填入上述来源地址和目标地址。
-3. 保存列表，再创建并启用引用该列表的 Bulk Redirect 规则。
-4. 检查 `https://www.aequoai.com/products/` 是否以 HTTP 301 跳转到 `https://aequoai.com/products/`，并保留路径。
+1. 选择 `aequoai.com` 域名区域（Zone）。
+2. 打开 **Rules → Overview**，选择 **Create rule → Redirect Rule**。
+3. 规则名称填写 `www-to-apex`。
+4. 在 **When incoming requests match** 中选择 **Custom filter expression**，填写：
+   ```
+   (http.host eq "www.aequoai.com")
+   ```
+5. 跳转动作选择 **Dynamic**，表达式填写：
+   ```
+   concat("https://aequoai.com", http.request.uri.path)
+   ```
+6. 状态码设置为 `301`，启用 **Preserve query string**。
+7. 点击 **Deploy**。
 
-Cloudflare's current Pages guide documents this Bulk Redirect pattern. Do not create a second rule if an equivalent redirect is already active.
+The rule retains the requested path and, with query-string preservation enabled, the original query parameters. The source hostname's DNS record must be proxied. Cloudflare documents this Single Redirect workflow in its current dashboard guide.
 
-Cloudflare 当前 Pages 官方指南采用 Bulk Redirect 方式实现该跳转。如已存在等效规则，不要重复创建。
+该规则保留访问路径；开启 query-string preservation 后，也会保留原始查询参数。来源主机名的 DNS 记录必须开启代理。Cloudflare 当前控制台指南支持此 Single Redirect 工作流。
 
 ## SEO build checks / SEO 构建检查
 

@@ -71,7 +71,7 @@ Set `SITE_URL` only in the Production environment. Leave it unset in Preview bui
 
 仅在 Production 环境设置 `SITE_URL=https://aequoai.com`。Preview 环境不要设置该变量：预览页面会输出 `noindex, nofollow`，并通过 `robots.txt` 禁止爬取，避免和正式域名竞争索引。
 
-For the optional `www` → apex 301 redirect, use a Cloudflare Bulk Redirect from `https://www.aequoai.com` to `https://aequoai.com`, preserving query strings and path suffixes. See the bilingual deployment guide.
+For the optional `www` → apex 301 redirect, create a Cloudflare Single Redirect matching `http.host eq "www.aequoai.com"`, dynamically targeting `concat("https://aequoai.com", http.request.uri.path)`, with status 301 and query-string preservation enabled. The existing `www` DNS record must remain proxied.
 
 ## Site configuration / 网站配置
 
