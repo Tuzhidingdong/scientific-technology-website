@@ -78,8 +78,8 @@ A newly launched site may take days or weeks to be crawled and indexed. A succes
 
 Update this section after completing the account-side steps:
 
-- [ ] Google Search Console URL-prefix property verified
-- [ ] Google sitemap submitted and accepted
+- [x] Google Search Console URL-prefix property verified (2026-11-08)
+- [x] Google sitemap submitted successfully (Google will process it periodically; processing status is still to be monitored)
 - [ ] Bing Webmaster Tools property imported or verified
 - [ ] Bing sitemap confirmed
 - [ ] Initial indexing reports reviewed
