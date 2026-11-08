@@ -110,6 +110,12 @@ GitHub Actions runs `npm run build` on pushes and pull requests to `main`. The s
 © Aequo · 一合. All rights reserved, except where individual product or asset licences state otherwise.
 
 
+## Search engine indexing / 搜索引擎收录
+
+After launch, verify the `aequoai.com` Domain property in Google Search Console, submit `https://aequoai.com/sitemap.xml`, and import the verified property into Bing Webmaster Tools. See [the search engine indexing guide](docs/SEARCH_ENGINE_INDEXING.md) for the DNS TXT verification and monitoring procedure.
+
+正式上线后，在 Google Search Console 中验证 `aequoai.com` Domain 属性并提交 `https://aequoai.com/sitemap.xml`，再将已验证属性导入 Bing Webmaster Tools。DNS TXT 验证和后续监测流程见[搜索引擎收录说明](docs/SEARCH_ENGINE_INDEXING.md)。
+
 ## Contact email / 商务联系邮箱
 
 The public contact address is `info@aequoai.com`. Cloudflare Email Routing is configured to forward inbound messages for this address to the mailbox selected by the site owner. This is an inbound forwarding route; sending outbound messages with `info@aequoai.com` as the sender requires a separate SMTP/email-sending provider configuration.
