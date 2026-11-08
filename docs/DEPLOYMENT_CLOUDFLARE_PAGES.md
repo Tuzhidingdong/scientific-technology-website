@@ -31,7 +31,7 @@ Set this variable in **Settings → Variables and secrets → Production**:
 | `SITE_URL` | `https://aequoai.com` |
 | `GOOGLE_SITE_VERIFICATION` | Optional Google Search Console HTML-tag token; Production only |
 
-Set `GOOGLE_SITE_VERIFICATION` only when completing Google Search Console HTML-tag verification for the `https://aequoai.com/` URL-prefix property. Its value is the token inside Google's `content` attribute, not the full meta tag. The layout emits the meta tag only in indexable production pages. Save the variable and trigger a new Production deployment before clicking Verify in Search Console.
+Set `GOOGLE_SITE_VERIFICATION` only when completing Google Search Console HTML-tag verification for the `https://aequoai.com/` URL-prefix property. Its value is the token inside Google's `content` attribute, not the full meta tag. The layout emits the meta tag only in indexable production pages. Save the variable and trigger a new Production deployment before clicking Verify in Search Console. Because Pages output is static, saving the variable alone does not rewrite the deployed HTML; the next Production build is required.
 
 Do not add a TXT verification record at the root name while the proxied Cloudflare Pages CNAME occupies that hostname: Cloudflare does not support other record-type queries on the same name as a proxied CNAME. Do not delete the Pages CNAME.
 
