@@ -80,8 +80,8 @@ Update this section after completing the account-side steps:
 
 - [x] Google Search Console URL-prefix property verified (2026-11-08)
 - [x] Google sitemap submitted successfully (Google will process it periodically; processing status is still to be monitored)
-- [ ] Bing Webmaster Tools property imported or verified
-- [ ] Bing sitemap confirmed
+- [x] Bing Webmaster Tools property imported from Google Search Console (2026-11-08)
+- [x] Bing sitemap confirmed: 1 known sitemap, 0 errors, 0 warnings, 20 URLs discovered (2026-11-08)
 - [ ] Initial indexing reports reviewed
 
 ## Official documentation / 官方文档
