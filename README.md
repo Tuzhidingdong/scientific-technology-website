@@ -66,6 +66,7 @@ The live project is connected to `Tuzhidingdong/scientific-technology-website`:
 | Root directory | `/` |
 | Node.js | `22.23.4` |
 | `SITE_URL` (Production) | `https://aequoai.com` |
+| `GOOGLE_SITE_VERIFICATION` (optional, Production) | Google Search Console HTML-tag token |
 
 Set `SITE_URL` only in the Production environment. Leave it unset in Preview builds: pages without a production canonical origin receive `noindex, nofollow`, and their `robots.txt` disallows crawling. This prevents preview deployments from competing with the canonical production domain.
 
@@ -82,6 +83,7 @@ For the optional `www` → apex 301 redirect, create a Cloudflare Single Redirec
 - `src/i18n/services.zh.ts` — Chinese service copy.
 - `src/i18n/labels.ts` — interface labels and navigation.
 - `SITE_URL` — public canonical site URL, supplied at build time.
+- `GOOGLE_SITE_VERIFICATION` — optional Search Console HTML-tag token, supplied only in the Cloudflare Pages Production environment.
 - `scripts/generate-sitemap.mjs` — sitemap and robots generation.
 - `scripts/validate-seo.mjs` — production SEO build gate.
 
@@ -112,9 +114,9 @@ GitHub Actions runs `npm run build` on pushes and pull requests to `main`. The s
 
 ## Search engine indexing / 搜索引擎收录
 
-After launch, verify the `aequoai.com` Domain property in Google Search Console, submit `https://aequoai.com/sitemap.xml`, and import the verified property into Bing Webmaster Tools. See [the search engine indexing guide](docs/SEARCH_ENGINE_INDEXING.md) for the DNS TXT verification and monitoring procedure.
+Verify the `https://aequoai.com/` URL-prefix property in Google Search Console using the HTML-tag method, submit `https://aequoai.com/sitemap.xml`, and import the verified property into Bing Webmaster Tools. The optional `GOOGLE_SITE_VERIFICATION` Production variable injects the verification tag. See [the search engine indexing guide](docs/SEARCH_ENGINE_INDEXING.md).
 
-正式上线后，在 Google Search Console 中验证 `aequoai.com` Domain 属性并提交 `https://aequoai.com/sitemap.xml`，再将已验证属性导入 Bing Webmaster Tools。DNS TXT 验证和后续监测流程见[搜索引擎收录说明](docs/SEARCH_ENGINE_INDEXING.md)。
+在 Google Search Console 中使用 HTML 标签验证 `https://aequoai.com/` URL-prefix 属性，提交 `https://aequoai.com/sitemap.xml`，再将已验证属性导入 Bing Webmaster Tools。可选的 Production 环境变量 `GOOGLE_SITE_VERIFICATION` 会自动注入验证标签。详见[搜索引擎收录说明](docs/SEARCH_ENGINE_INDEXING.md)。
 
 ## Contact email / 商务联系邮箱
 

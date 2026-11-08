@@ -29,8 +29,13 @@ Set this variable in **Settings → Variables and secrets → Production**:
 | Variable | Value |
 |---|---|
 | `SITE_URL` | `https://aequoai.com` |
+| `GOOGLE_SITE_VERIFICATION` | Optional Google Search Console HTML-tag token; Production only |
 
-Keep `SITE_URL` out of the Preview environment. When it is absent, the build deliberately:
+Set `GOOGLE_SITE_VERIFICATION` only when completing Google Search Console HTML-tag verification for the `https://aequoai.com/` URL-prefix property. Its value is the token inside Google's `content` attribute, not the full meta tag. The layout emits the meta tag only in indexable production pages. Save the variable and trigger a new Production deployment before clicking Verify in Search Console.
+
+Do not add a TXT verification record at the root name while the proxied Cloudflare Pages CNAME occupies that hostname: Cloudflare does not support other record-type queries on the same name as a proxied CNAME. Do not delete the Pages CNAME.
+
+Keep `SITE_URL` and `GOOGLE_SITE_VERIFICATION` out of the Preview environment. When `SITE_URL` is absent, the build deliberately:
 - omits production canonical and hreflang URLs;
 - adds `noindex, nofollow` to generated HTML pages;
 - writes a `robots.txt` that disallows crawling;
@@ -44,7 +49,7 @@ The intended canonical website origin is `https://aequoai.com`.
 
 Pages lists both `aequoai.com` and `www.aequoai.com` as custom domains. The Cloudflare DNS records shown during setup are proxied CNAME records pointing to `aequoai.pages.dev`.
 
-正式 canonical 域名为 `https://aequoai.com`。Pages 项目已添加 `aequoai.com` 和 `www.aequoai.com`，Cloudflare DNS 中现有记录为开启代理的 CNAME，目标为 `aequoai.pages.dev`。
+正式 canonical 域名为 `https://aequoai.com`。Pages 项目已添加 `aequoai.com` 和 `www.aequoai.com`，Cloudflare DNS 中现有记录为开启代理的 CNAME，目标为 `aequoai.pages.dev`。由于根域名的 Proxied CNAME 占用了同名主机，不要直接在 `@` 添加 Google TXT 验证记录；请使用 Google Search Console 的 URL-prefix + HTML tag 方式。
 
 Keep the `www` record proxied if using a Cloudflare Single Redirect. Single Redirects require incoming traffic for the hostname to be proxied by Cloudflare.
 
@@ -129,3 +134,10 @@ The public contact address is `info@aequoai.com`. A Cloudflare Email Routing rul
 Cloudflare Email Routing handles inbound forwarding only. It does not, by itself, configure a mailbox or authenticated outbound sending as `info@aequoai.com`. Configure a separate sending provider before using the address for outbound business correspondence or automated replies.
 
 Cloudflare Email Routing 仅负责入站转发，本身不会创建可登录邮箱，也不会自动配置以 `info@aequoai.com` 身份认证发信的能力。需要以该地址对外发送商务邮件或自动回复时，应另行配置邮件发送服务。
+
+
+## Google Search Console verification / Google Search Console 验证
+
+Create a URL-prefix property for `https://aequoai.com/` and choose Google's **HTML tag** method. Copy the token from the tag's `content` attribute and set it as `GOOGLE_SITE_VERIFICATION` under **Settings → Variables and secrets → Production**. Trigger a new Production deployment, confirm the meta tag in the homepage source, then complete verification in Search Console.
+
+在 Search Console 中新增 `https://aequoai.com/` URL-prefix 属性，选择 **HTML tag** 验证方法。复制标签中 `content` 属性的 token，在 Cloudflare Pages 的 **Settings → Variables and secrets → Production** 中设置 `GOOGLE_SITE_VERIFICATION`。触发新的 Production 部署，在首页源代码中确认验证标签后，再回到 Search Console 完成验证。

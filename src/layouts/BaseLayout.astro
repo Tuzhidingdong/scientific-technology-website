@@ -30,6 +30,7 @@ const chineseUrl = site.url ? new URL(chinesePath, site.url).toString() : undefi
 const ogImage = site.url ? new URL(site.defaultOgImage, site.url).toString() : site.defaultOgImage;
 // Preview and local builds deliberately remain non-indexable. Production receives SITE_URL.
 const noIndex = noIndexProp || !site.url;
+const googleSiteVerification = import.meta.env.GOOGLE_SITE_VERIFICATION?.trim();
 const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";
 ---
 <!doctype html>
@@ -39,6 +40,7 @@ const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101c2c" />
     <meta name="description" content={description} />
+    {googleSiteVerification && !noIndex && <meta name="google-site-verification" content={googleSiteVerification} />}
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {englishUrl && <link rel="alternate" hreflang="en" href={englishUrl} />}
