@@ -61,7 +61,7 @@ For Cloudflare Pages, connect this repository and configure:
 - Framework preset: Astro
 - Build command: `npm run build`
 - Build output directory: `dist`
-- Node.js version: `22.12.0` or newer
+- Node.js version: `22.23.4` or newer
 
 No server-side runtime is required for the initial static website.
 
