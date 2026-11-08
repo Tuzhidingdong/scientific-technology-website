@@ -386,3 +386,33 @@ em { color: #3c91a9; font-family: var(--serif); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* Bilingual navigation and CJK typography */
+.header-actions { display: flex; align-items: center; gap: 15px; flex: 0 0 auto; }
+.language-switch { display: inline-flex; align-items: center; gap: 7px; padding: 9px 10px; border: 1px solid #d9e3e8; color: #5e7487; font-size: .69rem; font-weight: 650; white-space: nowrap; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.language-switch:hover { border-color: #87afbd; color: #1c6079; background: white; }
+.language-globe { display: inline-flex; width: 17px; height: 17px; align-items: center; justify-content: center; border-radius: 50%; background: #e8f1f4; color: #397d93; font-size: .61rem; }
+.mobile-language-switch { color: #2a7188 !important; font-weight: 700; }
+html[lang="zh-CN"] body { font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; letter-spacing: 0; }
+html[lang="zh-CN"] h1,
+html[lang="zh-CN"] h2,
+html[lang="zh-CN"] h3 { letter-spacing: -.035em; }
+html[lang="zh-CN"] .hero-copy h1 { font-size: clamp(2.9rem, 5.35vw, 4.65rem); line-height: 1.16; letter-spacing: -.055em; }
+html[lang="zh-CN"] .page-hero-grid h1 { line-height: 1.12; letter-spacing: -.045em; }
+html[lang="zh-CN"] .brand-sub { letter-spacing: .08em; }
+html[lang="zh-CN"] .section-heading h2 { line-height: 1.2; }
+html[lang="zh-CN"] .hero-lede,
+html[lang="zh-CN"] .intro-text,
+html[lang="zh-CN"] .page-hero-grid > p { line-height: 1.9; }
+html[lang="zh-CN"] .nav-link { letter-spacing: 0; }
+
+@media (max-width: 960px) {
+  .header-actions { gap: 9px; }
+  .language-switch { padding: 8px 8px; }
+}
+@media (max-width: 760px) {
+  .header-actions { display: none; }
+  html[lang="zh-CN"] .hero-copy h1 { font-size: clamp(2.65rem, 10.2vw, 3.85rem); }
+  html[lang="zh-CN"] .page-hero-grid h1 { font-size: clamp(2.55rem, 9.7vw, 3.8rem); }
+}

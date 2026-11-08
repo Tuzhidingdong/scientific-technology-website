@@ -1,7 +1,7 @@
 ---
 import type { ResearchService } from "@/data/services";
-interface Props { service: ResearchService; }
-const { service } = Astro.props;
+interface Props { service: ResearchService; locale?: "en" | "zh"; }
+const { service, locale = "en" } = Astro.props;
 ---
 <article class="service-card">
   <div class="service-number">{service.number}</div>
@@ -11,5 +11,5 @@ const { service } = Astro.props;
     <p>{service.summary}</p>
     <div class="tag-list">{service.methods.slice(0, 3).map((method) => <span>{method}</span>)}</div>
   </div>
-  <a class="round-arrow" href="/services/" aria-label={`Learn about ${service.title}`}>↗</a>
+  <a class="round-arrow" href={locale === "zh" ? "/zh/services/" : "/services/"} aria-label={locale === "zh" ? `了解${service.title}` : `Learn about ${service.title}`}>↗</a>
 </article>

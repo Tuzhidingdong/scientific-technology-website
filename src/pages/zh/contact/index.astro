@@ -1,0 +1,12 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site } from "@/config/site";
+---
+<BaseLayout locale="zh" title="联系与科研合作" description="联系一合 Aequo，咨询科研 AI 产品、理论计算、机器学习工作流和科研合作项目。">
+  <section class="page-hero page-hero--compact"><div class="container"><div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>联系与合作</span></div><div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> CONTACT / COLLABORATION · 联系与合作</div><h1>从你的<em>科研问题</em>开始。</h1></div><p>介绍你正在开展的研究、希望回答的问题，或哪一种工作流可以帮助你的团队提高科研效率。</p></div></div></section>
+  <section class="section contact-section" id="inquiry"><div class="container contact-grid">
+    <div class="contact-copy"><span class="eyebrow-small">PROJECT & PRODUCT ENQUIRIES / 项目与产品咨询</span><h2>一起找到合适的<em>解决路径。</em></h2><p>对于计算研究项目，建议先简要介绍研究体系、科学问题、已有数据以及希望获得的结果。</p><div class="contact-options"><div><span class="contact-icon">01</span><div><strong>理论计算与机器学习</strong><small>DFT · AIMD · MLIP · 材料机器学习</small></div></div><div><span class="contact-icon">02</span><div><strong>科研 AI 产品</strong><small>Agent Skills · 软件 · 自动化工作流</small></div></div><div><span class="contact-icon">03</span><div><strong>科研合作</strong><small>方法开发 · 工作流集成</small></div></div></div></div>
+    <div class="contact-form-panel">{site.contact.formUrl ? <iframe src={site.contact.formUrl} title="一合科研项目咨询表单" loading="lazy" class="tally-frame"></iframe> : <div class="form-placeholder"><div class="form-placeholder-mark">一</div><span class="eyebrow-small">ENQUIRY PORTAL / 询单入口</span><h3>项目咨询入口正在配置。</h3><p>完成托管表单配置后，中文询单表单会在此显示。</p><div class="setup-hint"><strong>上线配置</strong><code>src/config/site.ts</code><span>将 <code>contact.formUrl</code> 设置为已发布的 Tally 表单地址。</span></div></div>}</div>
+  </div></section>
+  <section class="section contact-note-section"><div class="container contact-note"><span>隐私提示</span><p>请不要通过尚未配置或公开的渠道发送未发表论文、保密数据、账户凭据或受机构访问限制的材料。确认项目范围后，可以另行商定安全的文件传输方式。</p></div></section>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ProductCard from "@/components/ProductCard.astro";
+import { products } from "@/data/products";
+---
+<BaseLayout locale="zh" title="科研 AI 产品" description="探索一合 Aequo 面向化学与材料研究的 Agent Skills、科研软件和自动化工作流。">
+  <section class="page-hero page-hero--compact"><div class="container">
+    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>科研产品</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> AEQUO PRODUCT COLLECTION / 产品体系</div><h1>让科研工作，<br/><em>更高效地推进。</em></h1></div><p>专业 Agent Skills、科研软件与自动化工作流。每个产品围绕明确的研究任务设计，并说明适用输入、处理能力与实际输出。</p></div>
+  </div></section>
+  <section class="section section-products-page"><div class="container">
+    <SectionHeading eyebrow="THE PRODUCT COLLECTION / 科研产品" title="让科学工作变得<em>更连贯。</em>" text="随着更多科研工具完成验证与封装，一合产品目录将持续扩展。每项产品的当前状态都会单独标注。" />
+    <div class="product-grid product-grid--catalogue">{products.map((product) => <ProductCard product={product} locale="zh" />)}</div>
+    <div class="catalogue-note"><span class="note-mark">i</span><p>部分工作流目前处于预览或开发阶段。产品价格、授权条款及正式购买方式将在确认后发布，不对尚未确定的内容作出承诺。</p></div>
+  </div></section>
+  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">LOOKING FOR A SPECIFIC WORKFLOW?</span><h2>告诉我们，<br/>什么正在拖慢你的研究。</h2></div><a class="button button-outline-light" href="/zh/contact/">咨询工具或工作流 <span>↗</span></a></div></section>
+</BaseLayout>

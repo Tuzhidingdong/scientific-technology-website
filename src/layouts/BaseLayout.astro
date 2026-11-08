@@ -9,20 +9,29 @@ interface Props {
   description?: string;
   eyebrow?: string;
   noIndex?: boolean;
+  locale?: "en" | "zh";
 }
 
 const {
   title = "Scientific AI Products & Computational Research",
   description = site.description,
   noIndex = false,
+  locale: localeProp,
 } = Astro.props;
 
+const locale: "en" | "zh" = localeProp ?? (Astro.url.pathname === "/zh" || Astro.url.pathname.startsWith("/zh/") ? "zh" : "en");
 const pageTitle = title === "Aequo" ? title : `${title} — ${site.name}`;
-const canonical = site.url ? new URL(Astro.url.pathname, site.url).toString() : undefined;
+const pathname = Astro.url.pathname;
+const englishPath = locale === "zh" ? (pathname.replace(/^\/zh(?=\/|$)/, "") || "/") : pathname;
+const chinesePath = locale === "zh" ? pathname : `/zh${pathname === "/" ? "/" : pathname}`;
+const canonical = site.url ? new URL(pathname, site.url).toString() : undefined;
+const englishUrl = site.url ? new URL(englishPath, site.url).toString() : undefined;
+const chineseUrl = site.url ? new URL(chinesePath, site.url).toString() : undefined;
 const ogImage = site.url ? new URL(site.defaultOgImage, site.url).toString() : site.defaultOgImage;
+const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale === "zh" ? "zh-CN" : "en"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,10 +39,13 @@ const ogImage = site.url ? new URL(site.defaultOgImage, site.url).toString() : s
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    {englishUrl && <link rel="alternate" hreflang="en" href={englishUrl} />}
+    {chineseUrl && <link rel="alternate" hreflang="zh-CN" href={chineseUrl} />}
+    {englishUrl && <link rel="alternate" hreflang="x-default" href={englishUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={locale === "zh" ? "zh_CN" : "en_US"} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
@@ -44,17 +56,18 @@ const ogImage = site.url ? new URL(site.defaultOgImage, site.url).toString() : s
       "@type": "Organization",
       name: site.name,
       alternateName: site.nameZh,
-      description: site.description,
+      description,
       url: site.url || undefined,
       sameAs: [site.social.github],
+      availableLanguage: ["English", "Chinese"],
     })} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
+    <a class="skip-link" href="#main">{skipLabel}</a>
+    <SiteHeader locale={locale} />
     <main id="main">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter locale={locale} />
   </body>
 </html>

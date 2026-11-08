@@ -1,0 +1,16 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+---
+<BaseLayout locale="zh" title="技术与研究方法" description="了解一合在科研自动化、可重复计算工作流、证据关联数据系统和机器学习研究方面的技术方法。">
+  <section class="page-hero page-hero--compact"><div class="container">
+    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>技术与方法</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> TECHNOLOGY & METHODOLOGY / 技术方法</div><h1>以工程方法，<br/>支撑<em>科学发现。</em></h1></div><p>围绕真实科研中的复杂源文件、计算约束、证据质量与结果可重复性，开发可检查、可复用的研究工具和工作流。</p></div>
+  </div></section>
+  <section class="section"><div class="container technology-principles">
+    <SectionHeading eyebrow="OUR ENGINEERING PRINCIPLES / 工程原则" title="让自动化使科研<em>更加严谨。</em>" text="有价值的工作流不应隐藏不确定性，也不应取代科学判断。它应减少重复劳动，同时让方法、决策和输出保持透明、可检查。" />
+    <div class="principle-grid"><article><span>01 / DATA · 数据</span><h3>保护原始来源</h3><p>明确区分原始研究文件、派生数据、提取文本和下游分析结果。</p></article><article><span>02 / EVIDENCE · 证据</span><h3>让结论可追溯</h3><p>将提取数值和科学陈述关联到可获得的原始证据及其上下文。</p></article><article><span>03 / COMPUTE · 计算</span><h3>明确工作流边界</h3><p>采用结构化输入、记录计算设置、确定性处理和范围受控的计算任务。</p></article><article><span>04 / REVIEW · 审查</span><h3>让研究者保持主导</h3><p>在研究范围、科学解释、数据排除和专业判断节点设置明确的审查环节。</p></article></div>
+  </div></section>
+  <section class="section section-technology"><div class="container technology-grid technology-grid--reverse"><div class="technology-visual"><img src="/images/research-interface.svg" alt="科研工作流示意图" loading="lazy"/><div class="technology-caption"><span>METHOD / DATA / EVIDENCE</span><span>AEQUO / 03</span></div></div><div class="technology-copy"><div class="section-kicker"><span class="section-index">01</span><span>INTEGRATED RESEARCH WORKFLOWS / 集成科研工作流</span></div><h2>连接科研生命周期中的<em>专业工具。</em></h2><p>从文献预处理、结果特征提取，到模拟分析和论文开发，一合希望连接不同专业工具，同时明确每个工具的职责边界。</p><div class="capability-lines"><div><span>01</span> 文献与源文件预处理</div><div><span>02</span> 结构化数据与模型流程</div><div><span>03</span> 计算分析与结果报告</div></div></div></div></section>
+  <section class="section section-stack"><div class="container"><SectionHeading eyebrow="SELECTED TECHNOLOGY ECOSYSTEM / 技术生态" title="基于研究者<em>熟悉的工具。</em>" text="具体软件组合依据研究任务确定，以下是当前开发和研究工具体系中的部分技术。" /><div class="stack-wall">{["CP2K","VASP","ORCA","ASE","pymatgen","PLUMED","MACE","LAMMPS","Python","MDAnalysis","NumPy","SciPy","GNN","Matplotlib","OpenCode","Agent Skills"].map((name) => <span>{name}</span>)}</div></div></section>
+</BaseLayout>

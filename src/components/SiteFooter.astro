@@ -1,6 +1,11 @@
 ---
 import BrandMark from "@/components/BrandMark.astro";
 import { site } from "@/config/site";
+import { labels } from "@/i18n/labels";
+interface Props { locale?: "en" | "zh"; }
+const { locale = "en" } = Astro.props;
+const t = labels[locale];
+const prefix = locale === "zh" ? "/zh" : "";
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -8,28 +13,28 @@ const year = new Date().getFullYear();
     <div class="footer-main">
       <div class="footer-brand-block">
         <BrandMark light />
-        <p>Tools for research.<br />Computation for discovery.</p>
+        <p>{locale === "zh" ? "让科研工具更好用。\n让计算推动发现。" : "Tools for research.\nComputation for discovery."}</p>
       </div>
       <div class="footer-column">
-        <span class="footer-label">Explore</span>
-        <a href="/products/">Products</a>
-        <a href="/services/">Research services</a>
-        <a href="/technology/">Technology</a>
+        <span class="footer-label">{t.footerExplore}</span>
+        <a href={`${prefix}/products/`}>{t.nav[0].label}</a>
+        <a href={`${prefix}/services/`}>{t.nav[1].label}</a>
+        <a href={`${prefix}/technology/`}>{t.nav[2].label}</a>
       </div>
       <div class="footer-column">
-        <span class="footer-label">Aequo</span>
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        <span class="footer-label">{t.footerBrand}</span>
+        <a href={`${prefix}/about/`}>{locale === "zh" ? "品牌介绍" : "About"}</a>
+        <a href={`${prefix}/contact/`}>{locale === "zh" ? "联系我们" : "Contact"}</a>
         <a href={site.social.github} target="_blank" rel="noreferrer">GitHub ↗</a>
       </div>
       <div class="footer-note">
-        <span class="footer-label">Research technology</span>
-        <p>Scientific AI products and computational research for chemistry, materials, and environmental science.</p>
+        <span class="footer-label">{locale === "zh" ? "科研技术" : "Research technology"}</span>
+        <p>{t.footerDescription}</p>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© {year} Aequo · 一合</span>
-      <span>Independent research technology</span>
+      <span>{t.footerNote}</span>
     </div>
   </div>
 </footer>

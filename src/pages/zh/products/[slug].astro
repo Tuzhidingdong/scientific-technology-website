@@ -1,0 +1,40 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { products, getProduct } from "@/data/products";
+import { productCopy, statusLabel } from "@/i18n/products.zh";
+import { labels } from "@/i18n/labels";
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug } }));
+}
+
+const product = getProduct(Astro.params.slug ?? "");
+if (!product) throw new Error("Product not found");
+const copy = productCopy(product, "zh");
+const statusClass = product.status === "Open-source" ? "status--open" : product.status === "Preview" ? "status--preview" : "status--progress";
+const t = labels.zh;
+---
+<BaseLayout locale="zh" title={copy.name} description={copy.summary}>
+  <section class="page-hero page-hero--detail"><div class="container">
+    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><a href="/zh/products/">科研产品</a><span>/</span><span>{copy.name}</span></div>
+    <div class="detail-hero-grid"><div>
+      <div class="hero-eyebrow"><span class="eyebrow-dot"></span> {copy.category.toUpperCase()}</div>
+      <div class="detail-number">AEQUO PRODUCT / {product.number}</div>
+      <h1>{copy.name}</h1><p class="detail-lede">{copy.summary}</p>
+      <div class="detail-status-row"><span class:list={["status-pill", statusClass]}>{statusLabel(product.status, "zh")}</span><span class="detail-audience">{copy.audience}</span></div>
+    </div>
+    <div class="detail-visual"><div class="detail-visual-grid"></div><div class="detail-visual-orbit orbit-one"></div><div class="detail-visual-orbit orbit-two"></div><div class="detail-visual-core">一<span>合</span></div><div class="detail-visual-label">科研工作流<br/>/{product.number}</div></div>
+    </div>
+  </div></section>
+  <section class="section detail-content"><div class="container detail-layout">
+    <div class="detail-main">
+      <div class="section-kicker"><span>{t.overview}</span></div>
+      <h2>围绕真实的<em>科研任务设计。</em></h2>
+      <p class="detail-description">{copy.description}</p>
+      <div class="detail-block"><h3>{t.capabilities}</h3><ul class="check-list">{copy.capabilities.map((item) => <li>{item}</li>)}</ul></div>
+      <div class="detail-two-col"><div class="detail-block"><h3>{t.inputs}</h3><ul>{copy.inputs.map((item) => <li>{item}</li>)}</ul></div><div class="detail-block"><h3>{t.outputs}</h3><ul>{copy.outputs.map((item) => <li>{item}</li>)}</ul></div></div>
+      <div class="detail-block"><h3>{t.technology}</h3><div class="tag-list tag-list--large">{product.stack.map((tag) => <span>{tag}</span>)}</div></div>
+    </div>
+    <aside class="detail-aside"><span class="eyebrow-small">{t.availability}</span><h3>{statusLabel(product.status, "zh")}</h3><p>{copy.availability}</p><a class="button button-primary button-full" href="/zh/contact/">{t.enquire} <span>↗</span></a>{product.repository && <a class="text-link detail-repo" href={product.repository} target="_blank" rel="noreferrer">{copy.repositoryLabel} <span>↗</span></a>}<div class="aside-rule"></div><span class="eyebrow-small">需要相关解决方案？</span><p>可以讨论如何将现有工作流适配到你的研究环境，或与计算研究项目组合使用。</p><a class="text-link" href="/zh/services/">了解科研计算服务 <span>→</span></a></aside>
+  </div></section>
+</BaseLayout>

@@ -1,21 +1,24 @@
 ---
 import type { Product } from "@/data/products";
-interface Props { product: Product; }
-const { product } = Astro.props;
+import { productCopy, statusLabel } from "@/i18n/products.zh";
+interface Props { product: Product; locale?: "en" | "zh"; }
+const { product, locale = "en" } = Astro.props;
+const copy = productCopy(product, locale);
 const statusClass = product.status === "Open-source" ? "status--open" : product.status === "Preview" ? "status--preview" : "status--progress";
+const detailHref = `${locale === "zh" ? "/zh" : ""}/products/${product.slug}/`;
 ---
 <article class="product-card">
   <div class="product-card-top">
     <span class="product-number">{product.number}</span>
-    <span class:list={["status-pill", statusClass]}>{product.status}</span>
+    <span class:list={["status-pill", statusClass]}>{statusLabel(product.status, locale)}</span>
   </div>
   <div class="product-card-content">
-    <span class="eyebrow-small">{product.category}</span>
-    <h3><a href={`/products/${product.slug}/`}>{product.name}<span aria-hidden="true"> ↗</span></a></h3>
-    <p>{product.summary}</p>
+    <span class="eyebrow-small">{copy.category}</span>
+    <h3><a href={detailHref}>{copy.name}<span aria-hidden="true"> ↗</span></a></h3>
+    <p>{copy.summary}</p>
   </div>
   <div class="product-card-bottom">
     <div class="tag-list">{product.stack.slice(0, 3).map((tag) => <span>{tag}</span>)}</div>
-    <a class="text-link" href={`/products/${product.slug}/`}>Explore product <span aria-hidden="true">→</span></a>
+    <a class="text-link" href={detailHref}>{locale === "zh" ? "查看产品" : "Explore product"} <span aria-hidden="true">→</span></a>
   </div>
 </article>

@@ -1,27 +1,38 @@
 ---
 import BrandMark from "@/components/BrandMark.astro";
-import { site } from "@/config/site";
+import { labels } from "@/i18n/labels";
+interface Props { locale?: "en" | "zh"; }
+const { locale = "en" } = Astro.props;
+const t = labels[locale];
 const currentPath = Astro.url.pathname;
+const isZh = locale === "zh";
+const switchPath = isZh ? (currentPath.replace(/^\/zh(?=\/|$)/, "") || "/") : `/zh${currentPath === "/" ? "/" : currentPath}`;
 ---
 <header class="site-header">
   <div class="container header-inner">
     <BrandMark />
-    <nav class="desktop-nav" aria-label="Main navigation">
-      {site.navigation.map((item) => (
-        <a class:list={["nav-link", currentPath.startsWith(item.href) && "is-active"]} href={item.href}>{item.label}</a>
+    <nav class="desktop-nav" aria-label={isZh ? "主导航" : "Main navigation"}>
+      {t.nav.map((item) => (
+        <a class:list={["nav-link", currentPath.startsWith(item.href) && item.href !== "/zh/" && "is-active", currentPath === item.href && "is-active"]} href={item.href}>{item.label}</a>
       ))}
     </nav>
-    <a class="header-cta" href="/contact/">
-      Start a conversation
-      <span aria-hidden="true">↗</span>
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
+    <div class="header-actions">
+      <a class="language-switch" href={switchPath} lang={isZh ? "en" : "zh-CN"} aria-label={isZh ? "Switch to English" : "切换至中文"}>
+        <span class="language-globe" aria-hidden="true">文</span>{t.language}
+      </a>
+      <a class="header-cta" href={isZh ? "/zh/contact/" : "/contact/"}>
+        {t.contact}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <button class="menu-toggle" type="button" aria-label={isZh ? "打开导航" : "Open navigation"} aria-expanded="false" aria-controls="mobile-navigation">
       <span></span><span></span>
     </button>
   </div>
-  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
-    {site.navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-    <a href="/contact/">Start a conversation ↗</a>
+  <nav class="mobile-nav" id="mobile-navigation" aria-label={isZh ? "移动端导航" : "Mobile navigation"} hidden>
+    {t.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a class="mobile-language-switch" href={switchPath}>{isZh ? "English" : "中文"} ↗</a>
+    <a href={isZh ? "/zh/contact/" : "/contact/"}>{t.contact} ↗</a>
   </nav>
 </header>
 <script>

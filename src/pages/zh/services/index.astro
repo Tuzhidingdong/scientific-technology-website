@@ -1,0 +1,20 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { servicesZh } from "@/i18n/services.zh";
+---
+<BaseLayout locale="zh" title="理论计算与机器学习科研服务" description="一合提供 DFT、AIMD、增强采样、机器学习原子间势和数据驱动材料研究服务。">
+  <section class="page-hero page-hero--compact"><div class="container">
+    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>科研计算服务</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> COMPUTATIONAL RESEARCH / 理论计算研究</div><h1>从科学问题出发，<br/>获得<em>计算研究答案。</em></h1></div><p>围绕第一性原理计算、原子尺度动力学、机器学习势函数和数据驱动材料分析，提供面向科研问题的计算支持。</p></div>
+  </div></section>
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="METHODS & CAPABILITIES / 方法与能力" title="相互衔接的<em>计算研究方法。</em>" text="具体方法取决于科学问题、体系规模、时间尺度、现有证据和所需理论精度。项目开始前会评估研究范围与技术可行性。" />
+    <div class="service-catalogue">{servicesZh.map((service) => <article class="service-detail"><div class="service-detail-number">{service.number}</div><div class="service-detail-main"><span class="eyebrow-small">{service.eyebrow}</span><h3>{service.title}</h3><p>{service.summary}</p><div class="detail-two-col service-detail-lists"><div><strong>研究方法</strong><ul>{service.methods.map((method) => <li>{method}</li>)}</ul></div><div><strong>可协商的交付成果</strong><ul>{service.deliverables.map((item) => <li>{item}</li>)}</ul></div></div></div></article>)}</div>
+  </div></section>
+  <section class="section section-process"><div class="container">
+    <SectionHeading eyebrow="COLLABORATION PROCESS / 合作流程" title="从需求评估到<em>研究交付。</em>" text="每个项目都从明确科学问题开始。最终方法、计算参数、交付内容和时间安排将根据具体项目协商确定。" />
+    <div class="process-grid"><div><span>01</span><h3>需求沟通</h3><p>讨论科学问题、研究体系、现有数据和希望得到的认识。</p></div><div><span>02</span><h3>方案设计</h3><p>评估可行性，提出模型、方法、验证检查和项目计划。</p></div><div><span>03</span><h3>计算执行</h3><p>依据约定方案构建并执行计算或机器学习工作流，记录关键设置。</p></div><div><span>04</span><h3>分析交付</h3><p>分析结果、说明局限性，并整理图件和技术交付文件。</p></div></div>
+  </div></section>
+  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">START WITH THE SCIENCE</span><h2>一起评估你的<br/>科研问题。</h2><p>介绍研究体系、希望回答的问题，以及现有的数据和计算条件。</p></div><a class="button button-outline-light" href="/zh/contact/">讨论科研项目 <span>↗</span></a></div></section>
+</BaseLayout>
