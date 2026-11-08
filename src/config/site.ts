@@ -6,8 +6,8 @@ export const site = {
   tagline: "Tools for research. Computation for discovery.",
   description:
     "Scientific AI products and computational research services for chemistry, materials science, and environmental research.",
-  // Set the production domain before launch. Leave empty while the domain is undecided.
-  url: "",
+  // Provided by Astro's SITE setting when SITE_URL is configured in the build environment.
+  url: import.meta.env.SITE ?? "",
   locale: "en",
   defaultOgImage: "/images/hero-network.svg",
   contact: {

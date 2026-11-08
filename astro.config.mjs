@@ -1,9 +1,13 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
-// Static-first by design: no server adapter or database is required for V1.
+// Set SITE_URL in the deployment environment when a public domain is assigned.
+// Static generation stays independent of a server-side runtime.
+const siteUrl = process.env.SITE_URL?.replace(/\/+$/, "");
+
 export default defineConfig({
   output: "static",
+  ...(siteUrl ? { site: siteUrl } : {}),
   vite: {
     plugins: [tailwindcss()],
   },

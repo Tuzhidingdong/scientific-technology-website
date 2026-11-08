@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/generate-sitemap.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "build:static": "astro build && node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
     "astro": "^7.4.7"
