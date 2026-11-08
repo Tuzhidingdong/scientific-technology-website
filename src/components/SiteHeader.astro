@@ -38,11 +38,14 @@ const switchPath = isZh ? (currentPath.replace(/^\/zh(?=\/|$)/, "") || "/") : `/
 <script>
   const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const mobileNav = document.querySelector<HTMLElement>("#mobile-navigation");
+  const isChinese = document.documentElement.lang === "zh-CN";
   toggle?.addEventListener("click", () => {
     if (!mobileNav) return;
     const isOpen = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", String(!isOpen));
-    toggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+    toggle.setAttribute("aria-label", isOpen
+      ? (isChinese ? "打开导航" : "Open navigation")
+      : (isChinese ? "关闭导航" : "Close navigation"));
     mobileNav.hidden = isOpen;
     document.body.classList.toggle("menu-open", !isOpen);
   });
@@ -50,7 +53,7 @@ const switchPath = isZh ? (currentPath.replace(/^\/zh(?=\/|$)/, "") || "/") : `/
     link.addEventListener("click", () => {
       mobileNav.hidden = true;
       toggle?.setAttribute("aria-expanded", "false");
-      toggle?.setAttribute("aria-label", "Open navigation");
+      toggle?.setAttribute("aria-label", isChinese ? "打开导航" : "Open navigation");
       document.body.classList.remove("menu-open");
     });
   });
