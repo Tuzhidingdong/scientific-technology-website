@@ -512,3 +512,9 @@ html[lang="zh-CN"] .product-system-heading h2 { line-height: 1.18; letter-spacin
 /* Product-to-agent integration notes */
 .product-boundary--compact { margin-top: 18px; padding: 16px 18px; }
 .product-boundary--compact p { margin-top: 7px; }
+
+
+/* Application readiness and evidence labels */
+.application-state { display: block; margin-top: 13px; color: #2f7188; font-size: .63rem; font-weight: 700; letter-spacing: .035em; line-height: 1.65; text-decoration: none; }
+a.application-state:hover { color: #164c60; text-decoration: underline; text-underline-offset: 3px; }
+.application-card .application-state + h3 { margin-top: 12px; }
