@@ -507,3 +507,8 @@ html[lang="zh-CN"] .product-system-heading h2 { line-height: 1.18; letter-spacin
   .collaboration-card { min-height: 0; padding: 23px; }
   .research-band-lede { font-size: .79rem; }
 }
+
+
+/* Product-to-agent integration notes */
+.product-boundary--compact { margin-top: 18px; padding: 16px 18px; }
+.product-boundary--compact p { margin-top: 7px; }

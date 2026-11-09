@@ -2,10 +2,13 @@
 interface Props {
   compact?: boolean;
   light?: boolean;
+  locale?: "en" | "zh";
 }
-const { compact = false, light = false } = Astro.props;
+const { compact = false, light = false, locale = "en" } = Astro.props;
+const homeHref = locale === "zh" ? "/zh/" : "/";
+const homeLabel = locale === "zh" ? "一合 Aequo 首页" : "Aequo — 一合 home";
 ---
-<a class:list={["brand", compact && "brand--compact", light && "brand--light"]} href="/" aria-label="Aequo — 一合 home">
+<a class:list={["brand", compact && "brand--compact", light && "brand--light"]} href={homeHref} aria-label={homeLabel}>
   <span class="brand-symbol" aria-hidden="true">
     <svg viewBox="0 0 48 48" fill="none">
       <path d="M8 14.5 24 5l16 9.5v19L24 43 8 33.5v-19Z" stroke="currentColor" stroke-width="1.6"/>
