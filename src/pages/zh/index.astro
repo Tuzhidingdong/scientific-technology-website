@@ -2,94 +2,72 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import ProductCard from "@/components/ProductCard.astro";
-import ServiceCard from "@/components/ServiceCard.astro";
 import { products } from "@/data/products";
-import { servicesZh } from "@/i18n/services.zh";
 ---
-<BaseLayout
-  locale="zh"
-  title="科研 AI 产品与计算研究服务"
-  description="一合 Aequo 面向化学、材料与环境科学，开发科研 AI 产品、Agent Skills 和自动化工作流，并提供理论计算与机器学习科研服务。"
->
+<BaseLayout locale="zh" title="专业智能体赋能：让 Agent 具备科学家与工程师的能力" description="一合 Aequo 将科学知识、研究方法、计算工具、工程经验和验证机制转化为专业智能体能力，帮助用户构建和持续改进自己的 Agent。">
   <section class="hero-section hero-section--zh">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> 一合 · AEQUO / 科研技术</div>
-        <h1>让科研工具更好用。<br/><em>让计算推动发现。</em></h1>
-        <p class="hero-lede">面向化学、材料与环境科学，提供科研 AI 产品、专业自动化工作流，以及先进计算与机器学习研究服务。</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="/zh/products/">探索科研产品 <span>↗</span></a>
-          <a class="button button-quiet" href="/zh/services/">科研计算服务 <span>→</span></a>
-        </div>
-        <div class="hero-proof">
-          <span class="proof-label">核心方向</span>
-          <div class="proof-tags"><span>科研 AI</span><span>第一性原理计算</span><span>机器学习</span></div>
-        </div>
+        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> 一合 · AEQUO / 智能体赋能实验室</div>
+        <h1>赋能你的智能体。<br/><em>延展你的专业能力。</em></h1>
+        <p class="hero-lede">将科学知识、专业方法、计算工具与工程经验，转化为你自己的 Agent 能够使用的专业能力。</p>
+        <div class="hero-actions"><a class="button button-primary" href="/zh/enablement/">了解智能体赋能 <span>↗</span></a><a class="button button-quiet" href="/zh/products/">查看产品与框架 <span>→</span></a></div>
+        <div class="hero-proof"><span class="proof-label">我们的理念</span><div class="proof-tags"><span>传授方法</span><span>赋予执行能力</span><span>验证实际成果</span></div></div>
       </div>
-      <div class="hero-visual-wrap">
-        <div class="hero-visual-frame">
-          <img src="/images/hero-network.svg" alt="原子尺度界面、分子配位网络与计算数据的科研风格原创可视化" />
-          <div class="visual-label visual-label--top"><span class="visual-live"></span> 原子尺度建模 / 01</div>
-          <div class="visual-label visual-label--bottom">结构 · 动力学 · 能量</div>
-          <div class="visual-index">AEQ—001</div>
-        </div>
-        <div class="hero-side-note">RESEARCH<br/>IN MOTION</div>
-      </div>
+      <div class="hero-visual-wrap"><div class="hero-visual-frame">
+        <img src="/images/hero-network.svg" alt="知识、模型与计算工作流相互连接的原创科研风格可视化" />
+        <div class="visual-label visual-label--top"><span class="visual-live"></span> KNOWLEDGE / METHODS / AGENTS</div>
+        <div class="visual-label visual-label--bottom">专业能力 · 执行 · 证据</div><div class="visual-index">AEQ—001</div>
+      </div><div class="hero-side-note">EXPERTISE<br/>IN ACTION</div></div>
     </div>
-    <div class="hero-bottom-line">
-      <div class="container hero-bottom-inner"><span>独立科研技术品牌</span><span>科研软件 <i>·</i> 计算模拟 <i>·</i> AI 工作流</span></div>
-    </div>
+    <div class="hero-bottom-line"><div class="container hero-bottom-inner"><span>专业智能体赋能实验室</span><span>科学研究 <i>·</i> 计算工程 <i>·</i> 工业智能</span></div></div>
   </section>
 
-  <section class="intro-strip">
-    <div class="container intro-grid">
-      <p class="intro-lead">让科研工作，以更连贯的方式推进。</p>
-      <p class="intro-text">一合将专业科研工具、结构化科学工作流与原子尺度计算结合起来，帮助研究者处理复杂数据、提高研究效率，并获得更清晰的科学认识。</p>
-    </div>
-  </section>
+  <section class="intro-strip"><div class="container intro-grid">
+    <p class="intro-lead">不只是让 AI 完成任务，而是教会你的 Agent 如何做好专业工作。</p>
+    <p class="intro-text">一合帮助用户构建能够理解专业问题、遵循科学方法、操作真实工具、组织多步骤工作流，并检查自身输出质量的智能体。你可以按需使用单项能力，也可以围绕自己的需求组合成更完整的系统。</p>
+  </div></section>
 
-  <section class="section section-products" id="products">
-    <div class="container">
-      <SectionHeading index="01" eyebrow="SCIENTIFIC AI PRODUCTS / 科研 AI 产品" title="为真实科研任务打造的<em>工具与工作流。</em>" text="涵盖 Agent Skills、科研软件和自动化流程，围绕明确的研究任务设计输入、处理步骤与输出成果。" />
-      <div class="product-grid">{products.filter((p) => p.featured).map((product) => <ProductCard product={product} locale="zh" />)}</div>
-      <div class="section-bottom-link"><span>持续扩展的一合科研产品体系</span><a class="text-link" href="/zh/products/">查看全部产品 <span>→</span></a></div>
+  <section class="section section-journey"><div class="container">
+    <SectionHeading index="01" eyebrow="THE SCIENTIFIC JOURNEY / 科学研究的完整过程" title="科学家的工作，从<em>发现问题到创造价值。</em>" text="科学能力不是单一任务，而是发现值得研究的问题、严谨地研究问题、提出解决方案，并将知识转化为实际成果的完整能力。" />
+    <div class="journey-grid">
+      <article class="journey-card"><span>01 / DISCOVER · 发现问题</span><h3>找到值得研究的问题</h3><p>理解现实需求与科学现象，调研已有知识，识别研究空白，凝练可检验的问题。</p></article>
+      <article class="journey-card"><span>02 / INVESTIGATE · 研究问题</span><h3>深入理解问题</h3><p>选择合适的理论、实验、计算、模型与证据，研究问题背后的规律和机制。</p></article>
+      <article class="journey-card"><span>03 / SOLVE · 解决问题</span><h3>提出有效的方案</h3><p>基于经过验证的研究结果，开展材料设计、方法改进、过程优化和实际问题诊断。</p></article>
+      <article class="journey-card"><span>04 / TRANSLATE · 成果转化</span><h3>让成果创造价值</h3><p>通过论文、专利等方式表达和保护知识，并推动适合的成果走向产品与产业实践。</p></article>
     </div>
-  </section>
+    <p class="journey-note">这四个阶段彼此关联、持续迭代，并不是必须整体购买的一次性流程。用户可以让 Agent 参与其中任何一个阶段，也可以根据需要逐步扩展它的职责。</p>
+  </div></section>
 
-  <section class="section section-services">
-    <div class="container">
-      <div class="services-intro">
-        <SectionHeading index="02" eyebrow="COMPUTATIONAL RESEARCH / 理论计算与机器学习" title="从原子尺度模型，到<em>科研机理认识。</em>" text="围绕具体科学问题，提供第一性原理计算、原子尺度动力学、机器学习势函数及材料数据建模等科研支持。" />
-        <a class="button button-dark" href="/zh/services/">了解科研服务 <span>↗</span></a>
-      </div>
-      <div class="service-list">{servicesZh.slice(0, 4).map((service) => <ServiceCard service={service} locale="zh" />)}</div>
+  <section class="section section-enablement-preview"><div class="container technology-grid">
+    <div class="technology-visual"><img src="/images/research-interface.svg" alt="专业方法、科研数据与计算工具相互连接的示意图" loading="lazy"/><div class="technology-caption"><span>AGENT CAPABILITY ENGINEERING</span><span>AEQUO / 02</span></div></div>
+    <div class="technology-copy">
+      <div class="section-kicker"><span class="section-index">02</span><span>AGENT ENABLEMENT / 智能体赋能</span></div>
+      <h2>让 Agent 具备开展<em>专业工作的能力。</em></h2>
+      <p>我们将专业经验工程化为可复用的知识、方法、工具、工作流和验证机制，帮助用户在自己的工作环境中构建和持续改进智能体。</p>
+      <div class="capability-lines"><div><span>01</span> 领域知识与研究上下文</div><div><span>02</span> 科学方法与工程方法</div><div><span>03</span> 工具调用、执行与协作</div><div><span>04</span> 证据、验证与人工审查</div></div>
+      <a class="text-link" href="/zh/enablement/">了解智能体赋能 <span>→</span></a>
     </div>
-  </section>
+  </div></section>
 
-  <section class="section section-technology">
-    <div class="container technology-grid">
-      <div class="technology-visual"><img src="/images/research-interface.svg" alt="结合原子界面结构、自由能曲线与数据分析的科研工作流示意图" loading="lazy" /><div class="technology-caption"><span>科研计算工作流</span><span>AEQUO / 02</span></div></div>
-      <div class="technology-copy">
-        <div class="section-kicker"><span class="section-index">03</span><span>METHODS & TECHNOLOGY / 方法与技术</span></div>
-        <h2>以科学方法为基础。<br/><em>以可重复性为设计原则。</em></h2>
-        <p>真正有用的科研自动化不只是一个提示词。它需要明确的输入、确定性处理、可追溯证据、清晰的人工审查节点，以及研究者能够检查和复用的输出。</p>
-        <div class="capability-lines"><div><span>01</span> 证据关联的科研数据工作流</div><div><span>02</span> 第一性原理与分子模拟</div><div><span>03</span> 机器学习科研流程</div></div>
-        <a class="text-link" href="/zh/technology/">了解技术方法 <span>→</span></a>
-      </div>
+  <section class="section section-products" id="products"><div class="container">
+    <SectionHeading index="03" eyebrow="PRODUCTS & FRAMEWORKS / 产品与框架" title="为构建<em>自己的专业智能体</em>提供工具。" text="展示真实的软件、科研工作流与开发框架。每个项目都会说明当前能做什么、如何使用，以及尚未覆盖的边界。" />
+    <div class="product-grid">{products.filter((product) => product.featured).map((product) => <ProductCard product={product} locale="zh" />)}</div>
+    <div class="section-bottom-link"><span>可复用的能力资产，明确标注状态与边界</span><a class="text-link" href="/zh/products/">查看产品与框架 <span>→</span></a></div>
+  </div></section>
+
+  <section class="research-band"><div class="container research-band-inner">
+    <div><div class="section-kicker section-kicker--light"><span class="section-index">04</span><span>WHERE AGENTS CAN BE APPLIED / 应用方向</span></div><h2>从科学问题，<br/>走向<em>产业实践。</em></h2><p class="research-band-lede">同一套赋能理念可以应用于不同领域。具体方法和工具应当由问题决定，而不是让问题迁就某个通用工作流。</p><a class="text-link text-link--light" href="/zh/applications/">查看应用实践 <span>→</span></a></div>
+    <div class="domain-grid">
+      <div><span>01</span><strong>科研知识智能</strong><small>文献 · 数据 · 科学写作</small></div>
+      <div><span>02</span><strong>计算科学</strong><small>量子化学 · 多尺度仿真</small></div>
+      <div><span>03</span><strong>科学问题求解</strong><small>机器学习 · 材料 · 过程模型</small></div>
+      <div><span>04</span><strong>工业智能</strong><small>诊断 · 调度 · 决策支持</small></div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="research-band">
-    <div class="container research-band-inner">
-      <div><div class="section-kicker section-kicker--light"><span class="section-index">04</span><span>RESEARCH DOMAINS / 研究领域</span></div><h2>聚焦复杂的<em>化学与材料体系。</em></h2></div>
-      <div class="domain-grid">
-        <div><span>01</span><strong>电化学界面</strong><small>离子溶剂化 · 界面层 · 水系电池</small></div>
-        <div><span>02</span><strong>反应与表面化学</strong><small>催化 · 吸附 · 自由能景观</small></div>
-        <div><span>03</span><strong>环境化学</strong><small>转化路径 · 界面过程</small></div>
-        <div><span>04</span><strong>材料信息学</strong><small>文献数据 · 机器学习 · 材料筛选</small></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-cta"><div class="container cta-panel"><div class="cta-decoration" aria-hidden="true">一</div><div class="cta-copy"><div class="section-kicker"><span>LET'S WORK ON WHAT'S NEXT</span></div><h2>有值得深入研究的<br/><em>科学问题？</em></h2><p>了解科研工具，讨论计算项目，或为你的课题组设计更高效的工作流。</p></div><a class="button button-primary" href="/zh/contact/">开始交流 <span>↗</span></a></div></section>
+  <section class="section section-cta"><div class="container cta-panel">
+    <div class="cta-decoration" aria-hidden="true">一</div><div class="cta-copy"><div class="section-kicker"><span>TEACH THE METHOD. BUILD THE CAPABILITY.</span></div><h2>你的 Agent，你的工作流。<br/><em>让专业能力持续延伸。</em></h2><p>可以从一个明确任务开始，也可以讨论如何为你现有的智能体环境赋予更深入的专业能力。</p></div>
+    <a class="button button-primary" href="/zh/services/">了解合作方式 <span>↗</span></a>
+  </div></section>
 </BaseLayout>

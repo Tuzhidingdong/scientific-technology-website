@@ -4,79 +4,36 @@ import SectionHeading from "@/components/SectionHeading.astro";
 import ProductCard from "@/components/ProductCard.astro";
 import { products } from "@/data/products";
 ---
-<BaseLayout title="Scientific AI Products" description="Explore Aequo research Agent Skills, scientific software, and automation workflows for chemistry and materials science.">
-  <section class="page-hero page-hero--compact">
-    <div class="container">
-      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Products</span></div>
-      <div class="page-hero-grid">
-        <div>
-          <div class="hero-eyebrow"><span class="eyebrow-dot"></span> AEQUO PRODUCT COLLECTION</div>
-          <h1>Tools that move<br/><em>research forward.</em></h1>
-        </div>
-        <p>Purpose-built research workflows and scientific software for chemistry and materials research. Explore what each tool takes in, what it produces, and where its current development boundaries lie.</p>
-      </div>
+<BaseLayout title="Products & Frameworks for Professional Agents" description="Explore Aequo's real scientific software, reusable research workflows, and agent-development frameworks, with clear availability, prerequisites, and boundaries.">
+  <section class="page-hero page-hero--compact"><div class="container">
+    <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Products & Frameworks</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> PRODUCTS / REUSABLE CAPABILITY ASSETS</div><h1>Tools and frameworks<br/>to build <em>your own capability.</em></h1></div><p>Explore software, research workflows, and development frameworks that can form part of a user's professional Agent environment. Each project states what it actually does, what it requires, and where its current boundaries lie.</p></div>
+  </div></section>
+
+  <section class="section product-system-section"><div class="container">
+    <div class="product-system-heading">
+      <div class="section-kicker"><span>HOW THE CURRENT ASSETS RELATE</span></div>
+      <h2>Independent building blocks.<br/><em>Not a locked, one-click platform.</em></h2>
+      <p>Some projects have explicit file-based hand-offs; others are independent utilities or development frameworks. They are presented as practical assets that users can inspect and potentially integrate into their own workflows.</p>
     </div>
-  </section>
-  <section class="section product-system-section">
-    <div class="container">
-      <div class="product-system-heading">
-        <div class="section-kicker"><span>HOW THE TOOLS FIT TOGETHER</span></div>
-        <h2>A modular research pathway,<br/><em>not a locked platform.</em></h2>
-        <p>The tools address different stages of a research project. The literature and result-extraction repositories have an explicit file-based hand-off. Scientific utilities can be used independently, while manuscript work remains author-directed.</p>
+    <div class="product-system-layout">
+      <div class="product-system-main">
+        <article class="product-system-node"><span>01 / LITERATURE INTAKE</span><h3>Discover, screen, and prepare sources</h3><p>Chem-Literature creates a paired MAIN/SI corpus and per-paper preprocessing packages. Its structured output is the input boundary for the downstream result-extraction project.</p><a href="/products/research-literature-pipeline/">Explore literature workflow <b>↗</b></a></article>
+        <div class="product-system-connector"><span>research_corpus_paired.csv + evidence packages</span><i>↓</i></div>
+        <article class="product-system-node"><span>02 / RESULT STRUCTURING</span><h3>Extract values with their evidence</h3><p>Feature_create is designed to read the existing paired corpus and parsed packages to produce evidence-linked result records and a feature dictionary. It remains in development.</p><a href="/products/scientific-result-extraction/">Explore extraction workflow <b>↗</b></a></article>
+        <div class="product-system-connector"><span>Author-selected evidence and project files</span><i>↓</i></div>
+        <article class="product-system-node"><span>04 / MANUSCRIPT PROJECT</span><h3>Develop a paper through controlled iterations</h3><p>SMAF is a private development framework for scoped writing, data provenance, dependency-aware updates, and author-approved review.</p><a href="/products/manuscript-project-workflow/">Explore manuscript workflow <b>↗</b></a></article>
       </div>
-      <div class="product-system-layout">
-        <div class="product-system-main">
-          <article class="product-system-node">
-            <span>01 / LITERATURE INTAKE</span>
-            <h3>Discover, screen & prepare sources</h3>
-            <p>Chem-Literature builds a paired MAIN/SI corpus and per-paper preprocessing packages.</p>
-            <a href="/products/research-literature-pipeline/">Explore literature workflow <b>↗</b></a>
-          </article>
-          <div class="product-system-connector"><span>CSV + evidence packages</span><i>↓</i></div>
-          <article class="product-system-node">
-            <span>02 / RESULT STRUCTURING</span>
-            <h3>Extract values with their evidence</h3>
-            <p>Feature_create reads the existing paired corpus and parsed packages to build result records and a feature dictionary.</p>
-            <a href="/products/scientific-result-extraction/">Explore extraction workflow <b>↗</b></a>
-          </article>
-          <div class="product-system-connector"><span>Author-selected evidence & project files</span><i>↓</i></div>
-          <article class="product-system-node">
-            <span>04 / MANUSCRIPT PROJECT</span>
-            <h3>Develop a paper through controlled iterations</h3>
-            <p>SMAF is designed to manage scoped writing, data provenance, dependency-aware updates, and review under author approval.</p>
-            <a href="/products/manuscript-project-workflow/">Explore manuscript workflow <b>↗</b></a>
-          </article>
-        </div>
-        <aside class="product-system-side">
-          <span>03 / SHARED SCIENTIFIC UTILITIES</span>
-          <h3>Analyse, calculate & visualise</h3>
-          <p>The open-source toolkit offers reusable functions for scientific data analysis, selected simulation input/output tasks, and publication graphics. It is a separate utility layer, not an automatic step in the chain.</p>
-          <a href="/products/scientific-computing-toolkit/">Explore the toolkit <b>↗</b></a>
-          <div class="product-system-side-note">Use independently or alongside a research workflow in the user's own environment.</div>
-        </aside>
-      </div>
-      <div class="catalogue-note product-system-note">
-        <span class="note-mark">i</span>
-        <p>These are separate repositories and tools, not a single turnkey service. Handoffs require the documented files and user-controlled project setup; status labels distinguish preview, open-source, and development-stage work.</p>
-      </div>
+      <aside class="product-system-side"><span>03 / SHARED SCIENTIFIC UTILITIES</span><h3>Analyse, calculate, and visualise</h3><p>The MIT-licensed toolkit offers reusable functions for scientific data analysis, selected simulation input/output tasks, and publication graphics. It is an independent utility layer, not an automatic step in the chain.</p><a href="/products/scientific-computing-toolkit/">Explore the toolkit <b>↗</b></a><div class="product-system-side-note">Use it in the user's own research environment, or consider integrating suitable functions into an Agent workflow.</div></aside>
     </div>
-  </section>
-  <section class="section section-products-page">
-    <div class="container">
-      <SectionHeading eyebrow="THE PRODUCT COLLECTION" title="Scientific work, made <em>more coherent.</em>" text="Compare the current capabilities, inputs, outputs, workflow steps, and limitations of each offering. New capabilities will be described as they are implemented and validated." />
-      <div class="product-grid product-grid--catalogue">
-        {products.map((product) => <ProductCard product={product} />)}
-      </div>
-      <div class="catalogue-note">
-        <span class="note-mark">i</span>
-        <p>Preview and in-development workflows are not represented as production-ready software. Prices, service levels, and licence terms are stated only where they have been confirmed.</p>
-      </div>
-    </div>
-  </section>
-  <section class="dark-cta">
-    <div class="container dark-cta-inner">
-      <div><span class="section-kicker section-kicker--light">LOOKING FOR A SPECIFIC WORKFLOW?</span><h2>Tell us what slows<br/>your research down.</h2></div>
-      <a class="button button-outline-light" href="/contact/">Discuss a tool or workflow <span>↗</span></a>
-    </div>
-  </section>
+    <div class="catalogue-note product-system-note"><span class="note-mark">i</span><p>These repositories are not one integrated application. Nor are all of them packaged as install-and-run Agent plugins. Depending on the user's Agent framework and environment, integration may require adaptation, tool wrappers, configuration, and validation. Product pages distinguish public, preview, private, and development-stage assets.</p></div>
+  </div></section>
+
+  <section class="section section-products-page"><div class="container">
+    <SectionHeading eyebrow="THE CURRENT COLLECTION" title="Real projects. <em>Clear status and boundaries.</em>" text="Review the actual functions, inputs, outputs, workflow steps, prerequisites, and limitations of each project. We will describe an asset as Agent-ready only when its integration and validation support that claim." />
+    <div class="product-grid product-grid--catalogue">{products.map((product) => <ProductCard product={product} />)}</div>
+    <div class="catalogue-note"><span class="note-mark">i</span><p>Preview and in-development workflows are not represented as production-ready software. The open-source toolkit remains under its stated MIT licence; private development frameworks are not offered as public downloads. Prices, service levels, and licence terms are stated only where confirmed.</p></div>
+  </div></section>
+
+  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">NEED A CAPABILITY THAT IS NOT HERE YET?</span><h2>Let's define what your Agent<br/><em>needs to learn and do.</em></h2></div><a class="button button-outline-light" href="/services/">Discuss a capability <span>↗</span></a></div></section>
 </BaseLayout>

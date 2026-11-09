@@ -13,22 +13,21 @@ interface Props {
 }
 
 const {
-  title = "Scientific AI Products & Computational Research",
+  title = "Professional Agent Enablement",
   description = site.description,
   noIndex: noIndexProp = false,
   locale: localeProp,
 } = Astro.props;
 
 const locale: "en" | "zh" = localeProp ?? (Astro.url.pathname === "/zh" || Astro.url.pathname.startsWith("/zh/") ? "zh" : "en");
-const pageTitle = title === "Aequo" ? title : `${title} — ${site.name}`;
+const pageTitle = title === "Aequo" ? title : [title, site.name].join(" — ");
 const pathname = Astro.url.pathname;
 const englishPath = locale === "zh" ? (pathname.replace(/^\/zh(?=\/|$)/, "") || "/") : pathname;
-const chinesePath = locale === "zh" ? pathname : `/zh${pathname === "/" ? "/" : pathname}`;
+const chinesePath = locale === "zh" ? pathname : "/zh" + (pathname === "/" ? "/" : pathname);
 const canonical = site.url ? new URL(pathname, site.url).toString() : undefined;
 const englishUrl = site.url ? new URL(englishPath, site.url).toString() : undefined;
 const chineseUrl = site.url ? new URL(chinesePath, site.url).toString() : undefined;
 const ogImage = site.url ? new URL(site.defaultOgImage, site.url).toString() : site.defaultOgImage;
-// Preview and local builds deliberately remain non-indexable. Production receives SITE_URL.
 const noIndex = noIndexProp || !site.url;
 const googleSiteVerification = import.meta.env.GOOGLE_SITE_VERIFICATION?.trim();
 const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";

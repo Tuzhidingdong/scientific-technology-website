@@ -1,0 +1,43 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+---
+<BaseLayout title="Agent Enablement" description="Aequo helps users equip their own agents with domain knowledge, professional methods, software tools, orchestrated workflows, and validation in their working environments.">
+  <section class="page-hero page-hero--compact"><div class="container">
+    <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Agent Enablement</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> AGENT ENABLEMENT / OUR CORE APPROACH</div><h1>Don't outsource every task.<br/><em>Build the capability.</em></h1></div><p>Aequo helps individuals, research groups, and organisations turn their own AI agents into capable professional collaborators—equipped for the work they actually need to do.</p></div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="WHAT WE ENGINEER" title="Five foundations that make an Agent <em>professionally capable.</em>" text="A prompt alone cannot carry a complex professional task. Capability emerges when knowledge, method, execution, orchestration, and quality control are designed together." />
+    <div class="enablement-grid">
+      <article class="enablement-card"><span>01 / KNOWLEDGE</span><h3>Domain knowledge</h3><p>Curated technical references, terminology, domain context, assumptions, and structured knowledge resources that help an Agent understand the subject it is working on.</p><small>Possible assets: knowledge bases · reference libraries · context packs</small></article>
+      <article class="enablement-card"><span>02 / METHODOLOGY</span><h3>Professional methods</h3><p>Explicit procedures, decision rules, task decomposition, scientific protocols, and engineering practices that guide how work should be done.</p><small>Possible assets: Skills · method guides · task specifications</small></article>
+      <article class="enablement-card"><span>03 / TOOLS & EXECUTION</span><h3>Real operational ability</h3><p>Connect agents to the software, scripts, APIs, datasets, and execution environments required to carry out defined operations.</p><small>Possible assets: tool wrappers · APIs · scripts · software integrations</small></article>
+      <article class="enablement-card"><span>04 / WORKFLOW & ORCHESTRATION</span><h3>Coordinated work</h3><p>Organise specialised tasks, dependencies, multiple agents, checkpoints, and hand-offs into workflows that can be inspected and resumed.</p><small>Possible assets: workflow templates · agent roles · orchestration rules</small></article>
+      <article class="enablement-card"><span>05 / VALIDATION & GOVERNANCE</span><h3>Trustworthy outputs</h3><p>Define evidence requirements, automated checks, audit records, permission boundaries, and human review points appropriate to the task.</p><small>Possible assets: test suites · QC gates · provenance rules · review protocols</small></article>
+    </div>
+  </div></section>
+
+  <section class="section section-stack"><div class="container">
+    <SectionHeading eyebrow="BUILT AROUND THE USER" title="Your Agent environment. <em>Your choice of scope.</em>" text="We do not require users to adopt one closed Aequo platform or buy an entire research lifecycle. The integration target and scope are agreed around the user's existing environment and practical needs." />
+    <div class="principle-grid">
+      <article><span>MODULAR ADOPTION</span><h3>Start with one capability</h3><p>Equip an existing Agent for a focused task—such as literature screening, computational chemistry setup, manuscript quality checks, or production-line diagnosis.</p></article>
+      <article><span>INTEGRATION</span><h3>Work with existing tools</h3><p>Where technically compatible, connect the capability to the Agent framework, scientific software, data sources, and operating environment already used by the team.</p></article>
+      <article><span>USER OWNERSHIP</span><h3>Keep the system adaptable</h3><p>Design reusable and documented assets so users can inspect, maintain, and extend their workflows rather than depending on a black-box service.</p></article>
+      <article><span>HUMAN OVERSIGHT</span><h3>Keep decisions accountable</h3><p>Set appropriate approval gates for scientific interpretation, access permissions, operational actions, and other consequential decisions.</p></article>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="A PRACTICAL BUILDING PROCESS" title="From a task you know to an Agent <em>you can use.</em>" text="Each engagement is scoped independently. The sequence below describes a typical capability-development process, not a mandatory package." />
+    <div class="process-grid">
+      <div><span>01</span><h3>Define the task</h3><p>Understand the user's problem, current Agent environment, inputs, outputs, constraints, and success criteria.</p></div>
+      <div><span>02</span><h3>Encode expertise</h3><p>Translate domain knowledge and professional methods into structured instructions, tools, and workflows.</p></div>
+      <div><span>03</span><h3>Integrate and test</h3><p>Connect the capability to the target environment and test it against representative tasks and known constraints.</p></div>
+      <div><span>04</span><h3>Handover and improve</h3><p>Provide documentation, reusable assets, known limitations, and a route for user-led iteration.</p></div>
+    </div>
+  </div></section>
+
+  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">START WITH ONE REAL TASK</span><h2>What should your Agent<br/><em>be able to do?</em></h2><p>Tell us about the task and the environment where your Agent works.</p></div><a class="button button-outline-light" href="/services/">Explore collaboration <span>↗</span></a></div></section>
+</BaseLayout>

@@ -2,15 +2,47 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 ---
-<BaseLayout locale="zh" title="技术与研究方法" description="了解一合在科研自动化、可重复计算工作流、证据关联数据系统和机器学习研究方面的技术方法。">
+<BaseLayout locale="zh" title="科学与工程专业能力" description="展示一合希望工程化并赋予 Agent 的专业能力：问题发现、研究方法、多尺度计算、问题解决、成果转化与验证。">
   <section class="page-hero page-hero--compact"><div class="container">
-    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>技术与方法</span></div>
-    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> TECHNOLOGY & METHODOLOGY / 技术方法</div><h1>以工程方法，<br/>支撑<em>科学发现。</em></h1></div><p>围绕真实科研中的复杂源文件、计算约束、证据质量与结果可重复性，开发可检查、可复用的研究工具和工作流。</p></div>
+    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>专业能力</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> EXPERTISE / 科学与工程实践</div><h1>将专业能力，<br/><em>工程化地赋予 Agent。</em></h1></div><p>一合从科学家和工程师真正需要完成的工作出发：理解问题、选择可靠方法、使用专业工具执行、评估证据，并将研究发现转化为有价值的成果。</p></div>
   </div></section>
-  <section class="section"><div class="container technology-principles">
-    <SectionHeading eyebrow="OUR ENGINEERING PRINCIPLES / 工程原则" title="让自动化使科研<em>更加严谨。</em>" text="有价值的工作流不应隐藏不确定性，也不应取代科学判断。它应减少重复劳动，同时让方法、决策和输出保持透明、可检查。" />
-    <div class="principle-grid"><article><span>01 / DATA · 数据</span><h3>保护原始来源</h3><p>明确区分原始研究文件、派生数据、提取文本和下游分析结果。</p></article><article><span>02 / EVIDENCE · 证据</span><h3>让结论可追溯</h3><p>将提取数值和科学陈述关联到可获得的原始证据及其上下文。</p></article><article><span>03 / COMPUTE · 计算</span><h3>明确工作流边界</h3><p>采用结构化输入、记录计算设置、确定性处理和范围受控的计算任务。</p></article><article><span>04 / REVIEW · 审查</span><h3>让研究者保持主导</h3><p>在研究范围、科学解释、数据排除和专业判断节点设置明确的审查环节。</p></article></div>
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="A COMPLETE PROFESSIONAL JOURNEY / 完整的专业工作过程" title="从发现问题，到<em>成果转化。</em>" text="这些阶段共同构成完整的专业能力体系。用户可以独立调用其中任何能力，也可以按需要把它们组织为更长的工作流。" />
+    <div class="journey-grid">
+      <article class="journey-card"><span>01 / DISCOVERY · 发现</span><h3>发现问题</h3><p>理解真实需求，调研已有知识，识别有价值的研究空白，凝练可研究的问题。</p></article>
+      <article class="journey-card"><span>02 / INVESTIGATION · 研究</span><h3>研究问题</h3><p>设计实验和计算、选择模型、分析数据，并建立以证据为基础的科学解释。</p></article>
+      <article class="journey-card"><span>03 / SOLUTION · 求解</span><h3>解决问题</h3><p>设计、评价和优化材料、方法、算法、工艺流程或工程解决方案。</p></article>
+      <article class="journey-card"><span>04 / TRANSLATION · 转化</span><h3>成果转化</h3><p>形成论文、专利、软件、技术策略、产品开发方案和产业化实施路径。</p></article>
+    </div>
   </div></section>
-  <section class="section section-technology"><div class="container technology-grid technology-grid--reverse"><div class="technology-visual"><img src="/images/research-interface.svg" alt="科研工作流示意图" loading="lazy"/><div class="technology-caption"><span>METHOD / DATA / EVIDENCE</span><span>AEQUO / 03</span></div></div><div class="technology-copy"><div class="section-kicker"><span class="section-index">01</span><span>INTEGRATED RESEARCH WORKFLOWS / 集成科研工作流</span></div><h2>连接科研生命周期中的<em>专业工具。</em></h2><p>从文献预处理、结果特征提取，到模拟分析和论文开发，一合希望连接不同专业工具，同时明确每个工具的职责边界。</p><div class="capability-lines"><div><span>01</span> 文献与源文件预处理</div><div><span>02</span> 结构化数据与模型流程</div><div><span>03</span> 计算分析与结果报告</div></div></div></div></section>
-  <section class="section section-stack"><div class="container"><SectionHeading eyebrow="SELECTED TECHNOLOGY ECOSYSTEM / 技术生态" title="基于研究者<em>熟悉的工具。</em>" text="具体软件组合依据研究任务确定，以下是当前开发和研究工具体系中的部分技术。" /><div class="stack-wall">{["CP2K","VASP","ORCA","ASE","pymatgen","PLUMED","MACE","LAMMPS","Python","MDAnalysis","NumPy","SciPy","GNN","Matplotlib","OpenCode","Agent Skills"].map((name) => <span>{name}</span>)}</div></div></section>
+  <section class="section section-stack"><div class="container">
+    <SectionHeading eyebrow="METHODS ACROSS SCALES / 跨尺度计算方法" title="让方法匹配<em>真实过程与体系。</em>" text="计算能力不局限于单一尺度或某一类软件。具体模型取决于科学问题、材料或过程、现有数据、时间尺度以及所需精度。" />
+    <div class="expertise-domain-grid">
+      <article><span>01 / ELECTRONIC & MOLECULAR · 电子与分子尺度</span><h3>量子与原子尺度方法</h3><p>第一性原理计算、密度泛函理论、量子化学、分子动力学与从头算分子动力学。</p></article>
+      <article><span>02 / ATOMIC & MATERIALS · 原子与材料尺度</span><h3>机器学习材料模型</h3><p>机器学习原子间势、原子尺度模拟、材料信息学、性能预测与数据驱动筛选。</p></article>
+      <article><span>03 / MESOSCOPIC · 介观尺度</span><h3>结构演化与相行为</h3><p>相场建模、介观描述、微观结构演化，以及材料机理与更大尺度行为之间的联系。</p></article>
+      <article><span>04 / CONTINUUM & MACROSCOPIC · 连续介质与宏观尺度</span><h3>工程与多物理场模型</h3><p>计算流体力学、传热传质、力学、输运现象与耦合多物理场仿真。</p></article>
+    </div>
+    <p class="journey-note">跨尺度不意味着每个项目都必须覆盖所有尺度。只有在假设、参数和数据能够支撑可靠耦合时，才建立不同尺度模型之间的联系。</p>
+  </div></section>
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="INDUSTRIAL KNOW-HOW / 工业专业知识" title="专业智能体必须理解<em>真实生产约束。</em>" text="工业任务还需要考虑设备、过程状态、生产优先级、安全边界、资源可用性以及人的决策。" />
+    <div class="principle-grid">
+      <article><span>01 / DIAGNOSIS · 诊断</span><h3>理解生产过程状态</h3><p>结合生产数据和工艺知识识别异常模式、分析可能原因，并明确诊断中的不确定性。</p></article>
+      <article><span>02 / SCHEDULING · 调度</span><h3>在约束条件下决策</h3><p>辅助生产计划与调度，同时考虑产能、工序顺序、资源和现场运行约束。</p></article>
+      <article><span>03 / RECOMMENDATION · 建议</span><h3>把分析转化为选项</h3><p>组织可能原因和纠正措施，供工程人员评估，而不是把未经验证的建议当作事实。</p></article>
+      <article><span>04 / FEEDBACK · 反馈</span><h3>依据真实结果改进</h3><p>通过经授权的反馈和更新后的运行数据，评估建议效果，并识别需要修订的模型。</p></article>
+    </div>
+  </div></section>
+  <section class="section section-technology"><div class="container">
+    <SectionHeading eyebrow="WHAT MAKES EXPERTISE USABLE BY AN AGENT / 让 Agent 真正掌握专业能力" title="专业能力的<em>五个基础。</em>" text="一个有能力的 Agent 不只是拥有更大的上下文窗口。知识、方法、执行、判断和验证必须协同工作。" />
+    <div class="principle-grid">
+      <article><span>01 / KNOWLEDGE · 知识</span><h3>领域理解</h3><p>专业概念、技术资料、基本假设、术语体系和具体问题背景。</p></article>
+      <article><span>02 / METHODOLOGY · 方法</span><h3>可靠的方法论</h3><p>用于选择研究路线、设计任务，以及识别方法不适用情形的决策规则。</p></article>
+      <article><span>03 / EXECUTION · 执行</span><h3>真实工具操作</h3><p>专业软件、脚本、API、数据处理方法和有记录的计算环境。</p></article>
+      <article><span>04 / JUDGEMENT · 判断</span><h3>专业评估</h3><p>科学解释、适用边界、不确定性、异常识别，以及需要人类决定时的升级机制。</p></article>
+      <article><span>05 / VALIDATION · 验证</span><h3>证据与质量控制</h3><p>来源追溯、可重复性、检查规则、审计记录和可供审查的输出。</p></article>
+    </div>
+  </div></section>
 </BaseLayout>

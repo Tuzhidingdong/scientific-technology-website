@@ -2,126 +2,81 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import ProductCard from "@/components/ProductCard.astro";
-import ServiceCard from "@/components/ServiceCard.astro";
 import { products } from "@/data/products";
-import { services } from "@/data/services";
 const featuredProducts = products.filter((product) => product.featured);
 ---
-<BaseLayout
-  title="Scientific AI Products & Computational Research"
-  description="Aequo (一合) develops scientific AI products and delivers computational research services for chemistry, materials science, and environmental research."
->
+<BaseLayout title="Professional Agent Enablement for Science & Industry" description="Aequo helps people and organisations equip their own AI agents with scientific knowledge, research methods, computational tools, workflows, and validation.">
   <section class="hero-section">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> 一合 · AEQUO / RESEARCH TECHNOLOGY</div>
-        <h1>Tools for research.<br /><em>Computation</em> for discovery.</h1>
-        <p class="hero-lede">Scientific AI products and advanced computational research for chemistry, materials, and environmental science.</p>
+        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> 一合 · AEQUO / AGENT ENABLEMENT LAB</div>
+        <h1>Equip your agents.<br/><em>Expand your expertise.</em></h1>
+        <p class="hero-lede">We turn scientific knowledge, professional methods, computational tools, and engineering experience into capabilities your own AI agents can use.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="/products/">Explore products <span>↗</span></a>
-          <a class="button button-quiet" href="/services/">Research services <span>→</span></a>
+          <a class="button button-primary" href="/enablement/">How we empower agents <span>↗</span></a>
+          <a class="button button-quiet" href="/products/">Explore products <span>→</span></a>
         </div>
-        <div class="hero-proof">
-          <span class="proof-label">BUILT AROUND</span>
-          <div class="proof-tags">
-            <span>Scientific AI</span><span>First-principles</span><span>Machine learning</span>
-          </div>
-        </div>
+        <div class="hero-proof"><span class="proof-label">OUR BELIEF</span><div class="proof-tags"><span>Teach the method</span><span>Enable execution</span><span>Verify the result</span></div></div>
       </div>
       <div class="hero-visual-wrap">
         <div class="hero-visual-frame">
-          <img src="/images/hero-network.svg" alt="Original scientific visualisation of an atomistic interface, molecular coordination network, and computational data" />
-          <div class="visual-label visual-label--top"><span class="visual-live"></span> ATOMISTIC MODELLING / 01</div>
-          <div class="visual-label visual-label--bottom">STRUCTURE · DYNAMICS · ENERGY</div>
+          <img src="/images/hero-network.svg" alt="Original scientific visualisation of connected knowledge, models, and computational workflows" />
+          <div class="visual-label visual-label--top"><span class="visual-live"></span> KNOWLEDGE / METHODS / AGENTS</div>
+          <div class="visual-label visual-label--bottom">EXPERTISE · EXECUTION · EVIDENCE</div>
           <div class="visual-index">AEQ—001</div>
         </div>
-        <div class="hero-side-note">RESEARCH<br/>IN MOTION</div>
+        <div class="hero-side-note">EXPERTISE<br/>IN ACTION</div>
       </div>
     </div>
-    <div class="hero-bottom-line">
-      <div class="container hero-bottom-inner">
-        <span>INDEPENDENT RESEARCH TECHNOLOGY</span>
-        <span>SCIENTIFIC SOFTWARE <i>·</i> COMPUTATIONAL MODELLING <i>·</i> AI WORKFLOWS</span>
-      </div>
-    </div>
+    <div class="hero-bottom-line"><div class="container hero-bottom-inner"><span>PROFESSIONAL AGENT ENABLEMENT</span><span>SCIENTIFIC RESEARCH <i>·</i> COMPUTATIONAL ENGINEERING <i>·</i> INDUSTRIAL INTELLIGENCE</span></div></div>
   </section>
 
-  <section class="intro-strip">
-    <div class="container intro-grid">
-      <p class="intro-lead">A more connected way to do scientific work.</p>
-      <p class="intro-text">Aequo brings together purpose-built research tools, structured scientific workflows, and atomistic modelling to help researchers move from complex data to clearer scientific insight.</p>
-    </div>
-  </section>
+  <section class="intro-strip"><div class="container intro-grid">
+    <p class="intro-lead">Don't just ask AI to do the work. Teach your agents how the work is done.</p>
+    <p class="intro-text">Aequo helps users build agents that understand professional questions, follow appropriate methods, operate real tools, coordinate multi-step workflows, and check the quality of their outputs. Use one capability or assemble a wider system around your needs.</p>
+  </div></section>
 
-  <section class="section section-products" id="products">
-    <div class="container">
-      <SectionHeading index="01" eyebrow="SCIENTIFIC AI PRODUCTS" title="Research tools, <em>engineered</em> for real work." text="Agent Skills, scientific software, and integrated workflows designed around the practical demands of research." />
-      <div class="product-grid">
-        {featuredProducts.map((product) => <ProductCard product={product} />)}
-      </div>
-      <div class="section-bottom-link">
-        <span>Explore the Aequo product collection</span>
-        <a class="text-link" href="/products/">View all products <span>→</span></a>
-      </div>
+  <section class="section section-journey"><div class="container">
+    <SectionHeading index="01" eyebrow="THE SCIENTIFIC JOURNEY" title="A scientist's work extends from <em>discovery to impact.</em>" text="Scientific capability is not a single task. It is the ability to identify meaningful questions, investigate them rigorously, solve problems, and translate knowledge into useful outcomes." />
+    <div class="journey-grid">
+      <article class="journey-card"><span>01 / DISCOVER</span><h3>Find the question</h3><p>Recognise meaningful problems, review existing knowledge, identify gaps, and frame testable questions.</p></article>
+      <article class="journey-card"><span>02 / INVESTIGATE</span><h3>Study the problem</h3><p>Choose appropriate theories, experiments, calculations, models, and evidence to understand what is happening.</p></article>
+      <article class="journey-card"><span>03 / SOLVE</span><h3>Develop solutions</h3><p>Use validated findings to design materials, improve methods, optimise processes, and address practical constraints.</p></article>
+      <article class="journey-card"><span>04 / TRANSLATE</span><h3>Turn results into value</h3><p>Communicate and protect knowledge through papers and patents, and advance suitable outcomes towards products and industrial practice.</p></article>
     </div>
-  </section>
+    <p class="journey-note">These stages are connected and iterative, not a mandatory one-way package. Users can bring an Agent into any stage and expand its role when needed.</p>
+  </div></section>
 
-  <section class="section section-services">
-    <div class="container">
-      <div class="services-intro">
-        <SectionHeading index="02" eyebrow="COMPUTATIONAL RESEARCH SERVICES" title="From atomic models to <em>research insight.</em>" text="Method-driven computational support for research questions that benefit from atomistic simulation, data-driven modelling, and mechanistic analysis." />
-        <a class="button button-dark" href="/services/">Explore research services <span>↗</span></a>
-      </div>
-      <div class="service-list">
-        {services.slice(0, 4).map((service) => <ServiceCard service={service} />)}
-      </div>
+  <section class="section section-enablement-preview"><div class="container technology-grid">
+    <div class="technology-visual"><img src="/images/research-interface.svg" alt="Illustration of connected scientific methods, data, and computational tools" loading="lazy" /><div class="technology-caption"><span>AGENT CAPABILITY ENGINEERING</span><span>AEQUO / 02</span></div></div>
+    <div class="technology-copy">
+      <div class="section-kicker"><span class="section-index">02</span><span>AGENT ENABLEMENT</span></div>
+      <h2>Give agents the means to do <em>professional work.</em></h2>
+      <p>We encode expertise into reusable knowledge, methods, tool access, workflows, and validation mechanisms—so users can build and improve agents in their own working environments.</p>
+      <div class="capability-lines"><div><span>01</span> Domain knowledge and research context</div><div><span>02</span> Scientific and engineering methods</div><div><span>03</span> Tools, execution, and orchestration</div><div><span>04</span> Evidence, validation, and human review</div></div>
+      <a class="text-link" href="/enablement/">Explore Agent Enablement <span>→</span></a>
     </div>
-  </section>
+  </div></section>
 
-  <section class="section section-technology">
-    <div class="container technology-grid">
-      <div class="technology-visual">
-        <img src="/images/research-interface.svg" alt="Custom scientific illustration combining an interface structure, energy profile, and data analysis" loading="lazy" />
-        <div class="technology-caption"><span>COMPUTATIONAL WORKFLOW</span><span>AEQUO / 02</span></div>
-      </div>
-      <div class="technology-copy">
-        <div class="section-kicker"><span class="section-index">03</span><span>METHODS & TECHNOLOGY</span></div>
-        <h2>Built on scientific methods.<br/><em>Designed for reproducibility.</em></h2>
-        <p>Useful research automation is more than a prompt. It requires well-defined inputs, deterministic processing, traceable evidence, explicit review points, and outputs that researchers can inspect and reuse.</p>
-        <div class="capability-lines">
-          <div><span>01</span> Evidence-aware data workflows</div>
-          <div><span>02</span> First-principles and molecular simulation</div>
-          <div><span>03</span> Machine-learning research pipelines</div>
-        </div>
-        <a class="text-link" href="/technology/">Explore our approach <span>→</span></a>
-      </div>
-    </div>
-  </section>
+  <section class="section section-products" id="products"><div class="container">
+    <SectionHeading index="03" eyebrow="PRODUCTS & FRAMEWORKS" title="Practical building blocks for <em>your own agents.</em>" text="Explore real software, research workflows, and development frameworks. Each project states what it currently does, how it can be used, and what remains outside its scope." />
+    <div class="product-grid">{featuredProducts.map((product) => <ProductCard product={product} />)}</div>
+    <div class="section-bottom-link"><span>Reusable assets, with clear status and boundaries</span><a class="text-link" href="/products/">View products and frameworks <span>→</span></a></div>
+  </div></section>
 
-  <section class="research-band">
-    <div class="container research-band-inner">
-      <div>
-        <div class="section-kicker section-kicker--light"><span class="section-index">04</span><span>RESEARCH DOMAINS</span></div>
-        <h2>Focused on complex<br/><em>chemical systems.</em></h2>
-      </div>
-      <div class="domain-grid">
-        <div><span>01</span><strong>Electrochemical interfaces</strong><small>Ion solvation · Interphases · Aqueous batteries</small></div>
-        <div><span>02</span><strong>Reaction and surface chemistry</strong><small>Catalysis · Adsorption · Energy landscapes</small></div>
-        <div><span>03</span><strong>Environmental chemistry</strong><small>Transformation pathways · Interface processes</small></div>
-        <div><span>04</span><strong>Materials informatics</strong><small>Data extraction · ML models · Screening</small></div>
-      </div>
+  <section class="research-band"><div class="container research-band-inner">
+    <div><div class="section-kicker section-kicker--light"><span class="section-index">04</span><span>WHERE AGENTS CAN BE APPLIED</span></div><h2>From scientific questions<br/>to <em>industrial practice.</em></h2><p class="research-band-lede">The same enablement philosophy can support different domains. The methods and tools are selected for each problem—not forced into one universal workflow.</p><a class="text-link text-link--light" href="/applications/">Explore application patterns <span>→</span></a></div>
+    <div class="domain-grid">
+      <div><span>01</span><strong>Research intelligence</strong><small>Literature · Data · Scientific writing</small></div>
+      <div><span>02</span><strong>Computational science</strong><small>Quantum chemistry · Multiscale simulation</small></div>
+      <div><span>03</span><strong>Scientific problem-solving</strong><small>Machine learning · Materials · Process models</small></div>
+      <div><span>04</span><strong>Industrial intelligence</strong><small>Diagnosis · Scheduling · Decision support</small></div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="section section-cta">
-    <div class="container cta-panel">
-      <div class="cta-decoration" aria-hidden="true">一</div>
-      <div class="cta-copy">
-        <div class="section-kicker"><span>LET'S WORK ON WHAT'S NEXT</span></div>
-        <h2>Have a research challenge<br/>worth <em>solving?</em></h2>
-        <p>Explore a research tool, discuss a computational project, or enquire about a workflow for your group.</p>
-      </div>
-      <a class="button button-primary" href="/contact/">Start a conversation <span>↗</span></a>
-    </div>
-  </section>
+  <section class="section section-cta"><div class="container cta-panel">
+    <div class="cta-decoration" aria-hidden="true">一</div>
+    <div class="cta-copy"><div class="section-kicker"><span>TEACH THE METHOD. BUILD THE CAPABILITY.</span></div><h2>Your agent. Your workflow.<br/><em>Your expertise, extended.</em></h2><p>Start with one clearly defined task, or discuss how to equip your existing Agent environment with a deeper professional capability.</p></div>
+    <a class="button button-primary" href="/services/">Explore collaboration <span>↗</span></a>
+  </div></section>
 </BaseLayout>

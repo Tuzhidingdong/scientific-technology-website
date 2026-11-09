@@ -1,20 +1,28 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
-import { servicesZh } from "@/i18n/services.zh";
 ---
-<BaseLayout locale="zh" title="理论计算与机器学习科研服务" description="一合提供 DFT、AIMD、增强采样、机器学习原子间势和数据驱动材料研究服务。">
+<BaseLayout locale="zh" title="与一合合作" description="用户可以选择采用现有工具、共同为自己的 Agent 构建专业能力，或针对明确的科学与工程任务寻求专家支持。">
   <section class="page-hero page-hero--compact"><div class="container">
-    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>科研计算服务</span></div>
-    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> COMPUTATIONAL RESEARCH / 理论计算研究</div><h1>从科学问题出发，<br/>获得<em>计算研究答案。</em></h1></div><p>围绕第一性原理计算、原子尺度动力学、机器学习势函数和数据驱动材料分析，提供面向科研问题的计算支持。</p></div>
+    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>合作方式</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> COLLABORATION / 与一合合作</div><h1>根据实际需要，<br/><em>选择合适的合作方式。</em></h1></div><p>有些用户需要可复用的工具，有些需要为现有 Agent 赋能或集成工作流，也有些需要针对具体问题获得专家支持。合作范围应当适应用户的需要，而不是反过来。</p></div>
   </div></section>
   <section class="section"><div class="container">
-    <SectionHeading eyebrow="METHODS & CAPABILITIES / 方法与能力" title="相互衔接的<em>计算研究方法。</em>" text="具体方法取决于科学问题、体系规模、时间尺度、现有证据和所需理论精度。项目开始前会评估研究范围与技术可行性。" />
-    <div class="service-catalogue">{servicesZh.map((service) => <article class="service-detail"><div class="service-detail-number">{service.number}</div><div class="service-detail-main"><span class="eyebrow-small">{service.eyebrow}</span><h3>{service.title}</h3><p>{service.summary}</p><div class="detail-two-col service-detail-lists"><div><strong>研究方法</strong><ul>{service.methods.map((method) => <li>{method}</li>)}</ul></div><div><strong>可协商的交付成果</strong><ul>{service.deliverables.map((item) => <li>{item}</li>)}</ul></div></div></div></article>)}</div>
+    <SectionHeading eyebrow="THREE WAYS TO WORK TOGETHER / 三种合作方式" title="从独立使用，到<em>共同构建专业能力。</em>" text="用户不必购买完整科研生命周期。可以从独立模块开始，之后再扩展；也可以在需要时直接引入专家参与。" />
+    <div class="collaboration-grid">
+      <article class="collaboration-card"><span>01 / ADOPT · 采用现有资产</span><h3>使用已有工具与框架</h3><p>从公开软件、工作流、Skill 或框架开始。在接入自己的环境前，确认其当前状态、运行前提、许可证和能力边界。</p><ul><li>公开软件与工具</li><li>可复用工作流和模板</li><li>有说明的输入与输出</li></ul><a class="text-link" href="/zh/products/">查看产品与框架 <span>→</span></a></article>
+      <article class="collaboration-card"><span>02 / CO-BUILD · 共同构建</span><h3>赋能你自己的 Agent</h3><p>与一合一起，把某项具体专业任务转化为 Agent 能够使用的能力，并依据实际场景配置所需知识、方法、工具、工作流与验证机制。</p><ul><li>定制知识与 Skills</li><li>工具和工作流集成</li><li>测试、文档与交接</li></ul><a class="text-link" href="/zh/enablement/">了解智能体赋能 <span>→</span></a></article>
+      <article class="collaboration-card"><span>03 / SPECIALIST SUPPORT · 专业支持</span><h3>在需要时引入专家</h3><p>当直接的专业参与更合适时，可以讨论范围明确的科学或工程项目。这是一种可选合作方式，而不是 Aequo 核心定位的全部。</p><ul><li>方法与模型评估</li><li>范围明确的计算或分析</li><li>工业数据与工作流建议</li></ul><a class="text-link" href="/zh/contact/">讨论具体任务 <span>→</span></a></article>
+    </div>
   </div></section>
-  <section class="section section-process"><div class="container">
-    <SectionHeading eyebrow="COLLABORATION PROCESS / 合作流程" title="从需求评估到<em>研究交付。</em>" text="每个项目都从明确科学问题开始。最终方法、计算参数、交付内容和时间安排将根据具体项目协商确定。" />
-    <div class="process-grid"><div><span>01</span><h3>需求沟通</h3><p>讨论科学问题、研究体系、现有数据和希望得到的认识。</p></div><div><span>02</span><h3>方案设计</h3><p>评估可行性，提出模型、方法、验证检查和项目计划。</p></div><div><span>03</span><h3>计算执行</h3><p>依据约定方案构建并执行计算或机器学习工作流，记录关键设置。</p></div><div><span>04</span><h3>分析交付</h3><p>分析结果、说明局限性，并整理图件和技术交付文件。</p></div></div>
+  <section class="section section-stack"><div class="container">
+    <SectionHeading eyebrow="HOW WE SCOPE WORK / 如何确定合作范围" title="从用户的能力缺口出发，<em>而不是预设套餐。</em>" text="提出方案前，先明确用户希望自己的 Agent 或团队实现什么，以及现有条件已经具备什么。" />
+    <div class="process-grid">
+      <div><span>01</span><h3>需求</h3><p>明确任务、预期输出、使用者，以及现有工具或 Agent 尚不能满足的地方。</p></div>
+      <div><span>02</span><h3>环境</h3><p>了解用户的 Agent 环境、数据、软件、访问权限和实际约束。</p></div>
+      <div><span>03</span><h3>范围</h3><p>确定可复用资产、集成边界、测试方法、交付物和人工审查节点。</p></div>
+      <div><span>04</span><h3>能力交接</h3><p>说明已经构建的内容、使用方法、已知局限，以及用户如何继续扩展。</p></div>
+    </div>
   </div></section>
-  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">START WITH THE SCIENCE</span><h2>一起评估你的<br/>科研问题。</h2><p>介绍研究体系、希望回答的问题，以及现有的数据和计算条件。</p></div><a class="button button-outline-light" href="/zh/contact/">讨论科研项目 <span>↗</span></a></div></section>
+  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">TEACH THE METHOD. KEEP THE CAPABILITY. / 授人以渔</span><h2>建设团队能够<em>持续使用的能力。</em></h2><p>告诉我们你希望 Agent 做什么，以及它目前已经具备什么。</p></div><a class="button button-outline-light" href="/zh/contact/">开始交流 <span>↗</span></a></div></section>
 </BaseLayout>

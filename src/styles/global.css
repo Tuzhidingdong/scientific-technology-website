@@ -466,3 +466,44 @@ html[lang="zh-CN"] em {
   .product-system-heading h2 { font-size: 2.35rem; }
 }
 html[lang="zh-CN"] .product-system-heading h2 { line-height: 1.18; letter-spacing: -.04em; }
+
+
+/* Aequo Agent Enablement brand architecture */
+.journey-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-top: 38px; }
+.journey-card { min-height: 218px; padding: 23px 22px; background: #fff; border: 1px solid #dfe7eb; }
+.journey-card > span,.enablement-card > span,.expertise-domain-grid article > span,.application-card > span,.collaboration-card > span { display: block; color: #5d96a7; font-size: .61rem; font-weight: 750; letter-spacing: .1em; line-height: 1.6; }
+.journey-card h3,.enablement-card h3,.expertise-domain-grid h3,.application-card h3,.collaboration-card h3 { margin: 17px 0 10px; color: #213b50; font-size: 1.22rem; font-weight: 630; line-height: 1.25; }
+.journey-card p,.enablement-card p,.expertise-domain-grid p,.application-card p,.collaboration-card p { margin: 0; color: #718191; font-size: .78rem; line-height: 1.8; }
+.journey-note { max-width: 940px; margin: 25px 0 0; padding: 17px 20px; border-left: 2px solid #77a9b7; background: #f2f6f7; color: #65798a; font-size: .78rem; line-height: 1.85; }
+.research-band-lede { max-width: 440px; margin: 17px 0 20px; color: #adbdc9; font-size: .82rem; line-height: 1.8; }
+.text-link--light { display: inline-flex; align-items: center; gap: 8px; color: #b4e0e5; font-size: .76rem; font-weight: 650; }
+.text-link--light:hover { color: #fff; }
+.enablement-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 38px; }
+.enablement-card { min-height: 215px; padding: 26px; background: #fff; border: 1px solid #dfe7eb; }
+.enablement-card:last-child { grid-column: 1 / -1; min-height: 175px; }
+.enablement-card small { display: block; margin-top: 17px; color: #56889a; font-size: .68rem; line-height: 1.65; }
+.expertise-domain-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; margin-top: 37px; border: 1px solid #dfe7eb; background: #dfe7eb; }
+.expertise-domain-grid article { min-height: 210px; padding: 28px; background: #fff; }
+.expertise-domain-grid h3 { margin-top: 14px; }
+.application-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; margin-top: 38px; }
+.application-card { min-height: 285px; padding: 25px; background: #fff; border: 1px solid #dfe7eb; }
+.application-card h3 { margin-top: 14px; }
+.application-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+.application-tags span { padding: 6px 9px; background: #f0f5f7; color: #557083; font-size: .64rem; line-height: 1.4; }
+.collaboration-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; margin-top: 38px; }
+.collaboration-card { display: flex; min-height: 390px; flex-direction: column; align-items: flex-start; padding: 26px; background: #fff; border: 1px solid #dfe7eb; }
+.collaboration-card h3 { margin-top: 15px; }
+.collaboration-card ul { margin: 18px 0 22px; padding-left: 17px; color: #718191; font-size: .74rem; line-height: 1.9; }
+.collaboration-card .text-link { margin-top: auto; }
+@media (max-width: 960px) {
+  .journey-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .collaboration-grid { grid-template-columns: 1fr; }
+  .collaboration-card { min-height: 300px; }
+}
+@media (max-width: 760px) {
+  .journey-grid,.enablement-grid,.expertise-domain-grid,.application-grid { grid-template-columns: 1fr; }
+  .journey-card,.enablement-card,.expertise-domain-grid article,.application-card { min-height: 0; padding: 22px; }
+  .enablement-card:last-child { grid-column: auto; }
+  .collaboration-card { min-height: 0; padding: 23px; }
+  .research-band-lede { font-size: .79rem; }
+}

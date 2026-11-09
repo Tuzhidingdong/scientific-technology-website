@@ -1,0 +1,31 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+---
+<BaseLayout title="Agent Applications" description="Examples of how users can apply professionally equipped agents across research discovery, scientific investigation, problem-solving, research translation, and industrial operations.">
+  <section class="page-hero page-hero--compact"><div class="container">
+    <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Applications</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> APPLICATIONS / WHAT YOUR AGENT CAN DO</div><h1>One philosophy.<br/><em>Many professional tasks.</em></h1></div><p>These examples show the kinds of work a professionally equipped Agent can support. Each application is assembled from the methods, tools, data, and controls appropriate to the user's task—not assumed to be a ready-made universal product.</p></div>
+  </div></section>
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="FROM RESEARCH TO TRANSLATION" title="Equip an Agent for the part of the journey <em>you need.</em>" text="A user may start with one specialist capability and connect it to other tasks later. The examples below are application patterns, not claims that every workflow is already packaged or production-ready." />
+    <div class="application-grid">
+      <article class="application-card"><span>01 / PROBLEM DISCOVERY</span><h3>Literature and research intelligence</h3><p>Help agents discover relevant work, screen sources, prepare structured literature packages, identify research gaps, and preserve links back to source material.</p><div class="application-tags"><span>Literature search</span><span>Source screening</span><span>Evidence extraction</span><span>Research planning</span></div></article>
+      <article class="application-card"><span>02 / SCIENTIFIC INVESTIGATION</span><h3>Computational chemistry and simulation</h3><p>Equip agents to prepare structures and inputs, select methods with documented criteria, operate supported tools, analyse outputs, and report limitations.</p><div class="application-tags"><span>Quantum chemistry</span><span>DFT / AIMD</span><span>MD / MLIP</span><span>Reproducible analysis</span></div></article>
+      <article class="application-card"><span>03 / MULTISCALE MODELLING</span><h3>Materials and engineering processes</h3><p>Support workflows that may combine atomistic models, machine-learning potentials, phase-field methods, computational fluid dynamics, and multiphysics simulation where justified by the problem.</p><div class="application-tags"><span>Materials ML</span><span>Phase-field</span><span>CFD</span><span>Multiphysics</span></div></article>
+      <article class="application-card"><span>04 / PROBLEM SOLVING</span><h3>Data-driven design and optimisation</h3><p>Help agents prepare datasets, engineer features, train or evaluate models, compare alternatives, and organise evidence for design or process decisions.</p><div class="application-tags"><span>Feature engineering</span><span>Machine learning</span><span>Screening</span><span>Optimisation</span></div></article>
+      <article class="application-card"><span>05 / RESEARCH TRANSLATION</span><h3>Manuscripts, patents, and technical outputs</h3><p>Support evidence-linked writing, figure and reference checks, structured technical descriptions, patent-preparation materials, and review workflows under human approval.</p><div class="application-tags"><span>Manuscript workflow</span><span>Figure QC</span><span>References</span><span>Technical documents</span></div></article>
+      <article class="application-card"><span>06 / INDUSTRIAL IMPLEMENTATION</span><h3>Production-line intelligence</h3><p>Equip agents to analyse production data, detect abnormal behaviour, support diagnosis, consider scheduling constraints, and prepare actionable recommendations for engineers.</p><div class="application-tags"><span>Process diagnosis</span><span>Scheduling</span><span>Issue analysis</span><span>Decision support</span></div></article>
+    </div>
+  </div></section>
+  <section class="section section-stack"><div class="container">
+    <SectionHeading eyebrow="APPLICATION IS NOT THE SAME AS PRODUCT READINESS" title="Start from the task. Then define <em>what must be built.</em>" text="The examples above describe where Agent enablement can be applied. A specific deployment still requires a defined data boundary, compatible tools, method selection, validation, permissions, and an agreed level of human oversight." />
+    <div class="principle-grid">
+      <article><span>FIT</span><h3>Check the actual requirements</h3><p>Clarify the target task, user environment, available data, software licences, infrastructure, and operational constraints.</p></article>
+      <article><span>BUILD</span><h3>Assemble the needed capability</h3><p>Choose or develop knowledge resources, Skills, tools, workflow steps, and quality checks for that particular use case.</p></article>
+      <article><span>VALIDATE</span><h3>Test against real examples</h3><p>Evaluate outputs against known cases, expert review, reproducibility expectations, and agreed acceptance criteria.</p></article>
+      <article><span>EXTEND</span><h3>Expand only when it works</h3><p>Connect additional tasks or scales when dependencies and evidence support the extension.</p></article>
+    </div>
+  </div></section>
+  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">HAVE A TASK IN MIND?</span><h2>Let's define what your Agent<br/><em>needs to learn and do.</em></h2></div><a class="button button-outline-light" href="/services/">Discuss a use case <span>↗</span></a></div></section>
+</BaseLayout>

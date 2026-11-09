@@ -2,44 +2,47 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 ---
-<BaseLayout title="Technology & Methodology" description="Explore Aequo's approach to scientific automation, reproducible computational workflows, evidence-aware data systems, and machine-learning research.">
-  <section class="page-hero page-hero--compact">
-    <div class="container">
-      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Technology</span></div>
-      <div class="page-hero-grid">
-        <div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> TECHNOLOGY & METHODOLOGY</div><h1>Engineering the work<br/>behind <em>discovery.</em></h1></div>
-        <p>We build research tools around the realities of scientific work: complex source material, computational constraints, evidence quality, and the need to reproduce and inspect results.</p>
-      </div>
+<BaseLayout title="Scientific & Engineering Expertise" description="Explore the scientific and engineering expertise Aequo helps encode into agents: problem discovery, research methods, multiscale computation, problem-solving, translation, and verification.">
+  <section class="page-hero page-hero--compact"><div class="container">
+    <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Expertise</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> EXPERTISE / SCIENTIFIC & ENGINEERING PRACTICE</div><h1>Professional capability,<br/><em>built into agents.</em></h1></div><p>Aequo starts from the work a scientist or engineer must actually do: understand the question, choose defensible methods, execute with appropriate tools, assess evidence, and turn findings into useful outcomes.</p></div>
+  </div></section>
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="A COMPLETE PROFESSIONAL JOURNEY" title="From identifying a question to <em>translating the result.</em>" text="These stages describe a complete capability landscape. They can be used independently or connected into a longer workflow; the right scope belongs to the user." />
+    <div class="journey-grid">
+      <article class="journey-card"><span>01 / DISCOVERY</span><h3>Problem discovery</h3><p>Understand real needs, survey prior knowledge, identify meaningful gaps, and frame researchable questions.</p></article>
+      <article class="journey-card"><span>02 / INVESTIGATION</span><h3>Scientific investigation</h3><p>Design experiments and calculations, select models, analyse data, and develop evidence-based explanations.</p></article>
+      <article class="journey-card"><span>03 / SOLUTION</span><h3>Problem solving</h3><p>Design, evaluate, and optimise materials, methods, algorithms, processes, or engineering responses.</p></article>
+      <article class="journey-card"><span>04 / TRANSLATION</span><h3>Research translation</h3><p>Prepare papers, patents, software, technical strategies, product development plans, and industrial implementation pathways.</p></article>
     </div>
-  </section>
-  <section class="section">
-    <div class="container technology-principles">
-      <SectionHeading eyebrow="OUR ENGINEERING PRINCIPLES" title="Automation should make research <em>more rigorous.</em>" text="A useful workflow does not hide uncertainty or replace scientific judgement. It reduces repetitive work while keeping methods, decisions, and outputs inspectable." />
-      <div class="principle-grid">
-        <article><span>01 / DATA</span><h3>Preserve the source</h3><p>Keep original research files distinguishable from derived data, extracted text, and downstream outputs.</p></article>
-        <article><span>02 / EVIDENCE</span><h3>Keep claims traceable</h3><p>Connect extracted values and scientific statements to their available source evidence and context.</p></article>
-        <article><span>03 / COMPUTE</span><h3>Make workflows explicit</h3><p>Use structured inputs, documented settings, deterministic processing, and bounded computational tasks.</p></article>
-        <article><span>04 / REVIEW</span><h3>Keep researchers in control</h3><p>Use explicit review points for scope, scientific interpretation, exclusions, and decisions that require expertise.</p></article>
-      </div>
+  </div></section>
+  <section class="section section-stack"><div class="container">
+    <SectionHeading eyebrow="METHODS ACROSS SCALES" title="Choose methods to match the <em>real system.</em>" text="Computational expertise is not limited to one scale or one family of software. The appropriate model depends on the scientific question, material or process, available data, timescale, and required accuracy." />
+    <div class="expertise-domain-grid">
+      <article><span>01 / ELECTRONIC & MOLECULAR</span><h3>Quantum and atomistic methods</h3><p>First-principles calculations, density functional theory, quantum chemistry, molecular dynamics, and ab initio molecular dynamics.</p></article>
+      <article><span>02 / ATOMIC & MATERIALS</span><h3>Machine-learning materials models</h3><p>Machine-learning interatomic potentials, atomistic simulation, materials informatics, property prediction, and data-driven screening.</p></article>
+      <article><span>03 / MESOSCOPIC</span><h3>Structure evolution and phase behaviour</h3><p>Phase-field modelling, mesoscale descriptions, microstructure evolution, and links between material mechanisms and larger-scale behaviour.</p></article>
+      <article><span>04 / CONTINUUM & MACROSCOPIC</span><h3>Engineering and multiphysics models</h3><p>Computational fluid dynamics, heat and mass transfer, mechanics, transport phenomena, and coupled multiphysics simulation.</p></article>
     </div>
-  </section>
-  <section class="section section-technology">
-    <div class="container technology-grid technology-grid--reverse">
-      <div class="technology-visual"><img src="/images/research-interface.svg" alt="Scientific workflow illustration" loading="lazy" /><div class="technology-caption"><span>METHOD / DATA / EVIDENCE</span><span>AEQUO / 03</span></div></div>
-      <div class="technology-copy">
-        <div class="section-kicker"><span class="section-index">01</span><span>INTEGRATED RESEARCH WORKFLOWS</span></div>
-        <h2>Connect tools across the <em>research lifecycle.</em></h2>
-        <p>From literature preparation and result extraction to simulation analysis and manuscript development, Aequo's product direction is to connect specialised tools without hiding their boundaries.</p>
-        <div class="capability-lines"><div><span>01</span> Literature and source preparation</div><div><span>02</span> Structured data and model workflows</div><div><span>03</span> Computational analysis and reporting</div></div>
-      </div>
+    <p class="journey-note">Multiscale does not mean every project must span every scale. Models are connected only where assumptions, parameters, and data support a defensible coupling strategy.</p>
+  </div></section>
+  <section class="section"><div class="container">
+    <SectionHeading eyebrow="INDUSTRIAL KNOW-HOW" title="Professional agents must understand <em>operational reality.</em>" text="Industrial tasks bring additional constraints: equipment, process states, production priorities, safety limits, resource availability, and human decisions." />
+    <div class="principle-grid">
+      <article><span>01 / DIAGNOSIS</span><h3>Understand process behaviour</h3><p>Use production data and process knowledge to identify abnormal patterns, diagnose likely issues, and communicate uncertainty.</p></article>
+      <article><span>02 / SCHEDULING</span><h3>Reason under constraints</h3><p>Support planning and scheduling while respecting capacity, sequence, resource, and operational constraints.</p></article>
+      <article><span>03 / RECOMMENDATION</span><h3>Turn analysis into options</h3><p>Organise possible causes and corrective actions for engineers to assess, rather than presenting unverified suggestions as facts.</p></article>
+      <article><span>04 / FEEDBACK</span><h3>Improve with real outcomes</h3><p>Use approved feedback and updated operating data to evaluate whether recommendations helped and where models need revision.</p></article>
     </div>
-  </section>
-  <section class="section section-stack">
-    <div class="container">
-      <SectionHeading eyebrow="SELECTED TECHNOLOGY ECOSYSTEM" title="Built around tools researchers <em>already use.</em>" text="The exact software stack is selected for each project; these are examples from the current development and research toolkit." />
-      <div class="stack-wall">
-        {["CP2K","VASP","ORCA","ASE","pymatgen","PLUMED","MACE","LAMMPS","Python","MDAnalysis","NumPy","SciPy","GNN","Matplotlib","OpenCode","Agent Skills"].map((name) => <span>{name}</span>)}
-      </div>
+  </div></section>
+  <section class="section section-technology"><div class="container">
+    <SectionHeading eyebrow="WHAT MAKES EXPERTISE USABLE BY AN AGENT" title="Five foundations of <em>professional capability.</em>" text="A capable Agent needs more than a large context window. Knowledge, methods, execution, judgement, and validation must work together." />
+    <div class="principle-grid">
+      <article><span>01 / KNOWLEDGE</span><h3>Domain understanding</h3><p>Concepts, technical references, assumptions, terminology, and problem context.</p></article>
+      <article><span>02 / METHODOLOGY</span><h3>Defensible methods</h3><p>Decision rules for choosing approaches, designing tasks, and recognising when a method is unsuitable.</p></article>
+      <article><span>03 / EXECUTION</span><h3>Real tool use</h3><p>Software, scripts, APIs, data processing, and documented computational environments.</p></article>
+      <article><span>04 / JUDGEMENT</span><h3>Professional assessment</h3><p>Interpretation, limitations, uncertainty, anomaly recognition, and escalation when human decisions are needed.</p></article>
+      <article><span>05 / VALIDATION</span><h3>Evidence and quality control</h3><p>Provenance, reproducibility, checks, audit trails, and reviewable outputs.</p></article>
     </div>
-  </section>
+  </div></section>
 </BaseLayout>

@@ -2,13 +2,26 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site } from "@/config/site";
 ---
-<BaseLayout locale="zh" title="联系与科研合作" description="联系一合 Aequo，咨询科研 AI 产品、理论计算、机器学习工作流和科研合作项目。">
-  <section class="page-hero page-hero--compact"><div class="container"><div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>联系与合作</span></div><div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> CONTACT / COLLABORATION · 联系与合作</div><h1>从你的<em>科研问题</em>开始。</h1></div><p>介绍你正在开展的研究、希望回答的问题，或哪一种工作流可以帮助你的团队提高科研效率。</p></div></div></section>
+<BaseLayout locale="zh" title="联系一合与能力构建合作" description="联系一合，采用现有工具，为自己的 Agent 构建专业能力与工作流，或讨论范围明确的专家协作项目。">
+  <section class="page-hero page-hero--compact"><div class="container">
+    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>联系与合作</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> CONTACT / COLLABORATION · 联系与合作</div><h1>从你的 Agent<br/><em>需要完成的任务开始。</em></h1></div><p>介绍具体任务、目前使用的 Agent 环境，以及希望建立的专业能力。可以从一项明确需求开始。</p></div>
+  </div></section>
   <section class="section contact-section" id="inquiry"><div class="container contact-grid">
-    <div class="contact-copy"><span class="eyebrow-small">PROJECT & PRODUCT ENQUIRIES / 项目与产品咨询</span><h2>一起找到合适的<em>解决路径。</em></h2><p>对于计算研究项目，建议先简要介绍研究体系、科学问题、已有数据以及希望获得的结果。</p><div class="contact-options"><div><span class="contact-icon">01</span><div><strong>理论计算与机器学习</strong><small>DFT · AIMD · MLIP · 材料机器学习</small></div></div><div><span class="contact-icon">02</span><div><strong>科研 AI 产品</strong><small>Agent Skills · 软件 · 自动化工作流</small></div></div><div><span class="contact-icon">03</span><div><strong>科研合作</strong><small>方法开发 · 工作流集成</small></div></div></div></div>
+    <div class="contact-copy"><span class="eyebrow-small">PRODUCT, ENABLEMENT & PROJECT ENQUIRIES / 产品、赋能与项目咨询</span><h2>一起构建合适的<em>专业能力。</em></h2><p>建议在首次沟通中说明具体任务、现有工具或 Agent 环境、已有数据、约束条件，以及怎样的结果才算真正有用。</p>
+      <div class="contact-options">
+        <div><span class="contact-icon">01</span><div><strong>采用现有资产</strong><small>软件 · Skills · 工作流 · 框架</small></div></div>
+        <div><span class="contact-icon">02</span><div><strong>构建自己的 Agent 能力</strong><small>知识 · 方法 · 工具 · 集成 · 验证</small></div></div>
+        <div><span class="contact-icon">03</span><div><strong>专家协作</strong><small>范围明确的科学或工程支持</small></div></div>
+      </div>
+    </div>
     <div class="contact-form-panel">
-      {site.contact.formUrl ? <iframe src={site.contact.formUrl} title="一合科研项目咨询表单" loading="lazy" class="tally-frame"></iframe> : <div class="form-placeholder"><div class="form-placeholder-mark">一</div><span class="eyebrow-small">EMAIL ENQUIRIES / 邮件咨询</span><h3>欢迎介绍你的科研问题。</h3><p>科研项目、产品和合作咨询均可通过商务邮箱联系。建议简要说明研究问题、研究体系、已有数据和预期目标，方便我们了解你的需求。</p>{site.contact.email && <div class="setup-hint"><strong>商务联系邮箱</strong><a class="text-link" href={`mailto:${site.contact.email}`}>{site.contact.email} <span aria-hidden="true">↗</span></a><span>发送至该地址的邮件会转发到已配置的咨询收件箱。</span></div>}</div>}
+      {site.contact.formUrl ? <iframe src={site.contact.formUrl} title="一合合作咨询表单" loading="lazy" class="tally-frame"></iframe> : <div class="form-placeholder">
+        <div class="form-placeholder-mark">一</div><span class="eyebrow-small">EMAIL ENQUIRIES / 邮件咨询</span><h3>告诉我们，你希望 Agent 做什么。</h3>
+        <p>产品、智能体赋能和专家协作咨询均可通过商务邮箱联系。建议简要介绍具体任务和当前工作环境。</p>
+        {site.contact.email && <div class="setup-hint"><strong>商务联系邮箱</strong><a class="text-link" href={"mailto:" + site.contact.email}>{site.contact.email} <span aria-hidden="true">↗</span></a><span>发送至该地址的邮件会转发到已配置的咨询收件箱。</span></div>}
+      </div>}
     </div>
   </div></section>
-  <section class="section contact-note-section"><div class="container contact-note"><span>隐私提示</span><p>请勿通过普通邮件发送未发表论文、保密数据、账户凭据或受机构访问限制的材料。确认项目范围后，可以另行商定安全的文件传输方式。</p></div></section>
+  <section class="section contact-note-section"><div class="container contact-note"><span>隐私提示</span><p>请勿通过普通邮件发送未发表论文、保密数据、账户凭据或受机构访问限制的材料。确认合作范围后，可以另行商定安全的文件传输方式。</p></div></section>
 </BaseLayout>

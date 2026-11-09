@@ -4,59 +4,35 @@ import SectionHeading from "@/components/SectionHeading.astro";
 import ProductCard from "@/components/ProductCard.astro";
 import { products } from "@/data/products";
 ---
-<BaseLayout locale="zh" title="科研 AI 产品" description="探索一合 Aequo 面向化学与材料研究的 Agent Skills、科研软件和自动化工作流。">
+<BaseLayout locale="zh" title="专业智能体产品与框架" description="查看一合的科研软件、可复用工作流和智能体开发框架，了解各项目的实际功能、可用状态、运行前提与能力边界。">
   <section class="page-hero page-hero--compact"><div class="container">
-    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>科研产品</span></div>
-    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> AEQUO PRODUCT COLLECTION / 产品体系</div><h1>让科研工具，<br/><em>真正衔接起来。</em></h1></div><p>面向化学与材料研究的专业工作流和科研软件。每项工具都会说明输入、实际输出以及当前开发边界，避免将不同成熟度的项目混为一谈。</p></div>
+    <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>产品与框架</span></div>
+    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> PRODUCTS / 可复用能力资产</div><h1>用工具与框架，<br/>构建<em>自己的专业能力。</em></h1></div><p>展示实际开发的软件、科研工作流和框架，它们可以成为用户专业智能体环境的一部分。每个项目都会说明实际功能、运行前提和当前边界。</p></div>
   </div></section>
-  <section class="section product-system-section">
-    <div class="container">
-      <div class="product-system-heading">
-        <div class="section-kicker"><span>HOW THE TOOLS FIT TOGETHER / 产品之间的关系</span></div>
-        <h2>模块化科研路径，<br/><em>而非封闭的一体化平台。</em></h2>
-        <p>各工具对应科研项目的不同阶段。文献处理与结果提取之间有明确的文件交接；科学计算工具可独立使用；论文项目始终由作者决定范围与关键步骤。</p>
-      </div>
-      <div class="product-system-layout">
-        <div class="product-system-main">
-          <article class="product-system-node">
-            <span>01 / LITERATURE INTAKE · 文献入口</span>
-            <h3>发现、筛选并准备源文献</h3>
-            <p>Chem-Literature 构建正文/SI 配对语料，并为每篇文献生成预处理包。</p>
-            <a href="/zh/products/research-literature-pipeline/">了解文献工作流 <b>↗</b></a>
-          </article>
-          <div class="product-system-connector"><span>CSV + 证据文件包</span><i>↓</i></div>
-          <article class="product-system-node">
-            <span>02 / RESULT STRUCTURING · 结果结构化</span>
-            <h3>提取数值并保留原文证据</h3>
-            <p>Feature_create 读取已有配对语料和解析包，生成结果记录与特征字典。</p>
-            <a href="/zh/products/scientific-result-extraction/">了解结果提取工作流 <b>↗</b></a>
-          </article>
-          <div class="product-system-connector"><span>作者选择的证据与项目文件</span><i>↓</i></div>
-          <article class="product-system-node">
-            <span>04 / MANUSCRIPT PROJECT · 论文项目</span>
-            <h3>在受控迭代中推进论文</h3>
-            <p>SMAF 面向范围明确的写作任务、数据溯源、依赖更新和审查流程，并保留作者审批环节。</p>
-            <a href="/zh/products/manuscript-project-workflow/">了解论文项目工作流 <b>↗</b></a>
-          </article>
-        </div>
-        <aside class="product-system-side">
-          <span>03 / SHARED SCIENTIFIC UTILITIES · 横向科研工具</span>
-          <h3>分析、计算与可视化</h3>
-          <p>开源工具箱提供科研数据分析、部分模拟输入/输出处理和论文图件功能。它是独立工具层，并非上述流程中的自动步骤。</p>
-          <a href="/zh/products/scientific-computing-toolkit/">了解科学计算工具箱 <b>↗</b></a>
-          <div class="product-system-side-note">可在用户自己的科研环境中独立使用，也可配合其他研究工作流。</div>
-        </aside>
-      </div>
-      <div class="catalogue-note product-system-note">
-        <span class="note-mark">i</span>
-        <p>这些项目属于不同仓库和工具，并非已经打包完成的一键式服务。工具交接依赖文档规定的文件与用户控制的项目配置；状态标签会区分预览、开源和开发阶段。</p>
-      </div>
+
+  <section class="section product-system-section"><div class="container">
+    <div class="product-system-heading">
+      <div class="section-kicker"><span>HOW THE CURRENT ASSETS RELATE / 现有项目之间的关系</span></div>
+      <h2>相互独立的能力模块。<br/><em>而不是封闭的一键式平台。</em></h2>
+      <p>部分项目之间有明确的文件交接；其他项目是独立工具或开发框架。它们是用户可以检查、选择并考虑集成到自身工作流中的实际能力资产。</p>
     </div>
-  </section>
-  <section class="section section-products-page"><div class="container">
-    <SectionHeading eyebrow="THE PRODUCT COLLECTION / 科研产品" title="让科学工作变得<em>更连贯。</em>" text="比较各项工具当前的能力、输入输出、工作步骤和适用边界。新增能力将在实现并完成验证后再行公布。" />
-    <div class="product-grid product-grid--catalogue">{products.map((product) => <ProductCard product={product} locale="zh" />)}</div>
-    <div class="catalogue-note"><span class="note-mark">i</span><p>预览和开发中的工作流不会被宣传为已达到生产就绪状态。价格、服务等级与授权条款只会在确认后公布。</p></div>
+    <div class="product-system-layout">
+      <div class="product-system-main">
+        <article class="product-system-node"><span>01 / LITERATURE INTAKE · 文献入口</span><h3>发现、筛选并准备源文献</h3><p>Chem-Literature 生成正文/SI 配对语料和逐篇预处理包。其结构化输出是下游结果提取项目的输入边界。</p><a href="/zh/products/research-literature-pipeline/">了解文献工作流 <b>↗</b></a></article>
+        <div class="product-system-connector"><span>research_corpus_paired.csv + 证据文件包</span><i>↓</i></div>
+        <article class="product-system-node"><span>02 / RESULT STRUCTURING · 结果结构化</span><h3>提取数值并保留原始证据</h3><p>Feature_create 设计为读取已有配对语料和解析包，生成关联证据的结果记录与特征字典，目前仍在开发中。</p><a href="/zh/products/scientific-result-extraction/">了解结果提取工作流 <b>↗</b></a></article>
+        <div class="product-system-connector"><span>作者选择的证据与项目文件</span><i>↓</i></div>
+        <article class="product-system-node"><span>04 / MANUSCRIPT PROJECT · 论文项目</span><h3>在受控迭代中推进论文</h3><p>SMAF 是私有开发框架，用于管理范围明确的写作、数据溯源、依赖更新和作者批准的审查过程。</p><a href="/zh/products/manuscript-project-workflow/">了解论文项目工作流 <b>↗</b></a></article>
+      </div>
+      <aside class="product-system-side"><span>03 / SHARED SCIENTIFIC UTILITIES · 横向科研工具</span><h3>分析、计算与可视化</h3><p>MIT 开源工具箱提供科研数据分析、部分模拟输入/输出处理和论文图件功能。它是独立工具层，并非上述流程中的自动步骤。</p><a href="/zh/products/scientific-computing-toolkit/">了解科学计算工具箱 <b>↗</b></a><div class="product-system-side-note">可在用户自己的科研环境中独立使用，也可以评估将合适的功能集成到 Agent 工作流中。</div></aside>
+    </div>
+    <div class="catalogue-note product-system-note"><span class="note-mark">i</span><p>这些仓库并非已经集成的一体化应用，也并非全部封装为即装即用的 Agent 插件。根据用户的 Agent 框架和运行环境，集成时可能需要适配、工具封装、配置和验证。产品页面会明确区分公开、预览、私有和开发中资产。</p></div>
   </div></section>
-  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">LOOKING FOR A SPECIFIC WORKFLOW?</span><h2>告诉我们，<br/>什么正在拖慢你的研究。</h2></div><a class="button button-outline-light" href="/zh/contact/">咨询工具或工作流 <span>↗</span></a></div></section>
+
+  <section class="section section-products-page"><div class="container">
+    <SectionHeading eyebrow="THE CURRENT COLLECTION / 当前项目" title="真实项目。<em>明确状态与能力边界。</em>" text="查看各项目实际具备的功能、输入、输出、工作步骤、运行前提和局限。只有当集成与验证足以支持时，我们才会将某项资产称为可直接使用的 Agent 能力。" />
+    <div class="product-grid product-grid--catalogue">{products.map((product) => <ProductCard product={product} locale="zh" />)}</div>
+    <div class="catalogue-note"><span class="note-mark">i</span><p>预览和开发中的工作流不会被宣传为生产就绪软件。开源工具箱遵循其 MIT 许可证；私有开发框架不提供公开下载。价格、服务等级与授权条款只会在确认后公布。</p></div>
+  </div></section>
+  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">NEED A CAPABILITY THAT IS NOT HERE YET? / 需要尚未现成提供的能力？</span><h2>一起定义你的 Agent<br/><em>需要学会什么、做到什么。</em></h2></div><a class="button button-outline-light" href="/zh/services/">讨论能力构建 <span>↗</span></a></div></section>
 </BaseLayout>
