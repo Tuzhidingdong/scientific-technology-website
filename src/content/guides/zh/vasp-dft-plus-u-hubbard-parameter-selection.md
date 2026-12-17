@@ -28,7 +28,10 @@ sources:
     url: "https://vasp.at/wiki/index.php/MAGMOM"
   - label: "VASP 教程：DFT+U 与 DFT+DMFT"
     url: "https://vasp.at/tutorials/latest/strongly_correlated/part2/"
-related: []
+related:
+  - "vasp-neb-climbing-image-convergence-guide"
+  - "vasp-electronic-convergence-magnetic-systems"
+  - "multiwfn-charge-analysis-bader-cm5-hirshfeld-guide"
 faqs:
   - question: "能否直接照搬同一种过渡金属元素的文献 U 值？"
     answer: "不能不加核对地照搬。必须检查泛函、PAW 数据集、氧化态、配位环境、投影子定义，以及文献给出的是 U、J 还是 Ueff。文献值只能作为依据之一，而非普适常数。"

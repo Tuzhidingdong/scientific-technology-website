@@ -26,7 +26,10 @@ sources:
     url: "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/irc.html"
   - label: "CP2K 文档：分子动力学与 AIMD"
     url: "https://manual.cp2k.org/trunk/methods/sampling/molecular_dynamics.html"
-related: []
+related:
+  - "rebuttal-letter-disagreeing-with-reviewer-politely"
+  - "reviewer-mechanistic-calculations-minimal-dft"
+  - "point-by-point-rebuttal-evidence-chain"
 faqs:
   - question: "审稿人要求机理计算时，是否都应该用 AIMD 回应？"
     answer: "不应该。只有当热涨落、溶剂或界面动态、有限温度下的结构稳定性与争议主张直接相关时，AIMD 才有必要。若问题是局域能量或电子结构，针对性的静态 DFT 对比可能更直接。"
