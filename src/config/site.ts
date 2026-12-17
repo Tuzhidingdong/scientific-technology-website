@@ -21,6 +21,7 @@ export const site = {
     { label: "Agent Enablement", href: "/enablement/" },
     { label: "Products", href: "/products/" },
     { label: "Applications", href: "/applications/" },
+    { label: "Guides", href: "/guides/" },
     { label: "Collaboration", href: "/services/" },
   ],
 } as const;

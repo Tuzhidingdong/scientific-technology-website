@@ -141,3 +141,9 @@ Cloudflare Email Routing 仅负责入站转发，本身不会创建可登录邮�
 Create a URL-prefix property for `https://aequoai.com/` and choose Google's **HTML tag** method. Copy the token from the tag's `content` attribute and set it as `GOOGLE_SITE_VERIFICATION` under **Settings → Variables and secrets → Production**. Trigger a new Production deployment, confirm the meta tag in the homepage source, then complete verification in Search Console.
 
 在 Search Console 中新增 `https://aequoai.com/` URL-prefix 属性，选择 **HTML tag** 验证方法。复制标签中 `content` 属性的 token，在 Cloudflare Pages 的 **Settings → Variables and secrets → Production** 中设置 `GOOGLE_SITE_VERIFICATION`。触发新的 Production 部署，在首页源代码中确认验证标签后，再回到 Search Console 完成验证。
+
+## AI diagnosis and lead funnel / AI 初诊与线索推送
+
+The optional Pages Functions and required Cloudflare bindings/secrets are documented in DIAGNOSTIC_FUNNEL_SETUP.md. The static Astro build remains independent of the Functions runtime. Set the public Turnstile site key at build time and configure the Turnstile secret, KV namespace binding, model API key, and Resend sender as runtime settings in the Pages project.
+
+在线初诊使用独立的 Cloudflare Pages Functions。静态 Astro 构建不依赖 Functions 运行时；前端 Turnstile 公钥在构建时注入，Turnstile 密钥、KV 绑定、模型 API Key 和 Resend 发件人则在 Pages 项目运行环境中配置。

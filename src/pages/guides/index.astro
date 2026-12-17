@@ -1,0 +1,8 @@
+---
+import { getCollection } from "astro:content";
+import GuideIndex from "@/components/GuideIndex.astro";
+
+const guides = (await getCollection("guides", ({ data }) => data.lang === "en" && data.status === "published"))
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+---
+<GuideIndex guides={guides} locale="en" />

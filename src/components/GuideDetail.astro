@@ -1,0 +1,179 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site } from "@/config/site";
+
+interface Props {
+  guide: CollectionEntry<"guides">;
+  locale: "en" | "zh";
+}
+
+const { guide, locale } = Astro.props;
+const isZh = locale === "zh";
+const data = guide.data;
+const { Content, headings } = await render(guide);
+const allGuides = await getCollection("guides");
+const prefix = isZh ? "/zh" : "";
+const canonicalPath = prefix + "/guides/" + data.routeSlug + "/";
+const categoryLabel = data.category === "computational"
+  ? (isZh ? "量化计算" : "Computational")
+  : (isZh ? "论文与审稿" : "Manuscript");
+const dateLabel = new Date(data.publishedAt + "T00:00:00Z").toLocaleDateString(
+  isZh ? "zh-CN" : "en",
+  { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" },
+);
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: data.title,
+  description: data.description,
+  datePublished: data.publishedAt,
+  dateModified: data.updatedAt ?? data.publishedAt,
+  inLanguage: isZh ? "zh-CN" : "en",
+  author: { "@type": "Organization", name: "Aequo" },
+  publisher: { "@type": "Organization", name: "Aequo", url: site.url || undefined },
+  mainEntityOfPage: site.url ? new URL(canonicalPath, site.url).toString() : undefined,
+  keywords: (data.keywords?.length ? data.keywords : data.tags).join(", "),
+};
+const faqJsonLd = data.faqs.length ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: data.faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+} : undefined;
+const jsonLd = faqJsonLd ? [articleJsonLd, faqJsonLd] : [articleJsonLd];
+const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const relatedGuides = (data.related ?? []).flatMap((slug) => {
+  const match = allGuides.find((item) =>
+    item.data.routeSlug === slug && item.data.lang === locale && item.data.status === "published"
+  );
+  return match ? [match] : [];
+});
+---
+<BaseLayout
+  locale={locale}
+  title={data.title}
+  description={data.description}
+  keywords={data.keywords?.length ? data.keywords : data.tags}
+  ogType="article"
+  publishedTime={data.publishedAt}
+  modifiedTime={data.updatedAt ?? data.publishedAt}
+  jsonLd={jsonLd}
+>
+  <section class="guide-detail-hero">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href={isZh ? "/zh/" : "/"}>{isZh ? "首页" : "Home"}</a>
+        <span>/</span>
+        <a href={prefix + "/guides/"}>{isZh ? "技术指南" : "Guides"}</a>
+        <span>/</span>
+        <span>{categoryLabel}</span>
+      </div>
+      <div class="guide-detail-heading">
+        <span class="guide-category">{categoryLabel}</span>
+        <h1>{data.title}</h1>
+        <p class="guide-detail-description">{data.description}</p>
+        <div class="guide-detail-meta">
+          <time datetime={data.publishedAt}>{dateLabel}</time>
+          {data.readingTime && <span>{data.readingTime}</span>}
+          <span>{isZh ? "作者：Aequo 编辑团队" : "By Aequo Editorial Team"}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section guide-reading-section">
+    <div class="container guide-reading-layout">
+      <aside class="guide-toc" aria-label={isZh ? "文章目录" : "Table of contents"}>
+        <div class="guide-toc-sticky">
+          <span class="guide-toc-label">{isZh ? "本文目录" : "ON THIS PAGE"}</span>
+          <nav>
+            {tocHeadings.map((heading) => (
+              <a class:list={["guide-toc-link", heading.depth === 3 && "is-subheading"]} href={"#" + heading.slug}>{heading.text}</a>
+            ))}
+          </nav>
+          <a class="guide-toc-back" href={prefix + "/guides/"}>{isZh ? "← 返回全部指南" : "← All guides"}</a>
+        </div>
+      </aside>
+      <article class="guide-content">
+        <Content />
+      </article>
+    </div>
+  </section>
+
+  {(data.sources?.length > 0 || relatedGuides.length > 0) && (
+    <section class="section guide-resources">
+      <div class="container">
+        {data.sources?.length > 0 && (
+          <div class="guide-sources">
+            <span class="section-kicker">{isZh ? "REFERENCES / 参考资料" : "REFERENCES"}</span>
+            <h2>{isZh ? "官方文档与参考资料" : "Official documentation and references"}</h2>
+            <ul class="guide-source-list">
+              {data.sources.map((source) => (
+                <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {relatedGuides.length > 0 && (
+          <div class="guide-related">
+            <span class="section-kicker">{isZh ? "RELATED GUIDES / 延伸阅读" : "RELATED GUIDES"}</span>
+            <h2>{isZh ? "相关技术指南" : "Related technical guides"}</h2>
+            <div class="guide-related-grid">
+              {relatedGuides.map((related) => (
+                <a class="guide-related-card" href={prefix + "/guides/" + related.data.routeSlug + "/"}>
+                  <span class="guide-category">{related.data.category === "computational" ? (isZh ? "量化计算" : "Computational") : (isZh ? "论文与审稿" : "Manuscript")}</span>
+                  <strong>{related.data.title}</strong>
+                  <span>{related.data.description}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {data.faqs.length > 0 && (
+    <section class="guide-faq-section">
+      <div class="container guide-faq-container">
+        <span class="section-kicker">{isZh ? "COMMON QUESTIONS / 常见问题" : "COMMON QUESTIONS"}</span>
+        <h2>{isZh ? "常见问题" : "Frequently asked questions"}</h2>
+        <div class="guide-faq-list">
+          {data.faqs.map((faq) => (
+            <details class="guide-faq-item">
+              <summary>{faq.question}<span aria-hidden="true">+</span></summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  const language = document.documentElement.lang === "zh-CN" ? "zh" : "en";
+  document.querySelectorAll<HTMLElement>(".guide-content pre").forEach((pre) => {
+    if (pre.querySelector(".guide-copy")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "guide-copy";
+    button.textContent = language === "zh" ? "复制代码" : "Copy code";
+    button.setAttribute("aria-label", language === "zh" ? "复制代码块" : "Copy code block");
+    button.addEventListener("click", async () => {
+      const code = pre.querySelector("code")?.innerText ?? pre.innerText;
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = language === "zh" ? "已复制" : "Copied";
+      } catch {
+        button.textContent = language === "zh" ? "无法复制" : "Copy unavailable";
+      }
+    });
+    pre.append(button);
+  });
+</script>
