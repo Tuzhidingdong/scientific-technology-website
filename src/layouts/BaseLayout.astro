@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { site } from "@/config/site";
 import SiteHeader from "@/components/SiteHeader.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
+import DiagnosticWidget from "@/components/DiagnosticWidget.astro";
 
 interface Props {
   title?: string;
@@ -10,6 +11,7 @@ interface Props {
   eyebrow?: string;
   noIndex?: boolean;
   locale?: "en" | "zh";
+  showDiagnostic?: boolean;
 }
 
 const {
@@ -17,11 +19,14 @@ const {
   description = site.description,
   noIndex: noIndexProp = false,
   locale: localeProp,
+  showDiagnostic: showDiagnosticProp,
 } = Astro.props;
 
 const locale: "en" | "zh" = localeProp ?? (Astro.url.pathname === "/zh" || Astro.url.pathname.startsWith("/zh/") ? "zh" : "en");
 const pageTitle = title === "Aequo" ? title : [title, site.name].join(" — ");
 const pathname = Astro.url.pathname;
+const isDiagnosticDetail = /^\/(?:zh\/)?(?:guides|services|insights|articles)\/[^/]+\/?$/.test(pathname);
+const showDiagnostic = showDiagnosticProp ?? isDiagnosticDetail;
 const englishPath = locale === "zh" ? (pathname.replace(/^\/zh(?=\/|$)/, "") || "/") : pathname;
 const chinesePath = locale === "zh" ? pathname : "/zh" + (pathname === "/" ? "/" : pathname);
 const canonical = site.url ? new URL(pathname, site.url).toString() : undefined;
@@ -70,6 +75,7 @@ const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";
     <SiteHeader locale={locale} />
     <main id="main">
       <slot />
+      {showDiagnostic && <DiagnosticWidget locale={locale} />}
     </main>
     <SiteFooter locale={locale} />
   </body>

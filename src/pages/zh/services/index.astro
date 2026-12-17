@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import DiagnosticWidget from "@/components/DiagnosticWidget.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 ---
 <BaseLayout locale="zh" title="与一合合作" description="用户可以选择采用现有工具、共同为自己的 Agent 构建专业能力，或针对明确的科学与工程任务寻求专家支持。">
@@ -25,4 +26,5 @@ import SectionHeading from "@/components/SectionHeading.astro";
     </div>
   </div></section>
   <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">TEACH THE METHOD. KEEP THE CAPABILITY. / 授人以渔</span><h2>建设团队能够<em>持续使用的能力。</em></h2><p>告诉我们你希望 Agent 做什么，以及它目前已经具备什么。</p></div><a class="button button-outline-light" href="/zh/contact/">开始交流 <span>↗</span></a></div></section>
+  <DiagnosticWidget locale="zh" />
 </BaseLayout>

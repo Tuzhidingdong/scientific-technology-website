@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import DiagnosticWidget from "@/components/DiagnosticWidget.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 ---
 <BaseLayout title="Collaboration with Aequo" description="Choose how to work with Aequo: adopt existing tools, co-build professional capabilities into your own agents, or engage specialist support for a scoped scientific or engineering task.">
@@ -25,4 +26,5 @@ import SectionHeading from "@/components/SectionHeading.astro";
     </div>
   </div></section>
   <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">TEACH THE METHOD. KEEP THE CAPABILITY.</span><h2>Build something your team<br/><em>can keep using.</em></h2><p>Tell us what your Agent should be able to do and what it already has.</p></div><a class="button button-outline-light" href="/contact/">Start a conversation <span>↗</span></a></div></section>
+  <DiagnosticWidget locale="en" />
 </BaseLayout>
