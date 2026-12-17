@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import DiagnosticWidget from "@/components/DiagnosticWidget.astro";
+---
+<BaseLayout
+  title="Free AI Initial Diagnosis"
+  description="Get a free first-pass review of a scientific or professional task, including likely causes, communication risks, practical checks, task complexity, and an indicative timeline."
+>
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Free diagnosis</span></div>
+      <div class="page-hero-grid">
+        <div>
+          <div class="hero-eyebrow"><span class="eyebrow-dot"></span> FREE FIRST LOOK / AEQUO</div>
+          <h1>Start with a clearer<br/><em>view of the problem.</em></h1>
+        </div>
+        <p>Share a short, anonymised description. Receive a structured first-pass assessment before deciding whether you need a tool, a guided workflow, or specialist input.</p>
+      </div>
+    </div>
+  </section>
+  <DiagnosticWidget locale="en" />
+</BaseLayout>

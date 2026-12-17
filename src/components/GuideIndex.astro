@@ -1,0 +1,125 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import GuideCard from "@/components/GuideCard.astro";
+import { site } from "@/config/site";
+
+interface Props {
+  guides: CollectionEntry<"guides">[];
+  locale: "en" | "zh";
+}
+
+const { guides, locale } = Astro.props;
+const isZh = locale === "zh";
+const categories = [
+  { id: "computational", label: isZh ? "量化计算" : "Computational" },
+  { id: "manuscript", label: isZh ? "论文与审稿" : "Manuscript" },
+];
+const collectionUrl = site.url ? new URL(isZh ? "/zh/guides/" : "/guides/", site.url).toString() : undefined;
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: isZh ? "技术指南" : "Technical Guides",
+  description: isZh
+    ? "面向科研计算、论文写作与审稿返修的双语实用指南。"
+    : "Bilingual practical guides for scientific computing, manuscript writing, and peer-review revisions.",
+  url: collectionUrl,
+  inLanguage: isZh ? "zh-CN" : "en",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: guides.map((guide, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: site.url ? new URL((isZh ? "/zh" : "") + "/guides/" + guide.data.routeSlug + "/", site.url).toString() : undefined,
+      name: guide.data.title,
+    })),
+  },
+};
+---
+<BaseLayout
+  locale={locale}
+  title={isZh ? "技术指南：科研计算与论文返修" : "Technical Guides for Research Computing and Manuscripts"}
+  description={isZh
+    ? "实用、可复核的科研计算与学术写作指南，涵盖 DFT 报错诊断、论文润色和审稿返修。"
+    : "Practical, reviewable guides to research computing and scholarly writing, from DFT troubleshooting to manuscript editing and peer-review revisions."}
+  jsonLd={pageJsonLd}
+>
+  <section class="page-hero page-hero--compact guide-index-hero">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href={isZh ? "/zh/" : "/"}>{isZh ? "首页" : "Home"}</a>
+        <span>/</span>
+        <span>{isZh ? "技术指南" : "Guides"}</span>
+      </div>
+      <div class="page-hero-grid">
+        <div>
+          <div class="hero-eyebrow"><span class="eyebrow-dot"></span>KNOWLEDGE / PRACTICAL GUIDES</div>
+          <h1>{isZh ? "让复杂问题，变得" : "Practical knowledge for "}<em>{isZh ? "可以判断与执行。" : "complex work."}</em></h1>
+        </div>
+        <p>{isZh
+          ? "围绕科研计算、论文写作与审稿返修，提供有方法、有边界、可复核的技术指南。文章以解决实际问题为目标，也会明确说明哪些结论仍需结合具体体系判断。"
+          : "Method-led guides for scientific computing, manuscript writing, and peer-review revisions. Each article is designed to help readers make a defensible next decision, while stating where system-specific judgement is still required."}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section guide-index-section" data-guide-filter-root>
+    <div class="container">
+      <div class="guide-index-intro">
+        <div>
+          <span class="section-kicker">{isZh ? "GUIDE LIBRARY / 指南目录" : "GUIDE LIBRARY"}</span>
+          <h2>{isZh ? "按问题类型查找" : "Browse by topic"}</h2>
+        </div>
+        <p>{isZh ? "先选择领域，再进入对应的排查步骤或返修方法。" : "Choose a topic to find a focused diagnostic workflow or revision method."}</p>
+      </div>
+      <div class="guide-filters" role="group" aria-label={isZh ? "按分类筛选指南" : "Filter guides by category"}>
+        <button class="guide-filter is-active" type="button" data-guide-filter="all" aria-pressed="true">{isZh ? "全部指南" : "All guides"}</button>
+        {categories.map((category) => (
+          <button class="guide-filter" type="button" data-guide-filter={category.id} aria-pressed="false">{category.label}</button>
+        ))}
+      </div>
+      <div class="guide-grid" data-guide-grid>
+        {guides.map((guide) => <GuideCard guide={guide} locale={locale} />)}
+      </div>
+      <p class="guide-empty" data-guide-empty hidden>{isZh ? "当前分类暂时没有指南。" : "No guides are available in this category yet."}</p>
+    </div>
+  </section>
+
+  <section class="guide-index-cta">
+    <div class="container guide-index-cta-inner">
+      <div>
+        <span class="section-kicker section-kicker--light">FROM KNOWLEDGE TO PRACTICE</span>
+        <h2>{isZh ? "需要结合具体体系的判断？" : "Need a system-specific assessment?"}</h2>
+        <p>{isZh ? "可以从计算模型、原始输出或稿件版本开始，先明确问题边界与可交付范围。" : "Start with the model, original output, or manuscript version. We will first establish the problem boundary and a realistic scope."}</p>
+      </div>
+      <a class="button button-outline-light" href={isZh ? "/zh/contact/" : "/contact/"}>{isZh ? "联系一合" : "Contact Aequo"} <span>↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterRoot = document.querySelector<HTMLElement>("[data-guide-filter-root]");
+  if (filterRoot) {
+    const buttons = [...filterRoot.querySelectorAll<HTMLButtonElement>("[data-guide-filter]")];
+    const cards = [...filterRoot.querySelectorAll<HTMLElement>("[data-guide-card]")];
+    const emptyState = filterRoot.querySelector<HTMLElement>("[data-guide-empty]");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.guideFilter ?? "all";
+        buttons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        let visible = 0;
+        cards.forEach((card) => {
+          const show = selected === "all" || card.dataset.guideCategory === selected;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        if (emptyState) emptyState.hidden = visible > 0;
+      });
+    });
+  }
+</script>

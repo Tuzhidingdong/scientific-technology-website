@@ -114,7 +114,11 @@ The existing `www` → apex 301 redirect is a Cloudflare Single Redirect matchin
 - `src/i18n/labels.ts` — bilingual navigation and interface labels.
 - `src/data/products.ts` — English product catalogue and metadata.
 - `src/i18n/products.zh.ts` — Chinese product copy.
-- `src/layouts/BaseLayout.astro` — SEO metadata, canonical URLs, bilingual hreflang, and shared page structure.
+- `src/layouts/BaseLayout.astro` — SEO metadata, canonical URLs, bilingual hreflang, shared page structure, and automatic diagnostic insertion on guide/service detail routes.
+- `src/components/DiagnosticWidget.astro` — bilingual free-diagnosis and lead-capture widget, including URL-based task-track preselection.
+- `src/content.config.ts` and `src/content/guides/{en,zh}/` — bilingual Astro Content Collections, paired by `routeSlug`, with structured FAQs, keywords, references, and related-guide relationships.
+- `src/components/GuideDetail.astro` and `GuideIndex.astro` — shared technical guide detail and index layouts.
+- `functions/api/diagnose.ts` and `functions/api/lead.ts` — Cloudflare Pages Functions for Turnstile-protected AI triage and email lead delivery.
 - `src/pages/enablement/` — Agent Enablement pages.
 - `src/pages/applications/` — application pages.
 - `src/pages/technology/` — professional expertise pages.
@@ -149,3 +153,10 @@ The public contact address is `info@aequoai.com`. Cloudflare Email Routing forwa
 ---
 
 © Aequo · 一合. All rights reserved, except where individual product or asset licences state otherwise.
+
+
+## Free AI diagnosis and lead funnel / 免费 AI 初诊与线索转化
+
+The bilingual /diagnose/ and /zh/diagnose/ pages provide a first-pass AI assessment. The reusable widget is embedded on the collaboration and contact pages, and BaseLayout automatically appends it to /guides/<slug>/, /services/<slug>/, /insights/<slug>/, and /articles/<slug>/ detail routes. Diagnostic links may preselect a task track with the `track` query parameter.
+
+The Pages Functions require Cloudflare Turnstile, a DIAGNOSE_KV KV binding, an OpenAI-compatible chat-completions API key, and Resend for outbound lead notifications. Configure these before enabling production traffic; see docs/DIAGNOSTIC_FUNNEL_SETUP.md. The original anonymised text is temporarily stored for up to 24 hours to connect the diagnosis to an optional enquiry. Complexity tiers are triage bands, not monetary quotes.
