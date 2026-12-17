@@ -33,8 +33,8 @@ async function assertFile(filePath, label) {
 }
 
 const sourceFiles = await listMarkdown(sourceRoot);
-if (sourceFiles.length !== expectedGuides.length * 2) {
-  errors.push("Expected exactly four published guide source files (two articles in two languages), found " + sourceFiles.length);
+if (sourceFiles.length < expectedGuides.length * 2) {
+  errors.push("Expected at least four guide source files (the two bilingual launch articles), found " + sourceFiles.length);
 }
 
 for (const language of ["en", "zh"]) {
@@ -78,6 +78,17 @@ for (const language of ["en", "zh"]) {
 if (configuredSiteUrl) {
   const sitemap = await assertFile(path.join(outputRoot, "sitemap.xml"), "production sitemap");
   const origin = new URL(configuredSiteUrl).origin;
+  const requiredUrls = [
+    origin + "/guides/",
+    origin + "/zh/guides/",
+    ...expectedGuides.flatMap((expected) => [
+      origin + "/guides/" + expected.slug + "/",
+      origin + "/zh/guides/" + expected.slug + "/",
+    ]),
+  ];
+  for (const url of requiredUrls) {
+    if (!sitemap.includes("<loc>" + url + "</loc>")) errors.push("sitemap.xml: missing " + url);
+  }
   for (const expected of expectedGuides) {
     const enUrl = origin + "/guides/" + expected.slug + "/";
     const zhUrl = origin + "/zh/guides/" + expected.slug + "/";
