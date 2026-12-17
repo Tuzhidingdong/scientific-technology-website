@@ -1,0 +1,2172 @@
+[
+  {
+    "slug": "orca-scf-convergence-open-shell",
+    "locale": "en",
+    "category": "Computational chemistry",
+    "categoryKey": "computational",
+    "title": "ORCA SCF Not Converging? A Diagnostic Workflow for Open-Shell Systems",
+    "description": "Diagnose ORCA SCF oscillation, DIIS failure, spin-state changes, and difficult transition-metal calculations with a controlled workflow.",
+    "summary": "A practical ORCA SCF troubleshooting sequence: identify the failure pattern, verify charge and spin, stabilize the initial guess, choose a convergence algorithm, and validate the final electronic state.",
+    "keywords": [
+      "ORCA SCF not converging",
+      "ORCA DIIS convergence",
+      "ORCA transition metal SCF",
+      "open-shell DFT convergence"
+    ],
+    "readingMinutes": 9,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "orca-transition-state-imaginary-frequency",
+      "vasp-electronic-convergence-magnetic-systems",
+      "cp2k-solid-liquid-interface-convergence"
+    ],
+    "sections": [
+      {
+        "id": "read-the-log",
+        "heading": "1. Read the convergence pattern before changing keywords",
+        "paragraphs": [
+          "An SCF calculation can fail in several different ways: the energy alternates between two values, the density residual stalls, the DIIS history becomes unstable, or the calculation converges to an electronic state that is chemically implausible. These patterns are not interchangeable. Increasing the iteration limit only helps when the residual is decreasing slowly; it does not repair a wrong charge, an unsuitable spin state, a poor geometry, or an unstable occupation pattern.",
+          "Start from the first failed cycle in the output. Track the total energy, the density or orbital-gradient residuals, orbital occupations, spin expectation value where reported, and any warnings about linear dependence or numerical integration. Preserve the original output and input before testing a change. A one-variable-at-a-time comparison is much more informative than replacing the method, basis, grid, and SCF algorithm in one edit."
+        ]
+      },
+      {
+        "id": "verify-state",
+        "heading": "2. Verify charge, multiplicity, and the intended spin solution",
+        "paragraphs": [
+          "For open-shell transition-metal systems, the first question is whether the requested electronic state is physically meaningful for the structure. Re-check the total charge, multiplicity, oxidation-state assumptions, ligand coordination, and atom ordering. A converged determinant is not automatically the ground state, and different initial guesses can converge to different local solutions.",
+          "Where antiferromagnetic coupling or an open-shell singlet is intended, a broken-symmetry solution may be needed. Treat it as a deliberate state-selection problem: record the initial local-spin pattern, the final spin populations, and the stability of the solution. Compare plausible spin states using a consistent geometry protocol, functional, basis, relativistic treatment, and solvation model. Do not compare energies from calculations that differ in more than the electronic state."
+        ],
+        "bullets": [
+          "Check charge and multiplicity against the chemical model, not a copied input template.",
+          "Inspect the geometry for short contacts, incorrect connectivity, and inconsistent atom labels.",
+          "Test more than one chemically justified initial guess when competing spin solutions are plausible.",
+          "Keep the same model chemistry when comparing candidate states."
+        ]
+      },
+      {
+        "id": "stabilize-scf",
+        "heading": "3. Stabilize the calculation in a controlled order",
+        "paragraphs": [
+          "Begin with a robust baseline and change one control at a time. A less aggressive convergence path, damping or level shifting, and a better initial orbital guess can help when the density oscillates. ORCA provides several SCF strategies; the appropriate choice depends on whether the problem is a poor initial guess, strong near-degeneracy, or an unstable DIIS trajectory.",
+          "Do not assume that the most aggressive convergence setting is always best. A tight final threshold is useful after the state is stable, but making every early iteration extremely tight can waste time or magnify numerical noise. For difficult cases where conventional DIIS/SOSCF approaches fail, the ORCA manual documents the Trust-Region Augmented Hessian method. It can be requested with TRAH, while AutoTRAH can switch to it after monitoring slow convergence."
+        ],
+        "bullets": [
+          "Try a chemically sensible initial guess and a conservative convergence path first.",
+          "If oscillations persist, test damping or level shifting rather than changing multiple settings together.",
+          "Use TRAH or AutoTRAH for genuinely difficult SCF cases; inspect the converged solution afterwards.",
+          "Check numerical grid and basis quality before interpreting tiny energy differences."
+        ],
+        "code": "! PBE def2-SVP TightSCF\n%scf\n  AutoTRAH true\nend\n* xyz 0 2\n  ...\n*",
+        "note": "The snippet illustrates where AutoTRAH is placed; it is not a universal input recipe. Replace the geometry, charge, multiplicity, functional, basis, and any required ECPs with values justified for the system."
+      },
+      {
+        "id": "validate-result",
+        "heading": "4. Validate the electronic solution, not just the termination message",
+        "paragraphs": [
+          "After normal termination, verify that the final residual meets the requested threshold and that the orbital occupations, spin density, and molecular-orbital character are consistent with the intended state. For open-shell singlets and other delicate cases, inspect SCF stability where appropriate. If the solution changes substantially with a small change in the initial guess, report that sensitivity rather than presenting one output as uniquely determined.",
+          "Finally, run a consistency check on the property that matters: relative spin-state energies, a reaction energy, a charge distribution, or a spectral descriptor. Tighten the integration grid and SCF threshold for the final comparison, then confirm that the conclusion is not an artefact of a particular starting guess. Archive the ORCA version, full input, output, geometry, basis/ECP files, and restart files."
+        ]
+      },
+      {
+        "id": "triage",
+        "heading": "5. A compact triage sequence",
+        "paragraphs": [
+          "Use the following sequence to reduce blind trial-and-error: (i) validate the structure and electron count; (ii) confirm the intended spin state; (iii) reproduce the failure with the original settings; (iv) change one convergence control; (v) compare independent initial guesses; and (vi) validate the final state and target property. If a calculation only converges after changing the physical model, label it as a different model rather than a repaired run."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should I only increase MaxIter when ORCA SCF reaches the iteration limit?",
+        "answer": "No. Increase the limit only when the residual is steadily decreasing. Oscillation, DIIS instability, or a wrong electronic state calls for a different diagnosis."
+      },
+      {
+        "question": "Does normal termination prove that the lowest-energy spin state was found?",
+        "answer": "No. Different initial guesses can converge to different stationary electronic solutions. Compare chemically plausible spin states consistently and inspect stability and spin populations."
+      }
+    ],
+    "sources": [
+      {
+        "label": "ORCA 6.1.1 Manual — Self-Consistent-Field",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/essentialelements/scf.html"
+      },
+      {
+        "label": "ORCA 6.1.1 Manual — Troubleshooting",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/quickstartguide/troubleshooting.html"
+      }
+    ]
+  },
+  {
+    "slug": "orca-scf-convergence-open-shell",
+    "locale": "zh",
+    "category": "计算化学",
+    "categoryKey": "computational",
+    "title": "ORCA SCF 不收敛怎么办？开壳层与过渡金属体系排查流程",
+    "description": "系统排查 ORCA SCF 能量振荡、DIIS 失败、自旋态变化和过渡金属开壳层计算，避免盲目堆叠收敛参数。",
+    "summary": "从输出日志识别失败模式，复核电荷与多重度，稳定初始猜测，选择合适的 SCF 算法，并验证最终电子态。",
+    "keywords": [
+      "ORCA SCF 不收敛",
+      "ORCA DIIS 收敛",
+      "过渡金属 SCF",
+      "开壳层 DFT 收敛"
+    ],
+    "readingMinutes": 9,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "orca-transition-state-imaginary-frequency",
+      "vasp-electronic-convergence-magnetic-systems",
+      "cp2k-solid-liquid-interface-convergence"
+    ],
+    "sections": [
+      {
+        "id": "read-the-log",
+        "heading": "1. 先识别失败模式，不要一上来就改关键词",
+        "paragraphs": [
+          "ORCA 的 SCF 失败并不只有一种表现：总能量在两个数值之间来回振荡、密度残差长期停滞、DIIS 历史变得不稳定，或者程序虽然收敛，却落到了化学上不合理的电子态。这几种情况不能用同一种办法处理。单纯提高最大迭代次数，只可能帮助残差缓慢下降的计算；它无法修复错误的总电荷、不合理的自旋态、糟糕的几何结构或不稳定的轨道占据。",
+          "建议从输出文件第一次出现异常的迭代开始检查。记录总能量、密度或轨道梯度残差、轨道占据、自旋相关信息，以及线性相关或数值积分警告。保留原始输入与输出，每次只改变一个控制参数。相比同时替换泛函、基组、积分网格和 SCF 算法，这种单变量对照更容易定位真正原因。"
+        ]
+      },
+      {
+        "id": "verify-state",
+        "heading": "2. 复核总电荷、多重度与目标自旋解",
+        "paragraphs": [
+          "对开壳层过渡金属体系，首先要确认输入的电子态是否符合实际结构。重新检查总电荷、多重度、氧化态假设、配体配位环境和原子顺序。一个 Slater 行列式收敛，并不意味着它就是基态；不同初始猜测也可能落入不同的局部解。",
+          "如果目标体系存在反铁磁耦合或开壳层单重态，可能需要构造破缺对称解。此时应把自旋态选择当作一个明确的物理问题：记录初始局域自旋分布、最终自旋布居和解的稳定性。比较不同自旋态时，尽量保持几何优化协议、泛函、基组、相对论处理和溶剂模型一致。不要把物理模型不同的计算直接放在同一张能量表里。"
+        ],
+        "bullets": [
+          "根据化学模型重新核对电荷与多重度，不要照搬模板。",
+          "检查短接触、错误成键、配位数和原子标签。",
+          "存在竞争自旋解时，测试多个有化学依据的初始猜测。",
+          "比较候选态时使用一致的计算模型。"
+        ]
+      },
+      {
+        "id": "stabilize-scf",
+        "heading": "3. 按顺序稳定 SCF，而不是一次性堆参数",
+        "paragraphs": [
+          "先建立一个稳健的基线，再逐项改变设置。较保守的收敛路径、阻尼或 level shifting，以及更合理的初始轨道猜测，可能改善密度振荡。ORCA 提供多种 SCF 策略，应该根据问题究竟来自初始猜测、近简并轨道，还是 DIIS 迭代不稳定来选择。",
+          "不要认为越激进的收敛设置就一定越好。电子态稳定后，再用更严格阈值完成最终计算通常更合理；在早期迭代阶段一味追求极严阈值，有时只会增加成本或放大数值噪声。对于常规 DIIS/SOSCF 仍难以处理的体系，ORCA 手册提供 Trust-Region Augmented Hessian 方法，可以通过 TRAH 请求，也可以使用 AutoTRAH 在监测到收敛缓慢后自动切换。"
+        ],
+        "bullets": [
+          "先尝试合理的初始猜测和保守收敛路径。",
+          "若持续振荡，逐项测试阻尼或 level shift。",
+          "确属困难 SCF 时再考虑 TRAH 或 AutoTRAH，并复核收敛后的解。",
+          "在解释微小能量差之前检查积分网格和基组质量。"
+        ],
+        "code": "! PBE def2-SVP TightSCF\n%scf\n  AutoTRAH true\nend\n* xyz 0 2\n  ...\n*",
+        "note": "示例只展示 AutoTRAH 的设置位置，并非适用于所有体系的通用输入。几何、电荷、多重度、泛函、基组和 ECP 均需根据实际体系确定。"
+      },
+      {
+        "id": "validate-result",
+        "heading": "4. 验证电子态本身，而不仅是程序正常结束",
+        "paragraphs": [
+          "正常结束后，需要确认最终残差达到输入阈值，并检查轨道占据、自旋密度和分子轨道特征是否符合目标电子态。对于开壳层单重态等敏感体系，必要时还应检查 SCF 稳定性。如果解对初始猜测非常敏感，应报告这种不确定性，而不是把某一次输出写成唯一确定的答案。",
+          "随后围绕真正关心的性质做一致性测试，例如自旋态相对能量、反应能、电子电荷分布或光谱描述符。最终对比时可适当收紧积分网格和 SCF 阈值，并确认结论不是由某一个初始猜测偶然决定的。归档 ORCA 版本、完整输入输出、几何、基组/ECP 文件和重启文件。"
+        ]
+      },
+      {
+        "id": "triage",
+        "heading": "5. 可执行的最小排查顺序",
+        "paragraphs": [
+          "建议按以下顺序减少盲目试错：（1）检查结构和电子数；（2）确认目标自旋态；（3）用原始设置复现问题；（4）一次只调整一个收敛参数；（5）比较独立初始猜测；（6）验证最终电子态和目标性质。如果只有改变了物理模型后计算才收敛，就应把它标记为另一套模型，而不是声称原计算已经修复。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "ORCA SCF 到达最大迭代次数时，只提高 MaxIter 可以吗？",
+        "answer": "不建议直接这样做。只有残差持续下降时提高迭代上限才有意义；若存在振荡、DIIS 不稳定或电子态错误，应先定位原因。"
+      },
+      {
+        "question": "程序正常结束是否证明找到了最低能自旋态？",
+        "answer": "不能。不同初始猜测可能收敛到不同的驻定电子解。应在一致模型下比较有化学依据的自旋态，并检查自旋布居与稳定性。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ORCA 6.1.1 手册：自洽场（SCF）",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/essentialelements/scf.html"
+      },
+      {
+        "label": "ORCA 6.1.1 手册：常见问题排查",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/quickstartguide/troubleshooting.html"
+      }
+    ]
+  },
+  {
+    "slug": "orca-transition-state-imaginary-frequency",
+    "locale": "en",
+    "category": "Computational chemistry",
+    "categoryKey": "computational",
+    "title": "ORCA Transition State Optimization: How to Diagnose Imaginary Frequencies",
+    "description": "Validate an ORCA transition state with the right Hessian, one reaction-coordinate imaginary mode, and forward and reverse IRC checks.",
+    "summary": "A transition-state workflow covering starting structures, OptTS settings, frequency-mode interpretation, numerical artefacts, and IRC connectivity.",
+    "keywords": [
+      "ORCA transition state imaginary frequency",
+      "ORCA OptTS",
+      "ORCA IRC validation",
+      "DFT transition state frequency"
+    ],
+    "readingMinutes": 8,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "orca-scf-convergence-open-shell",
+      "reviewer-mechanistic-calculations-minimal-dft",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "good-guess",
+        "heading": "1. A transition-state search needs a chemically informed starting point",
+        "paragraphs": [
+          "OptTS is not a blind search for any saddle point. It is most useful when the starting geometry already resembles the expected transition structure. A relaxed coordinate scan, a constrained optimization near the bond-forming or bond-breaking region, or a carefully constructed reaction-path image can provide a better starting guess than an arbitrary interpolation.",
+          "Record which bond distances, angles, coordination changes, and proton-transfer coordinates define the reaction. Check that the atom mapping is identical between reactant, product, and transition-state candidates. A calculation can converge mathematically to a saddle point that belongs to an unintended rearrangement."
+        ]
+      },
+      {
+        "id": "opt-ts",
+        "heading": "2. Optimize with a Hessian strategy appropriate to a saddle point",
+        "paragraphs": [
+          "Use ORCA's transition-state optimization options with a justified Hessian treatment. The ORCA manual notes that TS optimization requires an exact Hessian, a hybrid Hessian, or selected second-derivative modifications; a minimum-search optimization alone is not equivalent. If the starting guess is poor, improve the geometry or generate a better scan before repeatedly tightening thresholds.",
+          "Converge the electronic structure reliably at every optimization step. For open-shell reactions, preserve the intended charge and multiplicity and inspect whether the electronic state changes as the geometry moves. A state switch can produce an apparently erratic optimization even when the nuclear optimizer is behaving as designed."
+        ]
+      },
+      {
+        "id": "interpret-modes",
+        "heading": "3. Interpret the imaginary mode by its displacement pattern",
+        "paragraphs": [
+          "A first-order saddle point for a conventional elementary reaction should have one chemically meaningful imaginary vibrational mode. The eigenvector should describe motion along the proposed reaction coordinate: for example, the expected bond formation and bond cleavage, rather than an unrelated ligand rotation or whole-fragment drift. Visualize the mode with ORCA's vibrational-mode tools or another viewer that reads the Hessian output.",
+          "Do not treat every small negative frequency as proof of a valid transition state. Very low-frequency modes can arise from soft torsions, weakly bound fragments, incomplete optimization, integration-grid effects, or numerical noise. Tighten optimization and SCF thresholds, improve the grid, and re-evaluate the Hessian when a small imaginary value appears. If multiple substantial imaginary modes remain, the structure is not a validated first-order transition state."
+        ],
+        "bullets": [
+          "One significant imaginary mode should align with the proposed reaction coordinate.",
+          "A tiny negative mode should be interpreted with its eigenvector and numerical sensitivity, not by its sign alone.",
+          "Multiple significant imaginary modes usually indicate a higher-order saddle point or an unconverged structure."
+        ]
+      },
+      {
+        "id": "irc",
+        "heading": "4. Use IRC to test whether the saddle point connects the intended minima",
+        "paragraphs": [
+          "Frequency analysis is a local test. An intrinsic reaction coordinate calculation follows downhill paths away from the transition structure and helps determine which minima are connected to it. Run both directions, then inspect the endpoints and confirm that they relax to the intended reactant and product basins.",
+          "Use the same method and basis set for the transition-state optimization, frequency calculation, and IRC unless there is a clearly justified reason otherwise. Compare endpoint structures chemically rather than relying only on a trajectory filename. If the IRC reaches an unexpected minimum, revisit the proposed mechanism or the transition-state guess."
+        ]
+      },
+      {
+        "id": "reporting",
+        "heading": "5. What to report in a defensible transition-state assignment",
+        "paragraphs": [
+          "Keep the optimized transition-state coordinates, Hessian, full frequency list, normal-mode visualisation, IRC input and trajectories, and endpoint optimizations. Report the method, basis set, dispersion treatment, solvent model, charge, multiplicity, convergence criteria, and the value and character of the imaginary mode. State how the endpoint connectivity was established.",
+          "A useful final audit asks three separate questions: did the geometry optimization converge; does the Hessian identify the expected first-order saddle; and do the forward and reverse paths connect the intended minima? A positive answer to only the first question is not enough."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "How many imaginary frequencies should a transition state have?",
+        "answer": "For a conventional first-order transition state, one significant imaginary mode is expected. Its displacement pattern must match the reaction coordinate."
+      },
+      {
+        "question": "Does one imaginary frequency prove that the proposed reaction is connected to the expected product?",
+        "answer": "No. The mode is a local diagnostic. Forward and reverse IRC calculations, followed by endpoint verification, test connectivity."
+      }
+    ],
+    "sources": [
+      {
+        "label": "ORCA 6.1.1 Manual — Transition-state searches",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/optimizations_TS.html"
+      },
+      {
+        "label": "ORCA 6.1.1 Manual — Intrinsic Reaction Coordinate",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/irc.html"
+      },
+      {
+        "label": "ORCA 6.1.1 Manual — Troubleshooting imaginary frequencies",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/quickstartguide/troubleshooting.html"
+      }
+    ]
+  },
+  {
+    "slug": "orca-transition-state-imaginary-frequency",
+    "locale": "zh",
+    "category": "计算化学",
+    "categoryKey": "computational",
+    "title": "ORCA 过渡态优化与虚频排查：如何确认得到的是正确 TS",
+    "description": "通过合理初始结构、Hessian、单个反应坐标虚频和正反向 IRC，验证 ORCA 过渡态是否可信。",
+    "summary": "覆盖 OptTS 起始结构、Hessian 策略、虚频振动模式判读、数值伪影和 IRC 反应物/产物连接关系验证。",
+    "keywords": [
+      "ORCA 过渡态 虚频",
+      "ORCA OptTS",
+      "ORCA IRC 验证",
+      "DFT 过渡态频率"
+    ],
+    "readingMinutes": 8,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "orca-scf-convergence-open-shell",
+      "reviewer-mechanistic-calculations-minimal-dft",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "good-guess",
+        "heading": "1. 过渡态搜索需要有化学依据的初始结构",
+        "paragraphs": [
+          "OptTS 不是不加判断地寻找任意一个鞍点。只有当初始结构已经接近预期过渡态时，它才更容易发挥作用。沿成键或断键坐标进行松弛扫描、在关键区域附近做约束优化，或者构造可信的反应路径中间图像，通常都比任意插值更适合作为起点。",
+          "明确记录反应涉及的键长、键角、配位变化和质子转移坐标。反应物、产物和过渡态候选结构之间的原子映射必须一致。数学上收敛到一个鞍点，并不意味着它对应你提出的那条反应路径；它也可能属于另一个重排过程。"
+        ]
+      },
+      {
+        "id": "opt-ts",
+        "heading": "2. 选择适合鞍点搜索的 Hessian 策略",
+        "paragraphs": [
+          "使用 ORCA 的过渡态优化选项，并采用有依据的 Hessian 处理方式。ORCA 手册指出，TS 优化需要精确 Hessian、混合 Hessian 或选定二阶导数修正；普通的极小值优化不能替代过渡态搜索。若初始猜测很差，应优先改善结构或扫描路径，而不是反复收紧阈值。",
+          "每一步几何优化都要保证电子结构可靠收敛。开壳层反应需要保持目标电荷和多重度，并检查结构变化过程中电子态是否发生跳变。电子态切换可能导致几何优化表现异常，即使核坐标优化器本身没有问题。"
+        ]
+      },
+      {
+        "id": "interpret-modes",
+        "heading": "3. 根据振动位移模式判断虚频是否合理",
+        "paragraphs": [
+          "对于常见的基元反应，一阶鞍点通常应具有一个化学上有意义的虚频模式。对应本征向量应沿着提出的反应坐标运动，例如预期的成键和断键，而不是无关的配体旋转或整个片段漂移。应使用 ORCA 的振动模式工具，或能够读取 Hessian 输出的可视化软件检查该模式。",
+          "不能把每一个微小负频率都视为有效过渡态的证据。非常低频的模式可能来自软扭转、弱结合片段、优化不充分、积分网格效应或数值噪声。出现小虚频时，应收紧几何优化和 SCF 阈值、改善积分网格并重新计算 Hessian。如果仍存在多个显著虚频，结构通常不是经过验证的一阶过渡态。"
+        ],
+        "bullets": [
+          "一个显著虚频应与提出的反应坐标一致。",
+          "微小负频率必须结合振动本征向量和数值敏感性判断，不能只看正负号。",
+          "多个显著虚频通常意味着高阶鞍点或结构尚未充分优化。"
+        ]
+      },
+      {
+        "id": "irc",
+        "heading": "4. 用 IRC 检查鞍点是否连接预期的反应物与产物",
+        "paragraphs": [
+          "频率分析是局部检验。内禀反应坐标（IRC）计算从过渡态沿能量下降方向追踪路径，帮助判断它实际连接哪些极小值。应分别计算正向和反向路径，再检查两个端点是否落入预期反应物和产物的势能盆地。",
+          "除非有明确理由，过渡态优化、频率和 IRC 应使用相同的理论方法与基组。对 IRC 端点做化学结构检查，不能只根据轨迹文件名称判断。如果路径通向意外的极小值，应重新审视反应机理或初始过渡态猜测。"
+        ]
+      },
+      {
+        "id": "reporting",
+        "heading": "5. 如何形成可复核的过渡态证据",
+        "paragraphs": [
+          "保留优化后的过渡态坐标、Hessian、完整频率列表、振动模式可视化、IRC 输入与轨迹，以及两个端点的进一步优化结果。报告计算方法、基组、色散修正、溶剂模型、电荷、多重度、收敛标准，以及虚频数值和振动特征，并说明如何确认端点连接关系。",
+          "最后分开回答三个问题：几何优化是否收敛；Hessian 是否确认了预期的一阶鞍点；正向和反向路径是否连接目标极小值。只回答第一个问题远远不够。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "过渡态应该有几个虚频？",
+        "answer": "常规一阶过渡态预期有一个显著虚频，而且它的位移模式必须与所提出的反应坐标一致。"
+      },
+      {
+        "question": "一个虚频是否足以证明过渡态连接了预期产物？",
+        "answer": "不够。虚频是局部诊断，还需要正向和反向 IRC 计算，并验证两个端点的结构。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ORCA 6.1.1 手册：过渡态搜索",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/optimizations_TS.html"
+      },
+      {
+        "label": "ORCA 6.1.1 手册：内禀反应坐标",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/irc.html"
+      },
+      {
+        "label": "ORCA 6.1.1 手册：虚频排查",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/quickstartguide/troubleshooting.html"
+      }
+    ]
+  },
+  {
+    "slug": "vasp-electronic-convergence-magnetic-systems",
+    "locale": "en",
+    "category": "Computational materials science",
+    "categoryKey": "computational",
+    "title": "VASP Electronic Steps Oscillating? Fix Charge Sloshing and Magnetic Initialization",
+    "description": "Troubleshoot VASP electronic minimization, charge sloshing, magnetic moments, smearing, and spin-polarized DFT restarts systematically.",
+    "summary": "Separate numerical charge sloshing from an incorrect magnetic model, then tune VASP mixing and initialization without hiding a change in the physical state.",
+    "keywords": [
+      "VASP electronic convergence",
+      "VASP charge sloshing",
+      "VASP MAGMOM ISPIN",
+      "VASP magnetic calculation not converging"
+    ],
+    "readingMinutes": 9,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "orca-scf-convergence-open-shell",
+      "cp2k-solid-liquid-interface-convergence",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "classify",
+        "heading": "1. Determine whether the problem is numerical or physical",
+        "paragraphs": [
+          "Oscillating total energies and a charge density that alternates between iterations often indicate charge sloshing, but the same symptom can be triggered by an unsuitable geometry, too few bands, inappropriate occupations, or a magnetic state that is not being initialized as intended. Inspect the first several electronic steps, the number of occupied and empty bands, the smearing scheme, and the magnetic moments rather than treating every oscillation as a mixer problem.",
+          "Start from a minimal INCAR that reflects the physical model, then add optional tags gradually. Before tuning the mixer, verify POTCAR order, atom counts, KPOINTS, ENCUT, cell dimensions, atomic overlaps, and whether the system is metallic or insulating. VASP's troubleshooting guidance recommends simplifying the calculation and checking occupations before changing density-mixing parameters."
+        ]
+      },
+      {
+        "id": "magnetic-model",
+        "heading": "2. Define the magnetic model explicitly",
+        "paragraphs": [
+          "For a collinear spin-polarized calculation, ISPIN=2 enables separate spin channels, while MAGMOM supplies initial local moments. The signs and magnitudes of the initial moments should represent the magnetic ordering being tested. For antiferromagnets, assigning the same positive moment to every magnetic site can bias the calculation toward the wrong basin; use the intended sublattice pattern and preserve the atom-to-site mapping.",
+          "A non-spin-polarized calculation can sometimes provide a useful starting charge density for a later magnetic run, but it does not prove that the final magnetic state is correct. Compare candidate ferromagnetic, antiferromagnetic, ferrimagnetic, and nonmagnetic initializations when chemically appropriate. For noncollinear magnetism, follow the dedicated noncollinear tags rather than assuming ISPIN=2 controls the calculation."
+        ],
+        "bullets": [
+          "Use ISPIN=2 and an explicit MAGMOM pattern for collinear magnetic systems.",
+          "Keep atom ordering and magnetic sublattice assignments synchronized with the structure.",
+          "Check whether the intended state is collinear or noncollinear before choosing spin tags.",
+          "Compare converged moments and energies across plausible magnetic initializations."
+        ]
+      },
+      {
+        "id": "mixing",
+        "heading": "3. Tune density mixing only after the input model is checked",
+        "paragraphs": [
+          "VASP uses density mixing with preconditioning to update the input charge density. Its documentation recommends checking the structure and warnings first, allowing more electronic steps when appropriate, and adjusting mixer parameters only if simpler remedies fail. In particular, changing BMIX can be preferable to immediately changing several AMIX and magnetic-mixing parameters at once.",
+          "For magnetic systems, both charge density and spin-magnetization density must converge. If you adjust AMIX_MAG or BMIX_MAG, record the original values and change them in a controlled test. Do not assume a single set of mixing constants works for metals, oxides, large supercells, and surfaces. If the calculation remains unstable, compare a different electronic minimization algorithm and inspect whether the band count is sufficient."
+        ],
+        "code": "# Illustrative magnetic initialization\nISPIN  = 2\nMAGMOM = 4*5.0 4*-5.0\n# Tune only after checking the model and baseline output\n",
+        "note": "The MAGMOM pattern above is only a syntax illustration. The moment count, signs, and magnitudes must match the atom order and the magnetic hypothesis."
+      },
+      {
+        "id": "restart",
+        "heading": "4. Make restarts and DFT+U settings reproducible",
+        "paragraphs": [
+          "When restarting from CHGCAR or WAVECAR, confirm that the structure, atom order, k-point mesh, spin treatment, and relevant functional settings match the calculation that produced those files. A restart from an incompatible charge density can make convergence worse or silently bias the result. For DFT+U and systems with d or f states, check the documented LMAXMIX requirements for the intended restart and projection scheme.",
+          "Do not use a successful restart as a substitute for testing the target property. Re-check site-resolved moments, occupation matrices where relevant, total energy, forces, and the sensitivity to the initialization. If a magnetic solution changes when the initial moments are varied, document the competing solutions."
+        ]
+      },
+      {
+        "id": "workflow",
+        "heading": "5. A repeatable convergence workflow",
+        "paragraphs": [
+          "First validate structure and POTCAR/KPOINTS consistency. Second establish a nonmagnetic or simple spin-polarized baseline only when that baseline is physically useful. Third initialize the intended magnetic ordering. Fourth change one mixing or minimization parameter at a time. Finally repeat the final energy and property comparison with production cutoffs, k-points, smearing, and convergence tolerances.",
+          "Archive INCAR, POSCAR, POTCAR identifiers, KPOINTS, OUTCAR, OSZICAR, CHGCAR/WAVECAR provenance, VASP version, and the final site-resolved magnetic moments. A reproducible calculation needs both the numerical settings and the physical magnetic hypothesis."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should I always lower AMIX and BMIX when VASP oscillates?",
+        "answer": "No. First check geometry, occupations, band count, and the physical state. VASP recommends changing mixing parameters only after simpler diagnostics; adjust one parameter at a time."
+      },
+      {
+        "question": "Does ISPIN=2 automatically create the correct antiferromagnetic state?",
+        "answer": "No. MAGMOM provides the initial local moments. The initial signs and atom mapping must encode the magnetic ordering you intend to test."
+      }
+    ],
+    "sources": [
+      {
+        "label": "VASP Wiki — Troubleshooting electronic convergence",
+        "url": "https://vasp.at/wiki/Troubleshooting_electronic_convergence"
+      },
+      {
+        "label": "VASP Wiki — Density mixing",
+        "url": "https://vasp.at/wiki/Density_mixing"
+      },
+      {
+        "label": "VASP Wiki — ISPIN",
+        "url": "https://vasp.at/wiki/ISPIN"
+      }
+    ]
+  },
+  {
+    "slug": "vasp-electronic-convergence-magnetic-systems",
+    "locale": "zh",
+    "category": "计算材料",
+    "categoryKey": "computational",
+    "title": "VASP 电子步震荡与磁性体系不收敛：电荷混合和初始磁矩排查",
+    "description": "系统排查 VASP 电子自洽震荡、电荷 sloshing、磁矩初始化、展宽和自旋极化 DFT 重启问题。",
+    "summary": "先区分数值电荷震荡与磁性模型本身的问题，再有控制地调整 VASP 混合参数和初始磁态，避免把物理态改变误认为数值修复。",
+    "keywords": [
+      "VASP 电子步不收敛",
+      "VASP charge sloshing",
+      "VASP MAGMOM ISPIN",
+      "VASP 磁性计算收敛"
+    ],
+    "readingMinutes": 9,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "orca-scf-convergence-open-shell",
+      "cp2k-solid-liquid-interface-convergence",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "classify",
+        "heading": "1. 先判断是数值问题还是物理模型问题",
+        "paragraphs": [
+          "总能量在电子步之间来回震荡、电荷密度交替变化，常见原因之一是 charge sloshing，但相同现象也可能来自不合理的几何结构、空能带数量不足、占据方式不合适，或磁性体系没有按预期初始化。应检查最初几个电子步、占据与空带数量、展宽方案和局域磁矩，而不是把所有振荡都归结为混合器设置。",
+          "建议从能够表达物理模型的最小 INCAR 开始，再逐步加入可选标签。在调整混合参数之前，先核对 POTCAR 顺序、原子数、KPOINTS、ENCUT、晶胞尺寸、原子间距，以及体系究竟是金属还是绝缘体。VASP 的排查建议也强调先简化计算并检查占据，再考虑修改密度混合参数。"
+        ]
+      },
+      {
+        "id": "magnetic-model",
+        "heading": "2. 明确磁性模型与初始磁矩",
+        "paragraphs": [
+          "对于共线自旋极化计算，ISPIN=2 会分别处理两个自旋通道，MAGMOM 则提供局域初始磁矩。初始磁矩的正负号与大小应表达正在测试的磁有序。如果研究反铁磁体系，把所有磁性位点都设为相同正磁矩，可能使计算偏向错误的势能盆地；应依据亚晶格分组并保持原子与位点映射一致。",
+          "非自旋极化计算有时可以为后续磁性计算提供初始电荷密度，但它不能证明最终磁性解正确。对于有化学依据的体系，应比较铁磁、反铁磁、亚铁磁和非磁性等候选初始态。若研究非共线磁性，应使用对应的非共线设置，不要假设 ISPIN=2 就能控制所有自旋处理。"
+        ],
+        "bullets": [
+          "共线磁性体系使用 ISPIN=2，并明确给出 MAGMOM 初始模式。",
+          "保持原子顺序与磁性亚晶格分组一致。",
+          "先确认目标是共线还是非共线磁性，再选择自旋标签。",
+          "对合理候选初始态比较收敛后的磁矩与能量。"
+        ]
+      },
+      {
+        "id": "mixing",
+        "heading": "3. 只有确认输入模型后，才调整电荷混合",
+        "paragraphs": [
+          "VASP 使用带预条件的密度混合来更新输入电荷密度。官方文档建议优先检查结构与警告，在合理情况下适当增加电子步数，只有简单办法不起作用时再调整混合器。尤其是可以先检查 BMIX，而不是一开始同时修改多个 AMIX 与磁性混合参数。",
+          "磁性体系需要同时收敛电荷密度和自旋磁化密度。若需要调整 AMIX_MAG 或 BMIX_MAG，应记录原始值并进行受控对照。不要认为一组混合常数可以同时适用于金属、氧化物、大超胞和表面体系。如果仍不稳定，可比较其他电子最小化算法，并检查能带数量是否足够。"
+        ],
+        "code": "# 磁性初始设置示意\nISPIN  = 2\nMAGMOM = 4*5.0 4*-5.0\n# 先检查模型与基线输出，再逐项调整混合参数\n",
+        "note": "上面的 MAGMOM 只用于展示语法。实际数量、正负号和大小必须与原子顺序及磁性假设对应。"
+      },
+      {
+        "id": "restart",
+        "heading": "4. 让重启文件与 DFT+U 设置可复核",
+        "paragraphs": [
+          "从 CHGCAR 或 WAVECAR 重启时，必须确认结构、原子顺序、k 点网格、自旋处理和相关泛函设置与生成这些文件的计算相容。若从不兼容的电荷密度重启，可能使收敛更差，或给结果带来不易察觉的偏置。对于 DFT+U 以及含 d/f 电子的体系，还应根据重启方式和投影方案核对 LMAXMIX 的文档要求。",
+          "重启成功不等于目标性质已经验证。应重新检查位点分辨磁矩、必要时的占据矩阵、总能量和力，并测试初始磁矩敏感性。如果改变初始磁矩就得到不同磁性解，应明确记录这些竞争解。"
+        ]
+      },
+      {
+        "id": "workflow",
+        "heading": "5. 建立可重复的收敛流程",
+        "paragraphs": [
+          "第一步检查结构以及 POTCAR/KPOINTS 一致性。第二步在物理上有意义时建立非磁性或简单自旋极化基线。第三步按目标磁有序初始化。第四步一次只改变一个混合或最小化参数。最后使用生产计算所需的 ENCUT、k 点、展宽和收敛阈值，重新进行能量与性质比较。",
+          "归档 INCAR、POSCAR、POTCAR 标识、KPOINTS、OUTCAR、OSZICAR、CHGCAR/WAVECAR 来源、VASP 版本和最终位点分辨磁矩。可重复计算既需要数值参数，也需要明确记录所测试的磁性假设。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "VASP 震荡时是否应该总是同时减小 AMIX 和 BMIX？",
+        "answer": "不应如此。先检查几何、占据、能带数和物理态。VASP 建议先做基础诊断，只有必要时再调整混合参数，并且一次调整一个。"
+      },
+      {
+        "question": "ISPIN=2 会自动得到正确的反铁磁态吗？",
+        "answer": "不会。MAGMOM 提供初始局域磁矩，初始正负号和原子映射必须表达你想测试的磁有序。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "VASP Wiki：电子收敛问题排查",
+        "url": "https://vasp.at/wiki/Troubleshooting_electronic_convergence"
+      },
+      {
+        "label": "VASP Wiki：密度混合",
+        "url": "https://vasp.at/wiki/Density_mixing"
+      },
+      {
+        "label": "VASP Wiki：ISPIN",
+        "url": "https://vasp.at/wiki/ISPIN"
+      }
+    ]
+  },
+  {
+    "slug": "cp2k-solid-liquid-interface-convergence",
+    "locale": "en",
+    "category": "Computational chemistry",
+    "categoryKey": "computational",
+    "title": "CP2K Solid–Liquid Interface DFT: A Convergence Checklist for Slabs and Water Layers",
+    "description": "Converge CP2K solid–liquid interfaces by separating the physical cell, electrostatic boundary conditions, GPW grids, SCF strategy, and finite-size tests.",
+    "summary": "A practical CP2K workflow for slab–liquid models: define periodicity and electrostatics first, then converge grids, cell dimensions, electronic occupations, and the observable of interest.",
+    "keywords": [
+      "CP2K solid liquid interface",
+      "CP2K slab DFT convergence",
+      "CP2K Poisson solver XY",
+      "CP2K CUTOFF REL_CUTOFF interface"
+    ],
+    "readingMinutes": 10,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "vasp-electronic-convergence-magnetic-systems",
+      "mace-finetuning-data-sampling",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "physical-model",
+        "heading": "1. Converge the physical interface model before tuning SCF",
+        "paragraphs": [
+          "A solid–liquid interface is not just a slab plus a numerical vacuum gap. Decide which directions are periodic, how many solid layers and liquid layers are represented, whether the interface is symmetric, and whether the cell carries net charge or an applied field. The liquid thickness, surface termination, coverage, and cell area can change the actual chemistry, so they should not be treated as interchangeable convergence parameters.",
+          "Write down the target observable before starting a convergence campaign: adsorption energy, interfacial charge transfer, work function, planar-averaged potential, structural order, or an activation barrier. A total-energy plateau alone may not prove that the chosen observable is converged."
+        ]
+      },
+      {
+        "id": "electrostatics",
+        "heading": "2. Match atomic periodicity and electrostatic boundary conditions",
+        "paragraphs": [
+          "In CP2K, CELL/PERIODIC controls the periodicity used for the atomic system and pair lists, while DFT/POISSON/PERIODIC controls the periodic directions of the electrostatic Green's function. They should normally describe the same physical model. A slab periodic in x and y needs an electrostatic treatment that is valid for two-dimensional periodicity; the default fully periodic solver is not automatically appropriate for a slab with a nonperiodic surface-normal direction.",
+          "Choose POISSON_SOLVER from the supported combinations for the installed CP2K version and the density boundary conditions. ANALYTIC, WAVELET, MT, and IMPLICIT have different assumptions and limitations. Do not copy a Poisson block from an isolated molecule or a bulk crystal without checking its periodicity. For charged interfaces, state the charge-compensation convention and how the electrostatic potential is referenced."
+        ],
+        "code": "&SUBSYS\n  &CELL\n    PERIODIC XY\n    ABC 18.0 18.0 35.0\n  &END CELL\n&END SUBSYS\n&DFT\n  &POISSON\n    PERIODIC XY\n    POISSON_SOLVER ANALYTIC\n  &END POISSON\n&END DFT",
+        "note": "This is a boundary-condition illustration for a two-dimensionally periodic slab, not a validated input for every interface. Verify solver support, cell geometry, charge treatment, and CP2K version."
+      },
+      {
+        "id": "grid",
+        "heading": "3. Converge CUTOFF and REL_CUTOFF as separate controls",
+        "paragraphs": [
+          "CP2K's GPW method uses a multilevel real-space grid. CUTOFF and REL_CUTOFF influence the grid representation and should be converged systematically rather than selected from a generic table. Compare the quantity relevant to the study, such as adsorption-energy differences or forces, across a small sequence of values. Keep basis sets, pseudopotentials, functional, cell, and SCF criteria fixed during each test.",
+          "Grid convergence can interact with cell size and geometry because changing the cell may change the FFT grid. When testing vacuum or lateral cell dimensions, check that changes in the result are not simply grid changes. Record the basis and pseudopotential files used, including their source and version."
+        ]
+      },
+      {
+        "id": "scf",
+        "heading": "4. Select an SCF algorithm that matches the electronic character",
+        "paragraphs": [
+          "Metallic or partially occupied interface states can make straightforward orbital-transformation workflows difficult. CP2K's convergence guidance distinguishes OT minimization from diagonalization and discusses electronic temperature or smearing for difficult systems. The right choice depends on whether the model is insulating, metallic, or has near-degenerate states; do not force an OT setup onto a system for which its occupation assumptions are unsuitable.",
+          "Set EPS_SCF and MAX_SCF after the baseline is stable, and inspect whether the residual decreases smoothly. If the interface is conducting and the cell is small, k-point sampling may be necessary to obtain a reliable electronic state. Converge k-points against the target property, not only the total energy."
+        ]
+      },
+      {
+        "id": "finite-size",
+        "heading": "5. Separate vacuum, liquid thickness, and lateral-size tests",
+        "paragraphs": [
+          "Use separate test series for (i) the nonperiodic surface-normal dimension, (ii) liquid-layer thickness, and (iii) lateral surface area. Change one physical dimension at a time and preserve the same surface structure and coverage. For a slab, inspect the planar-averaged electrostatic potential, electron density near cell boundaries, and the localization of relevant orbitals.",
+          "Finish with a production-level calculation and report the residual uncertainty in the observable. Archive the CP2K version, input and restart files, coordinates, basis and potential libraries, grid settings, periodicity, Poisson solver, SCF history, k-point setup, and convergence series. These details are essential when a reviewer asks whether an interfacial energy difference is a finite-size artefact."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I use the default periodic Poisson solver for every CP2K slab?",
+        "answer": "No. The fully periodic solver is for three-dimensional periodic systems. A slab requires a solver and electrostatic periodicity compatible with the intended boundary conditions."
+      },
+      {
+        "question": "Should I converge only the total energy?",
+        "answer": "No. Converge the property that supports the scientific claim, such as adsorption-energy differences, forces, charge transfer, potential profiles, or barriers."
+      }
+    ],
+    "sources": [
+      {
+        "label": "CP2K 2026.2 — SCF convergence guide",
+        "url": "https://manual.cp2k.org/cp2k-2026_2-branch/methods/dft/convergence.html"
+      },
+      {
+        "label": "CP2K — Electrostatics and Poisson solvers",
+        "url": "https://manual.cp2k.org/trunk/methods/dft/electrostatics/index.html"
+      },
+      {
+        "label": "CP2K — CUTOFF and REL_CUTOFF convergence",
+        "url": "https://manual.cp2k.org/cp2k-2025_1-branch/methods/dft/cutoff.html"
+      }
+    ]
+  },
+  {
+    "slug": "cp2k-solid-liquid-interface-convergence",
+    "locale": "zh",
+    "category": "计算化学",
+    "categoryKey": "computational",
+    "title": "CP2K 固液界面 DFT 收敛：slab、水层、Poisson 与 GPW 网格检查",
+    "description": "将 CP2K 固液界面的物理晶胞、静电边界、GPW 网格、SCF 算法和有限尺寸效应分开收敛。",
+    "summary": "从周期性和静电边界条件开始，再逐项检查网格、晶胞尺寸、电子占据和目标物理量的 CP2K 固液界面工作流。",
+    "keywords": [
+      "CP2K 固液界面",
+      "CP2K slab DFT 收敛",
+      "CP2K Poisson XY",
+      "CP2K CUTOFF REL_CUTOFF"
+    ],
+    "readingMinutes": 10,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "vasp-electronic-convergence-magnetic-systems",
+      "mace-finetuning-data-sampling",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "physical-model",
+        "heading": "1. 先收敛真实界面模型，再调 SCF 参数",
+        "paragraphs": [
+          "固液界面并不是简单地把 slab 和一层水放进一个数值真空盒子。首先要确定哪些方向采用周期性边界、固体层数和液体层数、界面是否对称、晶胞是否带净电荷或外加电场。液层厚度、表面终止方式、覆盖度和横向晶胞面积都可能改变真实化学环境，不应被当作可以随意互换的数值收敛参数。",
+          "开始收敛测试前，先明确研究真正关心的量：吸附能、界面电荷转移、功函数、面平均电势、结构有序度还是活化势垒。总能量达到平台，并不自动证明这些目标物理量已经收敛。"
+        ]
+      },
+      {
+        "id": "electrostatics",
+        "heading": "2. 让原子周期性和静电边界条件相匹配",
+        "paragraphs": [
+          "在 CP2K 中，CELL/PERIODIC 控制原子体系及 pair list 使用的周期性，DFT/POISSON/PERIODIC 则控制静电 Green 函数的周期方向。它们通常应描述同一个物理模型。若 slab 在 x、y 方向周期，则静电处理也需要支持二维周期性；针对完整三维周期体系的默认 Poisson 求解器，并不自动适合表面法向非周期的 slab。",
+          "应根据安装的 CP2K 版本和电子密度边界条件选择 POISSON_SOLVER。ANALYTIC、WAVELET、MT 和 IMPLICIT 的前提与限制不同。不要从孤立分子或体相晶体输入文件中直接复制 Poisson 设置而不核对周期性。若界面带电，还必须说明电荷补偿约定和静电势参考方式。"
+        ],
+        "code": "&SUBSYS\n  &CELL\n    PERIODIC XY\n    ABC 18.0 18.0 35.0\n  &END CELL\n&END SUBSYS\n&DFT\n  &POISSON\n    PERIODIC XY\n    POISSON_SOLVER ANALYTIC\n  &END POISSON\n&END DFT",
+        "note": "这只是二维周期 slab 的边界条件示意，不是适用于所有界面的验证输入。需要核实求解器支持情况、晶胞几何、电荷处理方式和 CP2K 版本。"
+      },
+      {
+        "id": "grid",
+        "heading": "3. 分别收敛 CUTOFF 与 REL_CUTOFF",
+        "paragraphs": [
+          "CP2K 的 GPW 方法使用多层实空间网格。CUTOFF 和 REL_CUTOFF 共同影响网格表示，应当系统测试，而不是从某张通用参数表中直接选定。针对吸附能差或原子力等实际目标物理量，比较一组递增设置下的结果；在每轮测试中保持基组、赝势、泛函、晶胞和 SCF 标准不变。",
+          "网格收敛会与晶胞和几何发生耦合，因为改变晶胞尺寸可能改变 FFT 网格。测试真空层或横向尺寸时，要确认结果变化不是单纯由网格改变造成。记录基组和赝势文件及其来源和版本。"
+        ]
+      },
+      {
+        "id": "scf",
+        "heading": "4. 根据电子结构选择 SCF 算法",
+        "paragraphs": [
+          "金属态或部分占据的界面态，可能使直接使用 orbital transformation 的流程变得困难。CP2K 的收敛指南区分了 OT 最小化与对角化算法，也讨论了困难体系的电子温度和展宽。具体选项应由体系是绝缘体、金属还是具有近简并态决定；不要在占据假设不适合时强行套用 OT 配置。",
+          "基线稳定后再确定 EPS_SCF 和 MAX_SCF，并观察残差是否平稳下降。若界面具有导电性且横向晶胞很小，可能需要 k 点采样才能获得可靠电子态。k 点应针对目标物理量收敛，而不仅仅是总能量。"
+        ]
+      },
+      {
+        "id": "finite-size",
+        "heading": "5. 分开测试真空层、液层厚度与横向尺寸",
+        "paragraphs": [
+          "建议分别设计三组测试：（1）表面法向非周期方向的晶胞尺寸；（2）液层厚度；（3）表面横向面积。每组只改变一个物理尺寸，同时保持表面结构和覆盖度一致。对 slab 还应检查面平均静电势、晶胞边界附近的电子密度，以及关键轨道是否局域在预期区域。",
+          "最后使用生产级设置重新计算，并报告目标物理量的残余不确定度。归档 CP2K 版本、输入和重启文件、坐标、基组和赝势库、网格参数、周期性、Poisson 求解器、SCF 历史、k 点设置与收敛序列。这些信息对于回应审稿人关于界面能量差是否受到有限尺寸影响的质疑非常关键。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "CP2K 的默认周期性 Poisson 求解器是否适用于所有 slab？",
+        "answer": "不适用。完整三维周期求解器用于三维周期体系。slab 应根据实际边界条件选择支持相应周期性的求解器。"
+      },
+      {
+        "question": "只收敛总能量是否足够？",
+        "answer": "不够。应收敛支撑科学结论的目标量，例如吸附能差、力、电荷转移、电势分布或势垒。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "CP2K 2026.2：SCF 收敛指南",
+        "url": "https://manual.cp2k.org/cp2k-2026_2-branch/methods/dft/convergence.html"
+      },
+      {
+        "label": "CP2K：静电与 Poisson 求解器",
+        "url": "https://manual.cp2k.org/trunk/methods/dft/electrostatics/index.html"
+      },
+      {
+        "label": "CP2K：CUTOFF 与 REL_CUTOFF 收敛",
+        "url": "https://manual.cp2k.org/cp2k-2025_1-branch/methods/dft/cutoff.html"
+      }
+    ]
+  },
+  {
+    "slug": "lammps-lost-atoms-neighbor-potential",
+    "locale": "en",
+    "category": "Molecular dynamics",
+    "categoryKey": "computational",
+    "title": "LAMMPS Lost Atoms: Diagnose Timestep, Neighbor Lists, and Potential Errors",
+    "description": "Fix LAMMPS lost atoms by tracing unstable motion, overlaps, timestep size, neighbor rebuilding, force-field units, and communication cutoffs.",
+    "summary": "A root-cause workflow for LAMMPS Lost atoms errors that separates physical ejection from numerical instability and force-field or communication mistakes.",
+    "keywords": [
+      "LAMMPS Lost atoms",
+      "LAMMPS lost atoms timestep",
+      "LAMMPS neighbor list lost atoms",
+      "LAMMPS potential units error"
+    ],
+    "readingMinutes": 8,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "mace-finetuning-data-sampling",
+      "cp2k-solid-liquid-interface-convergence",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "what-it-means",
+        "heading": "1. What a Lost atoms error actually tells you",
+        "paragraphs": [
+          "LAMMPS checks atom ownership during a run. A Lost atoms error means that the global atom count no longer matches the atoms owned by the MPI ranks at the check point. It is a symptom, not a diagnosis. In a closed periodic system, unexpected lost atoms usually indicate that atoms moved or were communicated in a way the simulation setup did not safely handle.",
+          "Do not immediately add thermo_modify lost ignore. The LAMMPS documentation reserves warning or ignore behaviour for cases where atoms are intentionally removed, such as evaporation or sputtering. Suppressing an unexpected loss can turn a visible failure into silently corrupted trajectories."
+        ]
+      },
+      {
+        "id": "unstable-dynamics",
+        "heading": "2. Check overlaps, forces, timestep, and box motion first",
+        "paragraphs": [
+          "Inspect the last valid trajectory frame and the first failing step. Look for severe overlaps, very short contacts, explosive forces, NaN or Inf values, unusually large velocities, and rapid box deformation. A badly packed initial structure can generate extreme accelerations before the thermostat has any chance to equilibrate the system.",
+          "Minimize or gently relax the structure before production dynamics. Reduce the timestep for the unstable startup period and verify that the chosen value is compatible with the fastest vibrations in the model. LAMMPS documents temporary stabilisation options such as fix nve/limit and fix dt/reset for limiting or adapting displacement; they should be used as controlled startup tools, not as substitutes for a sound force field."
+        ],
+        "bullets": [
+          "Check minimum interatomic distances and periodic-image overlaps.",
+          "Inspect maximum force, maximum velocity, temperature, and pressure near the failure.",
+          "Test a conservative timestep and a short minimization before production MD.",
+          "Check whether shrink-wrap boundaries cause a rapid box collapse."
+        ]
+      },
+      {
+        "id": "neighbor-communication",
+        "heading": "3. Separate neighbor-list problems from communication-cutoff problems",
+        "paragraphs": [
+          "The neighbor-list cutoff is the force cutoff plus the skin distance. If atoms move too far before the list is rebuilt, interactions can be missed. Temporarily use conservative rebuild settings and inspect neighbor-list statistics; only relax them after the system behaves stably. Increasing the skin or rebuilding every step can be a diagnostic, but it should not hide a force explosion.",
+          "Bonded interactions introduce a different issue: a bonded partner may move beyond the ghost-atom communication range. LAMMPS allows the communication cutoff to be adjusted with comm_modify cutoff, but a larger cutoff costs memory and communication. If bonded atoms are separating because the dynamics are unstable, a larger communication distance only delays the error."
+        ]
+      },
+      {
+        "id": "potential-units",
+        "heading": "4. Validate the force field, pair coefficients, and units",
+        "paragraphs": [
+          "A wrong pair_style, pair_coeff mapping, atom-type order, potential file, or units setting can produce forces that are numerically finite but physically absurd. Check the potential's intended units, element ordering, cutoff, and supported atom types. Some LAMMPS potential files include a UNITS metadata tag; externally obtained files may not, so the input will not necessarily catch a mismatch.",
+          "Verify that every required interaction is defined and that no type has been mapped to the wrong element. For hybrid potentials, check that pair_coeff commands cover the intended type pairs and that any long-range electrostatics settings are consistent with the chosen pair style."
+        ]
+      },
+      {
+        "id": "reproduction",
+        "heading": "5. Make the failure reproducible before scaling back up",
+        "paragraphs": [
+          "Re-run a short single-rank or small-rank case with frequent thermo output and a dump interval close to the failure. Reproduce the same initial coordinates, velocities, seed, potential files, and timestep. If the failure disappears only when MPI decomposition changes, investigate processor subdomain size, communication range, neighbor rebuild timing, and extreme per-atom motion.",
+          "Once the root cause is corrected, repeat the simulation with the intended MPI layout and production settings. Record the LAMMPS version, accelerator package, units, potential provenance, timestep, neighbor and communication settings, thermostat/barostat, random seeds, and restart provenance. A simulation that runs without an error is not validated until energy, temperature, structure, and conservation behaviour are sensible."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I solve unexpected Lost atoms by using thermo_modify lost ignore?",
+        "answer": "Usually not. Use it only when atoms are intentionally leaving the system and that behaviour is part of the model. It is not a numerical-stability fix."
+      },
+      {
+        "question": "Should I increase the communication cutoff whenever atoms are lost?",
+        "answer": "Only when the evidence points to a ghost-atom communication range problem, such as a valid bonded interaction extending beyond the default range. It will not repair explosive dynamics."
+      }
+    ],
+    "sources": [
+      {
+        "label": "LAMMPS documentation — Errors and warnings",
+        "url": "https://docs.lammps.org/Errors_details.html"
+      },
+      {
+        "label": "LAMMPS documentation — Neighbor lists",
+        "url": "https://docs.lammps.org/Developer_par_neigh.html"
+      },
+      {
+        "label": "LAMMPS documentation — Pair styles and cutoffs",
+        "url": "https://docs.lammps.org/pair_style.html"
+      }
+    ]
+  },
+  {
+    "slug": "lammps-lost-atoms-neighbor-potential",
+    "locale": "zh",
+    "category": "分子动力学",
+    "categoryKey": "computational",
+    "title": "LAMMPS Lost atoms 报错排查：时间步长、邻居表与势函数",
+    "description": "从原子异常运动、初始重叠、时间步长、邻居表重建、力场单位和通信截断范围定位 LAMMPS Lost atoms 根因。",
+    "summary": "区分真实原子逸出与数值不稳定，并排查势函数、单位、邻居表和 ghost atom 通信问题的实用流程。",
+    "keywords": [
+      "LAMMPS Lost atoms 报错",
+      "LAMMPS 时间步长 Lost atoms",
+      "LAMMPS neighbor list",
+      "LAMMPS 势函数单位错误"
+    ],
+    "readingMinutes": 8,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "mace-finetuning-data-sampling",
+      "cp2k-solid-liquid-interface-convergence",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "what-it-means",
+        "heading": "1. Lost atoms 实际意味着什么",
+        "paragraphs": [
+          "LAMMPS 会在运行过程中检查原子归属。Lost atoms 表示在检查时，全局原子数与各 MPI rank 所拥有的原子数之和不再一致。它是一个症状，不是根因诊断。在封闭的周期性体系中，意外丢失原子通常说明原子运动或通信设置已经超出当前模拟配置能够安全处理的范围。",
+          "不要第一时间添加 thermo_modify lost ignore。LAMMPS 文档把 warning 或 ignore 处理留给确实会主动移除原子的模拟，例如蒸发或溅射。若丢失是意外发生的，屏蔽报错只会把显式失败变成可能无法察觉的轨迹损坏。"
+        ]
+      },
+      {
+        "id": "unstable-dynamics",
+        "heading": "2. 优先检查原子重叠、力、时间步长和晶胞变化",
+        "paragraphs": [
+          "检查最后一个有效轨迹帧和首次失败的时间步。重点寻找严重原子重叠、过短接触、爆炸式原子力、NaN/Inf、异常大的速度和快速晶胞形变。初始结构堆积不合理时，极大的加速度可能在恒温器发挥平衡作用之前就产生。",
+          "生产 MD 前应先进行结构最小化或温和松弛。对不稳定的初始阶段降低时间步长，并确认该设置能够解析体系中最快的振动。LAMMPS 记录了 fix nve/limit 和 fix dt/reset 等临时稳定化工具，可用于限制或自适应位移；它们应作为受控的启动手段，而不是替代可靠力场。"
+        ],
+        "bullets": [
+          "检查最小原子间距及周期镜像之间是否重叠。",
+          "检查报错前的最大力、最大速度、温度和压力。",
+          "在生产 MD 前测试保守时间步长和短程最小化。",
+          "检查 shrink-wrap 边界是否导致晶胞突然塌缩。"
+        ]
+      },
+      {
+        "id": "neighbor-communication",
+        "heading": "3. 区分邻居表问题与通信截断范围问题",
+        "paragraphs": [
+          "邻居表截断半径等于力截断半径加 skin。如果邻居表重建前原子移动过远，就可能漏掉本应参与计算的相互作用。可临时使用保守的重建设置并检查邻居表统计；只有体系稳定后再考虑放宽。增加 skin 或每步重建可以用于诊断，但不应掩盖原子力异常。",
+          "成键相互作用还存在另一种问题：键合伙伴可能移动到 ghost atom 的通信范围之外。LAMMPS 可以使用 comm_modify cutoff 调整通信范围，但更大的范围会增加内存与通信开销。如果成键原子分离是由于动力学不稳定造成的，单纯增加通信距离只会延后报错。"
+        ]
+      },
+      {
+        "id": "potential-units",
+        "heading": "4. 核对势函数、pair_coeff 映射与单位体系",
+        "paragraphs": [
+          "错误的 pair_style、pair_coeff 映射、原子类型顺序、势函数文件或 units 设置，可能产生数值有限但物理上离谱的力。核对势函数预期单位、元素顺序、截断半径与支持的原子类型。一部分 LAMMPS 势函数文件带有 UNITS 元数据；外部来源的文件可能没有，因此程序未必会自动发现单位不匹配。",
+          "确认所有必需的相互作用都已经定义，且没有把某种原子类型映射到错误元素。对于 hybrid 势函数，还要逐项检查 pair_coeff 是否覆盖了预期类型组合，以及长程静电设置是否与所选 pair style 相容。"
+        ]
+      },
+      {
+        "id": "reproduction",
+        "heading": "5. 先让失败可重复，再恢复并行规模",
+        "paragraphs": [
+          "使用单核或较少 MPI rank 运行一个短任务，并提高 thermo 输出频率、缩短轨迹 dump 间隔，使其覆盖首次失败前后的过程。固定初始坐标、速度、随机种子、势函数文件和时间步长。如果只有改变 MPI 分解方式后报错才消失，应重点检查处理器子域尺寸、通信距离、邻居表重建时机和极端单原子位移。",
+          "修正根因后，再用目标 MPI 布局和生产设置重复运行。记录 LAMMPS 版本、加速包、units、势函数来源、时间步长、邻居表与通信设置、恒温/恒压器、随机种子和重启文件来源。程序不再报错并不代表模拟通过验证，还要检查能量、温度、结构和守恒行为是否合理。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "意外 Lost atoms 能否用 thermo_modify lost ignore 解决？",
+        "answer": "通常不能。只有原子确实会按物理模型主动离开体系时才考虑这种设置，它不是数值稳定性修复方法。"
+      },
+      {
+        "question": "出现 Lost atoms 是否应该总是增加 communication cutoff？",
+        "answer": "只有证据指向 ghost atom 通信范围不足时才有必要，例如合理的成键作用超过默认范围。它无法修复爆炸式动力学。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "LAMMPS 文档：错误与警告",
+        "url": "https://docs.lammps.org/Errors_details.html"
+      },
+      {
+        "label": "LAMMPS 文档：邻居表",
+        "url": "https://docs.lammps.org/Developer_par_neigh.html"
+      },
+      {
+        "label": "LAMMPS 文档：Pair styles 与截断半径",
+        "url": "https://docs.lammps.org/pair_style.html"
+      }
+    ]
+  },
+  {
+    "slug": "mace-finetuning-data-sampling",
+    "locale": "en",
+    "category": "Machine-learning interatomic potentials",
+    "categoryKey": "computational",
+    "title": "MACE Fine-Tuning: Dataset Sampling Traps That Break MLIP Validation",
+    "description": "Build a trustworthy MACE fine-tuning dataset by avoiding trajectory leakage, poor configuration coverage, unit mismatches, and misleading validation scores.",
+    "summary": "A data-first MACE fine-tuning workflow covering configuration diversity, split design, energy and force balance, replay training, and out-of-distribution validation.",
+    "keywords": [
+      "MACE fine tuning dataset",
+      "MACE MLIP training data",
+      "MACE validation data leakage",
+      "machine learning interatomic potential sampling"
+    ],
+    "readingMinutes": 10,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "lammps-lost-atoms-neighbor-potential",
+      "cp2k-solid-liquid-interface-convergence",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "coverage",
+        "heading": "1. Sample configurations, not just evenly spaced trajectory frames",
+        "paragraphs": [
+          "A long molecular-dynamics trajectory can contain thousands of highly correlated frames. Randomly selecting frames at a fixed interval may produce a large training file without adding much new chemical information. The harder configurations are often under-represented: distorted bonds, transition regions, defects, surfaces, unusual coordination, high-force structures, and composition changes.",
+          "Define the domain the potential is expected to cover before collecting data. Include representative structures from the intended temperature, pressure, composition, strain, phase, and chemical environment. Add targeted configurations around failure modes and uncertain predictions, then record how each configuration was generated and which reference method produced its labels."
+        ]
+      },
+      {
+        "id": "split",
+        "heading": "2. Prevent train–validation leakage",
+        "paragraphs": [
+          "Adjacent frames from one trajectory are strongly correlated. If nearby frames are placed randomly into both training and validation sets, the validation error can look excellent even though the model has never been tested on a genuinely new trajectory or configuration family. Split by trajectory, initial condition, structure family, composition, or another grouping that reflects the deployment question.",
+          "Keep a final test set untouched until model selection is complete. If the intended use includes new compositions or surfaces, make sure that the holdout actually contains those out-of-distribution cases. A random 5% validation fraction is a software option, not evidence that the split is scientifically independent."
+        ]
+      },
+      {
+        "id": "labels",
+        "heading": "3. Audit labels, units, atom types, and reference energies",
+        "paragraphs": [
+          "Before training, check that structures, atom-type labels, total energies, forces, and stresses use consistent units and conventions. Confirm that atom ordering and chemical symbols agree between the structure and the reference calculation. A silent unit conversion or species-mapping error can be absorbed into the fitted model and only appear later as unstable molecular dynamics.",
+          "Check energy references and atomic baselines. MACE fine-tuning examples expose choices such as E0 estimation, energy and force weights, scaling, data files, and train/validation splits. Those controls need to match the dataset and the physical objective; copying a command line from a different material system does not guarantee a well-conditioned fit."
+        ]
+      },
+      {
+        "id": "loss-and-replay",
+        "heading": "4. Balance energy, forces, and forgetting deliberately",
+        "paragraphs": [
+          "Energy and force errors answer different questions. A model can rank structures acceptably while producing noisy forces, or predict forces well in a narrow region while drifting in relative energies. Set loss weights according to the target use, inspect the separate validation metrics, and do not report a single aggregate score as if it described all behaviours.",
+          "When fine-tuning a foundation model, decide whether preserving its original domain matters. MACE documents multihead replay fine-tuning as a way to reduce catastrophic forgetting by training on target and replay data together. Use replay or another retention strategy when the deployment domain must include both the new target and the foundation model's previous coverage."
+        ]
+      },
+      {
+        "id": "validation",
+        "heading": "5. Validate physical behaviour beyond RMSE",
+        "paragraphs": [
+          "Report energy, force, and stress errors by relevant subgroup, not only one pooled average. Inspect high-force configurations, defects, surfaces, rare species environments, and the maximum-error tail. Run short stability tests under the intended simulation conditions, compare structural and thermodynamic observables against the reference, and check whether uncertainty or active-learning triggers identify poorly covered regions.",
+          "Freeze the dataset manifest, split definition, random seed, training command, MACE version, checkpoint, and evaluation script. A reusable model package should include the reference data provenance, species mapping, units, training/validation/test membership, and known limits. The most persuasive validation is a test that resembles the intended use but was not used to tune the model."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Is a random frame-level train/validation split acceptable for MD data?",
+        "answer": "It can be misleading because adjacent frames are correlated. Prefer grouped splits by trajectory, initial condition, composition, or structure family."
+      },
+      {
+        "question": "Should I use replay when fine-tuning a MACE foundation model?",
+        "answer": "Use it when retaining the foundation model's previous domain matters. MACE documents multihead replay fine-tuning as a strategy to reduce catastrophic forgetting."
+      }
+    ],
+    "sources": [
+      {
+        "label": "MACE documentation — Fine-tuning foundation models",
+        "url": "https://mace-docs.readthedocs.io/en/latest/guide/finetuning.html"
+      },
+      {
+        "label": "MACE documentation — Training guide",
+        "url": "https://mace-docs.readthedocs.io/en/latest/guide/training.html"
+      }
+    ]
+  },
+  {
+    "slug": "mace-finetuning-data-sampling",
+    "locale": "zh",
+    "category": "机器学习原子势",
+    "categoryKey": "computational",
+    "title": "MACE 微调数据采样陷阱：如何避免 MLIP 验证集虚高",
+    "description": "构建可信的 MACE 微调数据集，避免轨迹泄漏、构型覆盖不足、单位不一致和误导性的验证误差。",
+    "summary": "从构型多样性、数据划分、能量与力损失权重、replay 微调和分布外验证出发，建立以数据为先的 MACE 工作流。",
+    "keywords": [
+      "MACE 微调 数据集",
+      "MACE MLIP 训练数据",
+      "MACE 验证集泄漏",
+      "机器学习原子势 数据采样"
+    ],
+    "readingMinutes": 10,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "lammps-lost-atoms-neighbor-potential",
+      "cp2k-solid-liquid-interface-convergence",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "coverage",
+        "heading": "1. 采样构型，而不只是等间隔抽取轨迹帧",
+        "paragraphs": [
+          "一条较长的分子动力学轨迹可能包含成千上万帧高度相关的结构。按固定间隔随机抽帧，往往只会得到一个很大的训练文件，并没有增加太多新的化学信息。真正困难的构型反而可能被低估：键长扭曲、反应过渡区、缺陷、表面、异常配位、高力结构和成分变化。",
+          "在收集数据之前，先定义势函数预期覆盖的应用域。数据应代表目标温度、压力、成分、应变、物相和化学环境。针对模型失效模式和不确定性较高的预测补充构型，并记录每个结构如何生成、参考标签来自哪一种计算方法。"
+        ]
+      },
+      {
+        "id": "split",
+        "heading": "2. 避免训练集与验证集之间的轨迹泄漏",
+        "paragraphs": [
+          "同一条轨迹中相邻的帧具有很强的相关性。如果把它们随机分配到训练集和验证集，即使验证误差看起来非常好，也可能只是模型在验证集里见到了与训练集几乎相同的结构，而不是真正的新轨迹或新构型族。",
+          "建议按照轨迹、初始条件、结构家族、成分，或与实际部署问题相匹配的分组进行划分。模型选择完成前保留独立测试集。如果模型未来需要处理新成分或新表面，测试集就必须真正包含这些分布外情况。软件参数中的随机 5% 验证比例，只是一个划分选项，不代表数据在科学上独立。"
+        ]
+      },
+      {
+        "id": "labels",
+        "heading": "3. 检查标签、单位、原子类型与参考能量",
+        "paragraphs": [
+          "训练前确认结构、元素标签、总能量、原子力和应力采用一致的单位与约定。核对结构中的原子顺序和化学元素是否与参考计算一致。单位换算或元素映射错误可能被模型拟合过程吸收，直到后续分子动力学出现不稳定时才暴露出来。",
+          "还要检查能量参考和原子基准。MACE 微调示例涉及 E0 估计、能量和力的权重、缩放方式、训练文件和数据划分等设置。这些选项必须匹配数据集与目标物理问题；照搬另一种材料体系的命令行，并不保证拟合条件合理。"
+        ]
+      },
+      {
+        "id": "loss-and-replay",
+        "heading": "4. 有意识地平衡能量、力误差与遗忘问题",
+        "paragraphs": [
+          "能量误差和力误差回答的是不同问题。模型可能能够正确排列结构能量，却产生噪声较大的力；也可能在很窄的结构区域中预测力很好，但相对能量出现漂移。损失权重应根据目标应用确定，分别检查各项验证指标，不要用一个综合分数代表所有模型行为。",
+          "微调基础模型时，还要决定是否需要保留原始模型覆盖的领域。MACE 文档介绍了 multihead replay fine-tuning，通过同时训练目标数据和 replay 数据来降低灾难性遗忘。如果新模型既要服务新目标，也要保留基础模型原有应用域，就应考虑 replay 或其他保留策略。"
+        ]
+      },
+      {
+        "id": "validation",
+        "heading": "5. 不要只看 RMSE，还要验证真实物理行为",
+        "paragraphs": [
+          "按相关子组报告能量、力和应力误差，不要只给出一个合并平均值。检查高力构型、缺陷、表面、少见元素环境和最大误差尾部。在目标模拟条件下运行短程稳定性测试，将结构与热力学可观测量和参考结果比较，并检查不确定性或主动学习触发器能否识别覆盖不足的区域。",
+          "冻结数据清单、划分方式、随机种子、训练命令、MACE 版本、模型 checkpoint 和评估脚本。可复用的模型包应同时包含参考数据来源、元素映射、单位、训练/验证/测试集成员和已知适用边界。最有说服力的验证，是使用与实际部署相似、但从未参与模型调参的数据。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "MD 轨迹数据可以直接按帧随机划分训练集和验证集吗？",
+        "answer": "这种做法可能产生误导，因为相邻帧高度相关。建议按轨迹、初始条件、成分或结构家族分组划分。"
+      },
+      {
+        "question": "MACE 基础模型微调时是否应该使用 replay？",
+        "answer": "当你需要保留基础模型原有应用域时，应考虑 replay。MACE 文档将 multihead replay fine-tuning 作为降低灾难性遗忘的一种策略。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "MACE 文档：基础模型微调",
+        "url": "https://mace-docs.readthedocs.io/en/latest/guide/finetuning.html"
+      },
+      {
+        "label": "MACE 文档：训练指南",
+        "url": "https://mace-docs.readthedocs.io/en/latest/guide/training.html"
+      }
+    ]
+  },
+  {
+    "slug": "reviewer-mechanistic-calculations-minimal-dft",
+    "locale": "en",
+    "category": "Peer review and manuscripts",
+    "categoryKey": "manuscript",
+    "title": "Reviewer Says Mechanistic Calculations Are Missing: A Minimal DFT Validation Plan",
+    "description": "Turn a reviewer request for mechanistic evidence into the smallest defensible DFT calculation set that tests the paper's central claim.",
+    "summary": "A decision-led plan for choosing adsorption energies, charge analysis, electronic structure, or reaction barriers without adding decorative calculations.",
+    "keywords": [
+      "reviewer asks mechanistic calculations",
+      "DFT calculations for mechanism validation",
+      "minimal mechanistic DFT calculations",
+      "response to reviewer mechanism"
+    ],
+    "readingMinutes": 10,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "orca-transition-state-imaginary-frequency",
+      "point-by-point-rebuttal-evidence-chain",
+      "major-revision-triage"
+    ],
+    "sections": [
+      {
+        "id": "translate-comment",
+        "heading": "1. Translate the reviewer comment into a testable question",
+        "paragraphs": [
+          "“The mechanism is not sufficiently supported” is not yet a calculation specification. Identify the exact claim that carries the paper's conclusion: a proposed active site, a rate-determining step, charge transfer, an intermediate, a selectivity trend, or a structure–property relationship. Then ask what alternative explanation the reviewer thinks remains possible.",
+          "Write the calculation objective as a contrast between hypotheses. For example: does a proposed binding site stabilise the intermediate more than a competing site; does a charge redistribution support the proposed activation; or is the proposed reaction pathway lower in free energy than a plausible alternative? A calculation that does not discriminate between alternatives is unlikely to resolve the reviewer's concern."
+        ]
+      },
+      {
+        "id": "choose-minimum",
+        "heading": "2. Choose the smallest model that can answer that question",
+        "paragraphs": [
+          "Use the minimum model that preserves the chemistry relevant to the claim. A molecular cluster can be appropriate for a local coordination question; a periodic slab may be necessary for surface coverage, extended electronic states, or surface reconstruction. A small model is not automatically better: if it removes the neighbouring atoms, solvent, charge compensation, or surface periodicity that control the proposed mechanism, it may answer a different question.",
+          "Match the evidence type to the claim. Adsorption energies can compare candidate binding configurations; charge-density differences or population analyses can support a charge-transfer interpretation; projected density of states can reveal orbital contributions; and a transition-state search or nudged elastic band can test a proposed barrier. Do not add every available analysis when one targeted comparison is sufficient."
+        ],
+        "bullets": [
+          "Binding claim → compare plausible adsorption geometries with consistent reference states.",
+          "Electronic interaction claim → inspect charge-density differences and relevant orbital projections.",
+          "Kinetic claim → calculate a defensible transition state or minimum-energy path, not only endpoint energies.",
+          "Selectivity claim → compare competing pathways or intermediates under the same thermodynamic assumptions."
+        ]
+      },
+      {
+        "id": "calculation-design",
+        "heading": "3. Design the calculation so the comparison is fair",
+        "paragraphs": [
+          "Use consistent computational settings for every structure in the comparison: functional, basis or plane-wave cutoff, pseudopotentials, dispersion treatment, spin state, solvent or implicit environment, and convergence criteria. For a surface model, check cell size, slab thickness, vacuum, coverage, and k-point sampling. For a molecular cluster, check boundary effects, total charge, multiplicity, and whether the chosen cluster preserves the active-site geometry.",
+          "State which corrections are included and why. Zero-point energy, thermal contributions, solvation, entropy, and electrode potential can matter for a reaction free-energy claim; they are not interchangeable post-processing decorations. If a full free-energy treatment is beyond scope, report the computed quantity accurately and avoid calling a raw electronic-energy difference a complete activation free energy."
+        ]
+      },
+      {
+        "id": "quality-gates",
+        "heading": "4. Put quality gates around the result",
+        "paragraphs": [
+          "Converge the numerical settings against the energy difference or barrier that supports the conclusion, not merely the absolute total energy. Check alternative initial geometries and spin states when relevant. For a transition state, inspect the expected reaction-coordinate imaginary mode and use IRC or another path check when needed to establish connectivity.",
+          "Keep the input files, optimized structures, raw outputs, analysis scripts, and convergence tests. A figure showing charge accumulation or a density-of-states peak is not self-validating: define the sign convention, isosurface level, projection scheme, and reference state. Make the evidence reproducible enough that a reviewer can see exactly which claim the calculation supports."
+        ]
+      },
+      {
+        "id": "write-response",
+        "heading": "5. Integrate the evidence without overstating the mechanism",
+        "paragraphs": [
+          "In the revised manuscript, explain the calculation's question, model, method, key comparison, and limitation in that order. Tie each figure or table to one mechanistic statement. Distinguish direct evidence from interpretation: a charge-density difference may be consistent with charge redistribution, but it does not by itself prove a unique reaction pathway.",
+          "If the calculation does not support the original claim, narrow the claim. A carefully bounded conclusion is stronger than a visually impressive but ambiguous calculation. In the rebuttal, quote the reviewer's concern, state the new evidence, point to the exact revised section and figure, and describe what uncertainty remains."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should I calculate a full reaction pathway whenever a reviewer asks for mechanism?",
+        "answer": "Not automatically. First identify the disputed mechanistic claim. A targeted site comparison, charge analysis, or adsorption-energy test may answer it; a pathway is needed when the claim is kinetic or connectivity-dependent."
+      },
+      {
+        "question": "Can a charge-density-difference plot prove a mechanism?",
+        "answer": "No single plot proves a complete mechanism. It can support a specific electronic interaction when the reference, sign convention, and model are well defined."
+      }
+    ],
+    "sources": [
+      {
+        "label": "ORCA manual — Transition-state searches",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/optimizations_TS.html"
+      },
+      {
+        "label": "CP2K manual — Electrostatics and boundary conditions",
+        "url": "https://manual.cp2k.org/trunk/methods/dft/electrostatics/index.html"
+      }
+    ]
+  },
+  {
+    "slug": "reviewer-mechanistic-calculations-minimal-dft",
+    "locale": "zh",
+    "category": "审稿返修与论文",
+    "categoryKey": "manuscript",
+    "title": "审稿人指出“缺乏机理计算验证”：如何设计最小但有说服力的 DFT 补算",
+    "description": "把审稿人的机理证据质疑转化为一组最小且可辩护的 DFT 计算，直接检验论文的核心科学主张。",
+    "summary": "以科学问题为导向，选择吸附能、电荷分析、电子结构或反应势垒，避免为了回应审稿而添加缺乏判别力的装饰性计算。",
+    "keywords": [
+      "审稿人要求机理计算",
+      "DFT 机理验证补算",
+      "最小机理计算方案",
+      "审稿意见 机理验证"
+    ],
+    "readingMinutes": 10,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "orca-transition-state-imaginary-frequency",
+      "point-by-point-rebuttal-evidence-chain",
+      "major-revision-triage"
+    ],
+    "sections": [
+      {
+        "id": "translate-comment",
+        "heading": "1. 把审稿意见翻译成可以检验的问题",
+        "paragraphs": [
+          "“机理证据不充分”本身还不是一份计算任务单。首先找出支撑论文结论的具体主张：活性位点、决速步骤、电荷转移、中间体、选择性趋势，还是结构—性能关系。然后判断审稿人认为还有哪一种替代解释没有被排除。",
+          "把计算目标写成不同假设之间的比较。例如：候选位点是否比竞争位点更稳定某个中间体；电荷重新分布是否支持所提出的活化过程；或者提出的反应路径是否比另一个合理路径具有更低的自由能。不能区分不同解释的计算，通常难以真正解决审稿人的疑虑。"
+        ]
+      },
+      {
+        "id": "choose-minimum",
+        "heading": "2. 选择能够回答问题的最小模型",
+        "paragraphs": [
+          "应选择能够保留关键化学因素的最小模型。局部配位问题可能适合分子团簇；涉及表面覆盖、扩展电子态或表面重构时，则可能需要周期性 slab。模型越小并不一定越好：如果省略了控制机理的邻近原子、溶剂、电荷补偿或表面周期性，计算回答的可能已经是另一个问题。",
+          "让证据类型与科学主张相匹配。吸附能可以比较候选结合构型；电荷密度差分或布居分析可以支持电荷转移解释；投影态密度可以识别轨道贡献；过渡态搜索或 NEB 可以检验提出的反应势垒。不要在一个有针对性的比较已经足够时，把所有可做的分析都堆上去。"
+        ],
+        "bullets": [
+          "结合位点主张：在一致参考态下比较合理的吸附构型。",
+          "电子相互作用主张：检查电荷密度差分和相关轨道投影。",
+          "动力学主张：计算可信的过渡态或最小能量路径，而不只是端点能量。",
+          "选择性主张：在相同热力学假设下比较竞争路径或中间体。"
+        ]
+      },
+      {
+        "id": "calculation-design",
+        "heading": "3. 让不同计算之间具有公平的可比性",
+        "paragraphs": [
+          "比较中的所有结构应采用一致的计算设置：泛函、基组或平面波截断能、赝势、色散处理、自旋态、溶剂或隐式环境，以及收敛标准。对于表面模型，还要检查晶胞尺寸、slab 厚度、真空层、覆盖度和 k 点采样；对于分子团簇，则要检查边界效应、总电荷、多重度及团簇是否保留活性位点几何。",
+          "说明纳入了哪些修正以及原因。零点能、热贡献、溶剂化、熵和电极电势可能影响反应自由能判断，但它们不是可以随意互换的后处理装饰。如果无法完成完整自由能计算，就应准确报告当前计算得到的物理量，不要把原始电子能差称为完整活化自由能。"
+        ]
+      },
+      {
+        "id": "quality-gates",
+        "heading": "4. 为机理证据设置质量门槛",
+        "paragraphs": [
+          "应针对支撑结论的能量差或势垒收敛数值参数，而不只是绝对总能量。对于敏感体系，检查不同初始几何和自旋态。若计算过渡态，应确认预期反应坐标的虚频模式；必要时通过 IRC 或其他路径检查确认连接关系。",
+          "保存输入文件、优化结构、原始输出、分析脚本和收敛测试。电荷积累图或态密度峰值并不能自动证明机理：需要定义符号约定、等值面阈值、投影方案和参考态。证据应足够可复核，让审稿人看清楚它究竟支持哪一条科学主张。"
+        ]
+      },
+      {
+        "id": "write-response",
+        "heading": "5. 把补算证据写进论文，同时避免夸大机理",
+        "paragraphs": [
+          "修订稿中可按“计算问题—模型—方法—关键对比—局限”的顺序说明。每张图或表只对应一个清晰的机理陈述。要区分直接证据与解释：电荷密度差分可能与电荷重新分布一致，但它本身并不能证明唯一的完整反应路径。",
+          "如果计算并不支持原有主张，就应收窄结论。边界清晰的解释强于视觉上很漂亮、但含义模糊的计算。在回复信中引用审稿意见，说明新增证据，指出修订后的具体章节和图表，并交代仍然存在的不确定性。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "审稿人要求机理计算时，是否一定要补完整反应路径？",
+        "answer": "不一定。先确认被质疑的机理主张。位点对比、电荷分析或吸附能测试可能已经足够；只有涉及动力学或路径连接关系时才需要反应路径证据。"
+      },
+      {
+        "question": "电荷密度差分图能否证明反应机理？",
+        "answer": "单张图无法证明完整机理。只有在参考态、符号约定和模型清晰时，它才能支持某一项电子相互作用解释。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ORCA 手册：过渡态搜索",
+        "url": "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/optimizations_TS.html"
+      },
+      {
+        "label": "CP2K 手册：静电与边界条件",
+        "url": "https://manual.cp2k.org/trunk/methods/dft/electrostatics/index.html"
+      }
+    ]
+  },
+  {
+    "slug": "point-by-point-rebuttal-evidence-chain",
+    "locale": "en",
+    "category": "Peer review and manuscripts",
+    "categoryKey": "manuscript",
+    "title": "Point-by-Point Rebuttal: Build an Evidence Chain for Every Reviewer Comment",
+    "description": "Write a major-revision response letter that links each reviewer concern to a specific action, evidence artifact, manuscript change, and page or line reference.",
+    "summary": "A practical response-letter structure for grouping reviewer comments, selecting actions, documenting new evidence, and making every manuscript change easy to verify.",
+    "keywords": [
+      "point by point rebuttal letter",
+      "major revision response to reviewers",
+      "response letter evidence chain",
+      "how to respond to journal reviewers"
+    ],
+    "readingMinutes": 9,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "reviewer-mechanistic-calculations-minimal-dft",
+      "major-revision-triage",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "one-comment-one-chain",
+        "heading": "1. Build one traceable response chain per concern",
+        "paragraphs": [
+          "A strong point-by-point rebuttal is not a list of promises. Each reviewer concern should connect to a diagnosis, an action, evidence, and an exact location in the revised manuscript. The reader should be able to move from the quoted comment to the new figure, table, calculation, experiment, or text change without guessing what was done.",
+          "Use a consistent response unit: reviewer comment; authors' response; action taken; evidence added or checked; manuscript location; and any remaining limitation. If a comment contains several requests, split it into numbered sub-points and answer each one explicitly."
+        ]
+      },
+      {
+        "id": "classify",
+        "heading": "2. Classify comments before deciding what to do",
+        "paragraphs": [
+          "Separate comments about factual errors, missing controls, insufficient mechanism, statistical treatment, method reproducibility, unclear presentation, and scope. Some comments require new experiments or calculations; others need a better explanation or a corrected figure. Treating every comment as a request for more data wastes time, while answering a data request with wording alone undermines credibility.",
+          "Prioritize by the claim each comment threatens. A concern that could invalidate the main conclusion deserves a stronger response than a stylistic preference. When two reviewers ask related questions, create one evidence plan but answer each comment in its own place."
+        ],
+        "bullets": [
+          "Clarification: explain the existing method or evidence and cite its location.",
+          "Correction: change the analysis, figure, calculation, or statement and show the corrected output.",
+          "New evidence: add a targeted experiment, control, or calculation with reproducible details.",
+          "Scope limitation: narrow the claim where the available evidence cannot support the original wording."
+        ]
+      },
+      {
+        "id": "evidence",
+        "heading": "3. Make the evidence concrete and inspectable",
+        "paragraphs": [
+          "Do not write only “we have added more discussion” or “the issue has been clarified.” Name the new evidence: sample size, control condition, uncertainty estimate, convergence test, added spectrum, optimized structure, raw-data repository, or revised analysis. If the evidence is a new calculation, identify the model and settings needed to reproduce it.",
+          "Where a request cannot be fulfilled, explain the constraint and provide the strongest available alternative. Distinguish a new result from a re-analysis of existing data. Never imply that an experiment, calculation, or validation was performed when it was not."
+        ]
+      },
+      {
+        "id": "response-style",
+        "heading": "4. Keep the tone factual, respectful, and direct",
+        "paragraphs": [
+          "Quote the reviewer accurately and respond to the substance before defending the original wording. A short opening sentence should state the answer; the next sentences should explain the action and evidence. Avoid defensive language, repeated thanks, and vague phrases that do not add information.",
+          "If you disagree, explain the scientific reason and show supporting evidence. A rebuttal is not a debate about authority: it is a transparent account of how the revised paper addresses the concern. When the comment identifies a real limitation, acknowledge it and revise the claim rather than arguing around it."
+        ]
+      },
+      {
+        "id": "template",
+        "heading": "5. A response template that makes the revision auditable",
+        "paragraphs": [
+          "Use the following structure for each numbered point. Replace bracketed text with the actual work and verified page or line references. Keep the manuscript location accurate after the final typesetting of the revision."
+        ],
+        "code": "Reviewer 1, Comment 2:\n[Quote the comment faithfully.]\n\nResponse:\n[Answer the scientific concern directly.]\n\nAction and evidence:\n[Describe the experiment, calculation, re-analysis, or clarification actually completed.]\n\nChange in manuscript:\n[Quote or summarise the exact revised text.]\n\nLocation:\n[Section X, page Y, lines A–B; Figure/Table Z.]",
+        "note": "The template is a structure, not text to submit unchanged. Remove any claim that is not supported by a completed analysis or an actual manuscript edit."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should I answer reviewer comments one by one even when two reviewers repeat the same point?",
+        "answer": "Yes. You can reuse one evidence plan, but respond separately in each reviewer's section so no comment appears unanswered."
+      },
+      {
+        "question": "Is it acceptable to disagree with a reviewer?",
+        "answer": "Yes, when you give a concise scientific rationale and supporting evidence. If the underlying limitation is valid, acknowledge it and narrow the claim."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nature Computational Science — How to respond to reviewers (21 November 2025)",
+        "url": "https://www.nature.com/articles/s43588-025-00931-5"
+      }
+    ]
+  },
+  {
+    "slug": "point-by-point-rebuttal-evidence-chain",
+    "locale": "zh",
+    "category": "审稿返修与论文",
+    "categoryKey": "manuscript",
+    "title": "Major Revision 逐条回复信怎么写：为每条审稿意见建立证据链",
+    "description": "将每条审稿意见关联到具体诊断、实际完成的修改、证据材料，以及修订稿中的页码和行号。",
+    "summary": "从意见归类、行动决策到新增证据和具体修订位置，建立审稿人可以逐项核查的 Point-by-Point Rebuttal。",
+    "keywords": [
+      "Point by Point Rebuttal 回复信",
+      "Major Revision 回复审稿人",
+      "审稿回复 证据链",
+      "逐条回复信写法"
+    ],
+    "readingMinutes": 9,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "reviewer-mechanistic-calculations-minimal-dft",
+      "major-revision-triage",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "one-comment-one-chain",
+        "heading": "1. 每个问题都建立一条可追溯的回复链",
+        "paragraphs": [
+          "有说服力的逐条回复信不是一串承诺。每条审稿意见都应连接到问题诊断、实际行动、证据和修订稿中的准确位置。审稿人应当能够从原始意见直接找到新增图表、实验、计算或文字修改，而不需要猜测作者究竟做了什么。",
+          "建议统一每条回复的组成：审稿意见原文、作者回应、采取的行动、新增或复核的证据、修订稿位置，以及仍然存在的局限。如果一条意见包含多个要求，应拆成编号子项逐一回答。"
+        ]
+      },
+      {
+        "id": "classify",
+        "heading": "2. 先归类，再决定需要做什么",
+        "paragraphs": [
+          "将意见区分为事实错误、控制实验不足、机理证据不足、统计处理、方法可重复性、表达不清和研究范围等类型。有些意见需要新增实验或计算，另一些只需要更清楚的解释或修正图件。把每条意见都当成“补更多数据”会浪费时间；反过来，用文字解释回应明确的数据要求，也会损害可信度。",
+          "按照每条意见威胁的科学主张来排序。可能推翻主要结论的问题，应当优先获得更强证据。如果两位审稿人提出相近问题，可以共用一套证据计划，但仍要在各自的回复位置分别回答。"
+        ],
+        "bullets": [
+          "澄清类：解释现有方法或证据，并指出对应位置。",
+          "纠错类：修改分析、图件、计算或陈述，并展示修正结果。",
+          "新增证据类：增加有针对性的实验、对照或计算，提供可重复细节。",
+          "范围限制类：当现有证据不足以支撑原表述时，主动收窄结论。"
+        ]
+      },
+      {
+        "id": "evidence",
+        "heading": "3. 让证据具体、可查看、可复核",
+        "paragraphs": [
+          "不要只写“我们增加了讨论”或“该问题已得到澄清”。应明确指出新证据是什么：样本量、对照条件、不确定度、收敛测试、新增光谱、优化结构、原始数据存储库或修订后的分析。如果证据来自新计算，要说明重现它所必需的模型与设置。",
+          "对于无法完成的要求，应解释客观限制，并提供现阶段最有力的替代证据。区分新实验结果和对已有数据的重新分析。绝不能把没有做过的实验、计算或验证描述成已经完成。"
+        ]
+      },
+      {
+        "id": "response-style",
+        "heading": "4. 保持事实导向、尊重且直接的语气",
+        "paragraphs": [
+          "准确引用审稿人的意见，并先回应其科学实质，再解释原稿的处理方式。开头一句应先给结论，后续句子说明采取了什么行动、增加了什么证据。避免防御性措辞、重复感谢，以及不能增加信息的空泛表达。",
+          "如果不同意某条意见，应说明科学理由并给出支持证据。回复信不是围绕身份或权威进行争论，而是透明说明修订稿如何解决问题。如果意见指出真实局限，应承认它并修改结论，而不是绕开问题。"
+        ]
+      },
+      {
+        "id": "template",
+        "heading": "5. 让回复可以被审计的结构模板",
+        "paragraphs": [
+          "每条编号意见都可以采用下面的结构。方括号内容必须替换为实际完成的工作和核实后的页码、行号。最终排版后再确认修订位置准确。"
+        ],
+        "code": "Reviewer 1, Comment 2:\n[准确引用审稿意见原文。]\n\nResponse:\n[直接回答科学问题。]\n\nAction and evidence:\n[说明实际完成的实验、计算、再分析或澄清。]\n\nChange in manuscript:\n[引用或概述具体修改后的内容。]\n\nLocation:\n[第 X 节，第 Y 页，第 A–B 行；图/表 Z。]",
+        "note": "这只是结构模板，不应不加修改地直接提交。删除任何没有实际分析结果或对应稿件修改支持的表述。"
+      }
+    ],
+    "faq": [
+      {
+        "question": "两位审稿人重复提出同一个问题，是否还要分别回复？",
+        "answer": "需要。可以共用一套证据计划，但仍要在两位审稿人的各自章节中分别回答，确保每条意见都有明确回应。"
+      },
+      {
+        "question": "可以不同意审稿人的意见吗？",
+        "answer": "可以，但应给出简洁的科学理由和证据。如果意见指出真实局限，应承认并收窄结论。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nature Computational Science：如何回复审稿人（2025 年 11 月 21 日）",
+        "url": "https://www.nature.com/articles/s43588-025-00931-5"
+      }
+    ]
+  },
+  {
+    "slug": "scientific-manuscript-llm-language-editing",
+    "locale": "en",
+    "category": "Scientific writing",
+    "categoryKey": "manuscript",
+    "title": "How to Edit Generic LLM Phrases in a Scientific Manuscript Without Hiding AI Use",
+    "description": "Replace generic academic filler and broken reasoning with evidence-led scientific prose while preserving authorship, accuracy, and disclosure obligations.",
+    "summary": "A research-integrity-first editing workflow: detect vague repeated phrases, rebuild claim–evidence–reasoning links, and check publisher requirements instead of trying to bypass AI detectors.",
+    "keywords": [
+      "remove AI phrases from scientific paper",
+      "edit LLM generated academic writing",
+      "scientific manuscript logic editing",
+      "AI disclosure journal manuscript"
+    ],
+    "readingMinutes": 9,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "point-by-point-rebuttal-evidence-chain",
+      "major-revision-triage",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "not-a-detector-game",
+        "heading": "1. Treat the problem as scientific editing, not detector evasion",
+        "paragraphs": [
+          "Generic language is a writing-quality problem when it obscures what was measured, what changed, or why the result supports a conclusion. Rewriting a manuscript merely to make an AI detector report a lower score is not a defensible editorial objective. The goal is to make every sentence accurate, attributable to the authors' work, and connected to verifiable evidence.",
+          "Authors remain responsible for the accuracy, originality, citations, confidentiality, and journal-policy compliance of the submitted text, regardless of whether a language model was used for spelling or drafting assistance. Check the target publisher's current policy on disclosure, authorship, and permitted use before submission."
+        ]
+      },
+      {
+        "id": "spot-patterns",
+        "heading": "2. Find high-frequency filler by asking what information it carries",
+        "paragraphs": [
+          "Expressions such as “it is worth noting that”, “plays a crucial role”, “in recent years”, or repeated transitions are not automatically wrong. They become a problem when they occur in every section while contributing no specific result, comparison, condition, or inference. Search for repeated sentence openings, unsupported intensifiers, vague subjects such as “this phenomenon”, and paragraphs that restate the same conclusion.",
+          "Mark each sentence with its function: observation, method, comparison, interpretation, limitation, or transition. If the sentence has no clear function, remove it or replace it with the actual scientific information. Do not replace one generic phrase with a thesaurus synonym; that changes the surface wording while leaving the reasoning gap intact."
+        ]
+      },
+      {
+        "id": "rebuild-logic",
+        "heading": "3. Rebuild each paragraph around claim, evidence, reasoning, and boundary",
+        "paragraphs": [
+          "A useful paragraph moves from a precise claim to the evidence that supports it, then explains the reasoning and states the boundary of that inference. For example, replace a broad statement that a material “exhibits excellent performance” with the measured quantity, test conditions, comparator, uncertainty, and the specific reason the result matters.",
+          "Check whether the cited figure or table actually supports the sentence. If the manuscript says a mechanism is confirmed but the data only show a correlation, narrow the verb. If an experimental trend is attributed to a computational result, state what the calculation directly shows and what remains an interpretation. Logical continuity matters more than a polished transition phrase."
+        ]
+      },
+      {
+        "id": "editing-pass",
+        "heading": "4. Use a three-pass editorial audit",
+        "paragraphs": [
+          "Pass one removes filler and repeated claims. Pass two checks every factual statement against the underlying data, figure, calculation, or source. Pass three checks paragraph order, transitions, terminology, units, and consistency between the abstract, results, discussion, and conclusion. Read the manuscript aloud or review one paragraph at a time without looking at the surrounding section to test whether each paragraph has a clear purpose.",
+          "Preserve the authors' actual scientific voice and avoid adding personal observations, experimental details, or citations that were not supplied. If AI assistance materially contributed to drafting or editing, follow the target journal's disclosure rules; do not fabricate a statement that no tools were used."
+        ]
+      },
+      {
+        "id": "before-submission",
+        "heading": "5. A final integrity checklist",
+        "paragraphs": [
+          "Confirm that every quantitative statement can be traced to data; every citation supports the sentence it follows; every mechanistic verb matches the strength of the evidence; and no paragraph contains a claim inserted only because it sounds authoritative. Check that terminology, abbreviations, sample names, units, and statistical conventions are consistent.",
+          "The best revision is not the version that sounds maximally sophisticated. It is the version in which a specialist can identify the result, understand why the evidence supports the interpretation, and see what remains uncertain. That standard improves readability without disguising how the text was produced."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should I rewrite sentences only to reduce an AI-detector score?",
+        "answer": "No. Focus on evidence, clarity, originality, and the journal's disclosure rules. Detector-score manipulation is not a substitute for responsible authorship."
+      },
+      {
+        "question": "Are common phrases such as 'it is worth noting' always wrong?",
+        "answer": "No. They are weak when repeated without adding specific information. Keep a transition only when it clarifies the logic."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nature Computational Science — How to respond to reviewers",
+        "url": "https://www.nature.com/articles/s43588-025-00931-5"
+      }
+    ]
+  },
+  {
+    "slug": "scientific-manuscript-llm-language-editing",
+    "locale": "zh",
+    "category": "科研写作",
+    "categoryKey": "manuscript",
+    "title": "英文论文去除 LLM 高频套话与逻辑断层：以证据为中心的学术编辑流程",
+    "description": "删除空泛学术套话，重建论点—证据—推理链条，同时保持作者责任、科学准确性和期刊披露要求。",
+    "summary": "以科研诚信为前提：识别重复空话，逐段重建主张、证据、推理与适用边界，而不是为了绕过 AI 检测器进行表面改写。",
+    "keywords": [
+      "英文论文 去 AI 味",
+      "论文 LLM 高频句式 修改",
+      "英文论文逻辑润色",
+      "期刊 AI 使用披露"
+    ],
+    "readingMinutes": 9,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "point-by-point-rebuttal-evidence-chain",
+      "major-revision-triage",
+      "computational-methods-reproducibility-checklist"
+    ],
+    "sections": [
+      {
+        "id": "not-a-detector-game",
+        "heading": "1. 把问题当作科学编辑，而不是绕过检测器",
+        "paragraphs": [
+          "当空泛语言掩盖了测量对象、结果变化或结论依据时，它才真正成为写作质量问题。单纯为了让 AI 检测器给出更低分数而改写论文，并不是合理的编辑目标。真正目标应当是让每句话准确、能够归属于作者完成的工作，并与可核查证据建立联系。",
+          "无论作者是否使用语言模型进行拼写检查或起草辅助，提交文本的准确性、原创性、引用、保密和期刊政策合规责任仍由作者承担。投稿前应核对目标出版社当前关于披露、作者资格和允许用途的规定。"
+        ]
+      },
+      {
+        "id": "spot-patterns",
+        "heading": "2. 找到高频套话，先判断它究竟承载了什么信息",
+        "paragraphs": [
+          "例如 “it is worth noting that”“plays a crucial role”“in recent years” 或反复出现的转折句，并不是天然错误。但如果它们出现在每一节，却没有提供具体结果、比较对象、条件或推断，就会成为问题。可以搜索重复的句首、缺乏证据的强化词、诸如 “this phenomenon” 这样的模糊主语，以及只是重复同一结论的段落。",
+          "为每句话标注功能：观察、方法、比较、解释、局限或过渡。如果一句话没有明确作用，就删除它，或替换成真实的科学信息。不要只是用同义词替换套话；那只能改变表面措辞，无法修复推理缺口。"
+        ]
+      },
+      {
+        "id": "rebuild-logic",
+        "heading": "3. 围绕主张、证据、推理和边界重建段落",
+        "paragraphs": [
+          "一个有用的段落应从准确主张开始，给出支持它的证据，再解释推理过程，并说明结论适用的边界。例如，与其笼统地说材料“表现出优异性能”，不如给出实际测量量、测试条件、比较对象、不确定度，以及该结果真正重要的原因。",
+          "检查引用的图表是否确实支持对应句子。如果论文声称某种机理已经被证实，但数据只表明相关性，就应降低动词的确定性。如果把实验趋势归因于计算结果，应区分计算直接显示了什么、哪些部分仍然属于解释。逻辑连续性远比华丽的过渡词重要。"
+        ]
+      },
+      {
+        "id": "editing-pass",
+        "heading": "4. 用三轮编辑完成系统检查",
+        "paragraphs": [
+          "第一轮删除空话和重复结论；第二轮逐条核对事实与原始数据、图件、计算和文献；第三轮检查段落顺序、衔接、术语、单位，以及摘要、结果、讨论和结论之间的一致性。可以朗读文本，或暂时不看上下文逐段阅读，判断每段是否具有明确目的。",
+          "保留作者真实的科学表达风格，不要擅自添加作者没有提供的观察、实验细节或引用。如果 AI 工具实质性参与了起草或编辑，应遵守目标期刊的披露要求；不要虚构“未使用任何工具”的声明。"
+        ]
+      },
+      {
+        "id": "before-submission",
+        "heading": "5. 投稿前的科研诚信检查",
+        "paragraphs": [
+          "确认每个定量陈述都能追溯到数据；每条引用确实支持其所在句子；每个机理动词都与证据强度相匹配；没有哪一段只是因为听起来权威而插入额外主张。还要统一术语、缩写、样品命名、单位和统计表达。",
+          "最好的修订稿不是听起来最复杂的版本，而是让专业读者能识别结果、理解证据为什么支持相应解释，并看清哪些问题仍然不确定。这一标准可以提升可读性，同时不掩盖文字实际是如何产生的。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "是否应该只为了降低 AI 检测分数而改写句子？",
+        "answer": "不应该。应关注证据、清晰度、原创性和期刊披露规则。操纵检测分数不能替代负责任的学术写作。"
+      },
+      {
+        "question": "“it is worth noting” 这类常见表达是不是都应该删除？",
+        "answer": "不是。只有在反复出现且没有提供具体信息时才显得空泛。能够澄清逻辑的过渡句可以保留。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nature Computational Science：如何回复审稿人",
+        "url": "https://www.nature.com/articles/s43588-025-00931-5"
+      }
+    ]
+  },
+  {
+    "slug": "600-dpi-multipanel-figure-checklist",
+    "locale": "en",
+    "category": "Scientific figures",
+    "categoryKey": "manuscript",
+    "title": "600 DPI Multi-Panel Figures: A Journal-Ready Pre-Submission Checklist",
+    "description": "Check multi-panel scientific figures at final publication size: pixel dimensions, line art, fonts, colour, vector export, and journal-specific resolution rules.",
+    "summary": "A practical artwork audit that explains why 600 DPI is not universal and how to check the actual resolution and legibility at the intended column width.",
+    "keywords": [
+      "600 DPI scientific figures",
+      "multi panel figure preparation",
+      "journal figure resolution requirements",
+      "publication quality scientific figures"
+    ],
+    "readingMinutes": 8,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "computational-methods-reproducibility-checklist",
+      "point-by-point-rebuttal-evidence-chain",
+      "major-revision-triage"
+    ],
+    "sections": [
+      {
+        "id": "resolution",
+        "heading": "1. Do not treat 600 DPI as a universal journal rule",
+        "paragraphs": [
+          "Figure requirements depend on the publisher, journal, artwork type, and final reproduction size. Some ACS author-guideline pages specify 1200 dpi for black-and-white line art, 600 dpi for grayscale, and 300 dpi for colour artwork. Nature's initial-submission guidance asks for RGB images at 300 dpi or higher, while final accepted-article instructions may add more specific requirements. Always check the instructions for the exact journal and article type.",
+          "DPI matters only together with physical size and pixel dimensions. A bitmap placed 6 inches wide at 600 dpi needs 3600 pixels across to retain that nominal resolution. Enlarging a small screenshot or upsampling an image does not restore lost detail. Inspect the exported file at the size at which it will appear in the journal."
+        ]
+      },
+      {
+        "id": "choose-format",
+        "heading": "2. Choose vector or raster format according to the data",
+        "paragraphs": [
+          "Use vector formats such as PDF or EPS for plots, diagrams, text, and line drawings when the journal accepts them. Vector output preserves scalable paths and text, but confirm that fonts are embedded and that transparency, clipping paths, and symbols render correctly. For microscopy, photographs, maps, and other continuous-tone images, use an accepted high-resolution raster format such as TIFF.",
+          "Do not convert a raster image into a vector wrapper and assume it has become vector artwork. Likewise, exporting a vector plot as a low-resolution PNG can blur axes and labels. Keep a native editable source and make the journal-specific export from that source."
+        ]
+      },
+      {
+        "id": "multipanel",
+        "heading": "3. Audit panel alignment and typography at final size",
+        "paragraphs": [
+          "Set the final one- or two-column width before arranging panels. Check that panel labels, axis titles, tick labels, legends, scale bars, and annotations remain readable after reduction. Keep font family, font size, line weights, marker sizes, and panel spacing consistent across the figure set. Avoid tiny lettering that looks acceptable only on a large monitor.",
+          "Use colour choices that remain distinguishable for readers with colour-vision deficiencies and in grayscale print. Do not rely on colour alone to distinguish data series; combine it with line styles, markers, or direct labels. Confirm that colour bars include units and that microscopy images retain scale bars and acquisition context."
+        ]
+      },
+      {
+        "id": "scientific-integrity",
+        "heading": "4. Preserve data integrity and figure provenance",
+        "paragraphs": [
+          "Never stretch an axis, crop away inconvenient data, selectively enhance one panel, or alter primary data in a way that changes the scientific meaning. Image processing should be applied consistently and described where required. Keep raw images, original plotting data, scripts, and the editable figure file so each panel can be traced to its source.",
+          "Check that multi-panel labels match the manuscript references and caption. Ensure that axes use consistent units, significant figures, and notation; that symbols are explained; and that statistical annotations describe the test, sample size, and uncertainty. A high-DPI file can still be scientifically misleading if its provenance or annotations are wrong."
+        ]
+      },
+      {
+        "id": "final-preflight",
+        "heading": "5. A journal-ready preflight checklist",
+        "paragraphs": [
+          "Before upload, verify: (i) the target journal's current artwork rules; (ii) final physical dimensions; (iii) correct raster pixel dimensions and DPI metadata; (iv) vector fonts and symbols; (v) panel labels, units, legends, and scale bars; (vi) colour accessibility; (vii) file format and colour mode; and (viii) correspondence between figure, caption, and manuscript.",
+          "Export each figure separately unless the journal explicitly requests a composite file. Open the exported files in a second viewer, inspect them at actual publication size, and compare them with the editable source. Record the export settings so that a later revision does not depend on undocumented manual steps."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Is 600 DPI enough for every scientific figure?",
+        "answer": "No. Requirements vary by artwork type and journal. Some ACS guidance distinguishes 1200 dpi line art, 600 dpi grayscale, and 300 dpi colour artwork; check the target journal's current instructions."
+      },
+      {
+        "question": "Does increasing DPI metadata improve a low-resolution image?",
+        "answer": "No. DPI metadata does not create pixels or recover detail. Calculate the pixel dimensions required at the final physical size and export from the best available source."
+      }
+    ],
+    "sources": [
+      {
+        "label": "ACS Author Guidelines — Preparing Graphics",
+        "url": "https://researcher-resources.acs.org/publish/author_guidelines"
+      },
+      {
+        "label": "Nature — Initial submission figure guidance",
+        "url": "https://www.nature.com/nature/for-authors/initial-submission"
+      },
+      {
+        "label": "Elsevier — Artwork types and requirements",
+        "url": "https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-types"
+      }
+    ]
+  },
+  {
+    "slug": "600-dpi-multipanel-figure-checklist",
+    "locale": "zh",
+    "category": "科研图件",
+    "categoryKey": "manuscript",
+    "title": "600 DPI 多面板科研图件自查：投稿前的分辨率、排版与格式清单",
+    "description": "按最终出版尺寸检查多面板图件的像素尺寸、线图、字体、配色、矢量导出和期刊专属分辨率要求。",
+    "summary": "解释为什么 600 DPI 不是统一标准，并提供按目标栏宽核查实际分辨率与可读性的出版图件自检流程。",
+    "keywords": [
+      "科研图片 600 DPI",
+      "多面板图 排版",
+      "期刊图片分辨率要求",
+      "出版级科研图件"
+    ],
+    "readingMinutes": 8,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "computational-methods-reproducibility-checklist",
+      "point-by-point-rebuttal-evidence-chain",
+      "major-revision-triage"
+    ],
+    "sections": [
+      {
+        "id": "resolution",
+        "heading": "1. 不要把 600 DPI 当成所有期刊的统一要求",
+        "paragraphs": [
+          "图件要求取决于出版社、期刊、图像类型和最终出版尺寸。部分 ACS 作者指南页面区分了黑白线图 1200 dpi、灰度图 600 dpi 和彩色图 300 dpi。Nature 的初投稿指南要求 RGB 图像达到 300 dpi 或更高，但论文接收后的最终制图要求可能更加具体。一定要核对目标期刊和文章类型对应的现行规定。",
+          "DPI 必须与物理尺寸和像素数一起理解。若一张位图最终宽度为 6 英寸、目标分辨率为 600 dpi，则横向至少需要 3600 像素。放大低分辨率截图或简单上采样，并不能恢复已经丢失的细节。应在期刊最终展示尺寸下检查导出文件。"
+        ]
+      },
+      {
+        "id": "choose-format",
+        "heading": "2. 根据数据类型选择矢量或位图格式",
+        "paragraphs": [
+          "对于曲线图、示意图、文字和线条绘图，如果期刊接受，优先使用 PDF 或 EPS 等矢量格式。矢量输出可以保留可缩放路径和文字，但仍要检查字体是否嵌入，以及透明度、裁剪路径和特殊符号是否正确显示。显微图、照片、地图和其他连续色调图像，则应使用期刊接受的高分辨率位图格式，例如 TIFF。",
+          "不要把位图装进 PDF 容器，就认为它已经成为矢量图。同样，把矢量曲线图导出为低分辨率 PNG，也可能使坐标轴和标签模糊。保留原生可编辑源文件，并从源文件生成符合目标期刊要求的输出。"
+        ]
+      },
+      {
+        "id": "multipanel",
+        "heading": "3. 在最终尺寸下检查面板对齐和字体",
+        "paragraphs": [
+          "先确定最终单栏或双栏宽度，再安排面板。检查面板编号、坐标轴标题、刻度标签、图例、比例尺和注释在缩小后仍然清晰。整组图件应保持字体、字号、线宽、标记大小和面板间距的一致。不要使用只有在大屏幕上看起来合适的极小文字。",
+          "配色应考虑色觉障碍读者和灰度打印。不要仅依赖颜色区分曲线，可结合线型、标记或直接标签。色标必须注明单位；显微图应保留比例尺和必要的采集上下文。"
+        ]
+      },
+      {
+        "id": "scientific-integrity",
+        "heading": "4. 保留数据完整性和图件来源",
+        "paragraphs": [
+          "不要通过拉伸坐标轴、裁掉不利数据、选择性增强单个面板，或改变原始数据的科学含义来美化图件。图像处理应保持一致，并在期刊要求时说明处理方式。保留原始图像、原始绘图数据、脚本和可编辑图件文件，让每个面板都能够追溯来源。",
+          "核对多面板编号与正文引用、图注是否一致。确保坐标轴单位、有效数字和符号统一；说明图中符号；统计标注应交代所用检验、样本量和不确定度。即使文件 DPI 很高，如果来源或注释错误，科学表达仍可能产生误导。"
+        ]
+      },
+      {
+        "id": "final-preflight",
+        "heading": "5. 投稿前的图件检查清单",
+        "paragraphs": [
+          "上传前逐项确认：（1）目标期刊当前图件规则；（2）最终物理尺寸；（3）位图所需像素尺寸及 DPI 元数据；（4）矢量字体和符号；（5）面板编号、单位、图例和比例尺；（6）配色可访问性；（7）文件格式和色彩模式；（8）图件、图注与正文之间的一致性。",
+          "除非期刊明确要求合并文件，否则每幅图单独导出。使用第二种查看器打开导出文件，在实际出版尺寸下检查，并与可编辑源文件比较。记录导出设置，避免后续修订依赖无法复现的手动操作。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "所有科研图件都达到 600 DPI 就够了吗？",
+        "answer": "不是。要求取决于图像类型和目标期刊。部分 ACS 指南区分线图 1200 dpi、灰度图 600 dpi 和彩色图 300 dpi，应以目标期刊现行指南为准。"
+      },
+      {
+        "question": "提高 DPI 元数据能改善低分辨率图片吗？",
+        "answer": "不能。DPI 元数据不会生成像素，也无法恢复细节。需要根据最终物理尺寸计算所需像素，并从质量最高的源文件导出。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ACS 作者指南：图件准备",
+        "url": "https://researcher-resources.acs.org/publish/author_guidelines"
+      },
+      {
+        "label": "Nature：初投稿图件要求",
+        "url": "https://www.nature.com/nature/for-authors/initial-submission"
+      },
+      {
+        "label": "Elsevier：图件类型与要求",
+        "url": "https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-types"
+      }
+    ]
+  },
+  {
+    "slug": "computational-methods-reproducibility-checklist",
+    "locale": "en",
+    "category": "Scientific writing",
+    "categoryKey": "manuscript",
+    "title": "Computational Methods Section Checklist: Make DFT, MD, and MLIP Work Reproducible",
+    "description": "Report the software, model, numerical settings, data provenance, and validation needed to reproduce DFT, molecular-dynamics, and MLIP results.",
+    "summary": "A field-by-field methods checklist for electronic-structure calculations, classical MD, and machine-learning interatomic potentials, with emphasis on reproducibility rather than software-name lists.",
+    "keywords": [
+      "DFT computational details manuscript",
+      "molecular dynamics methods section checklist",
+      "MLIP reproducibility paper",
+      "computational materials methods writing"
+    ],
+    "readingMinutes": 10,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "mace-finetuning-data-sampling",
+      "600-dpi-multipanel-figure-checklist",
+      "reviewer-mechanistic-calculations-minimal-dft"
+    ],
+    "sections": [
+      {
+        "id": "software-and-model",
+        "heading": "1. Identify the actual software and physical model",
+        "paragraphs": [
+          "Name the code and version that produced the result, not only the method family. Distinguish the program used for structure generation, electronic-structure calculations, molecular dynamics, post-processing, and plotting. If a workflow calls more than one engine, state which output from each engine enters the reported result.",
+          "Describe the model sufficiently for another researcher to reconstruct it: composition, atom count, geometry source, boundary conditions, charge, spin, surface termination, solvent representation, constraints, and any applied field or external condition. A software name is not a model description."
+        ]
+      },
+      {
+        "id": "dft",
+        "heading": "2. DFT and electronic-structure details",
+        "paragraphs": [
+          "Report the exchange–correlation functional, dispersion correction, basis set or plane-wave cutoff, pseudopotential or PAW dataset, relativistic treatment, k-point mesh, smearing method, and electronic convergence thresholds. For molecular calculations, include charge, multiplicity, solvent model, integration grid, and any effective-core potential. For periodic calculations, state cell parameters, vacuum, slab thickness, and dipole or electrostatic corrections where used.",
+          "Explain geometry-optimization criteria and whether energies are single-point, relaxed, or corrected quantities. If comparing spin states or adsorption configurations, identify the reference states and ensure that the settings are consistent. If a method keyword is version-dependent, include the software version and avoid ambiguous shorthand."
+        ]
+      },
+      {
+        "id": "md",
+        "heading": "3. Molecular-dynamics and force-field details",
+        "paragraphs": [
+          "For classical MD, identify the force-field or potential name, parameter-file source and version, atom-type mapping, unit style, pair and bonded cutoffs, long-range electrostatics, boundary conditions, timestep, integrator, thermostat/barostat, ensemble, temperature or pressure targets, and random seeds. State minimization and equilibration procedures separately from the production trajectory.",
+          "Report how many atoms and how much simulation time were used, how often coordinates and thermodynamic quantities were saved, and which frames entered each analysis. For reactive or machine-learning potentials, describe the supported chemistry and the checks used to ensure that the simulated configurations remain within the model's valid domain."
+        ]
+      },
+      {
+        "id": "mlip",
+        "heading": "4. Machine-learning interatomic-potential details",
+        "paragraphs": [
+          "Identify the architecture and checkpoint, training code/version, reference method, dataset version, composition and configuration coverage, train/validation/test split, random seeds, loss terms and weights, optimiser, learning-rate schedule, batch size, epochs, and hardware where relevant. State whether the model was trained from scratch, fine-tuned, or adapted with replay or multiple heads.",
+          "Report energy, force, and stress validation metrics separately and describe how the test set differs from training data. Include subgroup errors, out-of-distribution tests, and physical stability checks where relevant. A low random-split RMSE does not establish transferability to a new composition, phase, surface, or defect."
+        ]
+      },
+      {
+        "id": "data-and-artifacts",
+        "heading": "5. Link every result to traceable artifacts",
+        "paragraphs": [
+          "Archive input files, output logs, structures, potential files or checkpoint identifiers, data manifests, analysis scripts, and plotting source. If data cannot be shared, state why and provide the maximum reproducibility information allowed by the data agreement. Do not publish institutional credentials, licensed files, private input decks, or confidential source records.",
+          "Use stable repository releases or DOI-backed records where possible. Keep a record of the exact commit or release, software build options, and environment. The methods section should allow a reader to identify which files and versions generated the published figure or table."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Is naming the software package and version enough?",
+        "answer": "No. Reproducibility also requires the physical model, numerical settings, data provenance, and a clear link between the computation and the reported property."
+      },
+      {
+        "question": "Do I need to publish every raw file?",
+        "answer": "Follow the journal and data agreement. Share the inputs, outputs, scripts, and reference data that can legally be shared; describe restrictions transparently when they apply."
+      }
+    ],
+    "sources": [
+      {
+        "label": "CP2K manual — SCF convergence and numerical settings",
+        "url": "https://manual.cp2k.org/cp2k-2026_2-branch/methods/dft/convergence.html"
+      },
+      {
+        "label": "VASP Wiki — Electronic convergence troubleshooting",
+        "url": "https://vasp.at/wiki/Troubleshooting_electronic_convergence"
+      },
+      {
+        "label": "MACE documentation — Fine-tuning",
+        "url": "https://mace-docs.readthedocs.io/en/latest/guide/finetuning.html"
+      }
+    ]
+  },
+  {
+    "slug": "computational-methods-reproducibility-checklist",
+    "locale": "zh",
+    "category": "科研写作",
+    "categoryKey": "manuscript",
+    "title": "计算材料论文 Methods 怎么写：DFT、MD 与 MLIP 可重复性检查清单",
+    "description": "完整报告 DFT、分子动力学和机器学习原子势所需的软件版本、物理模型、数值参数、数据来源与验证方式。",
+    "summary": "按电子结构计算、经典 MD 和 MLIP 三类工作流逐项整理 Methods 应报告的信息，强调可重复性，而不是简单罗列软件名称。",
+    "keywords": [
+      "DFT 计算细节 论文",
+      "分子动力学 Methods 清单",
+      "MLIP 论文 可重复性",
+      "计算材料方法部分写法"
+    ],
+    "readingMinutes": 10,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "mace-finetuning-data-sampling",
+      "600-dpi-multipanel-figure-checklist",
+      "reviewer-mechanistic-calculations-minimal-dft"
+    ],
+    "sections": [
+      {
+        "id": "software-and-model",
+        "heading": "1. 说明真正执行计算的软件和物理模型",
+        "paragraphs": [
+          "应写出实际生成结果的软件及其版本，而不仅仅是方法类别。区分结构生成、电子结构计算、分子动力学、后处理和绘图分别使用了什么程序。如果整个工作流调用了多个计算引擎，要说明每个引擎的输出如何进入最终结果。",
+          "物理模型也必须足够完整，使其他研究者能够重建：组分、原子数、几何结构来源、边界条件、电荷、自旋、表面终止、溶剂表示、约束，以及外加电场或其他外部条件。仅给出软件名称不能替代模型描述。"
+        ]
+      },
+      {
+        "id": "dft",
+        "heading": "2. DFT 与电子结构计算细节",
+        "paragraphs": [
+          "报告交换关联泛函、色散修正、基组或平面波截断能、赝势或 PAW 数据集、相对论处理、k 点网格、展宽方法和电子收敛阈值。分子计算还应写明电荷、多重度、溶剂模型、积分网格以及使用的有效芯势。周期体系应说明晶胞参数、真空层、slab 厚度，以及实际使用的偶极或静电修正。",
+          "说明几何优化判据，并区分单点能、弛豫能量和经过修正的物理量。如果比较自旋态或吸附构型，要交代参考态，并确保设置一致。若某个关键词与软件版本有关，应同时给出程序版本，避免使用含义不明确的缩写。"
+        ]
+      },
+      {
+        "id": "md",
+        "heading": "3. 分子动力学和力场细节",
+        "paragraphs": [
+          "经典 MD 应说明力场或势函数名称、参数文件来源与版本、原子类型映射、单位体系、pair 与成键截断、长程静电、边界条件、时间步长、积分器、恒温器/恒压器、系综、目标温度或压力和随机种子。还要将结构最小化、平衡阶段与正式生产轨迹分开描述。",
+          "报告原子数、模拟总时长、坐标与热力学信息保存频率，以及哪些轨迹帧进入了最终分析。对于反应力场或机器学习势，还要说明支持的化学体系，以及如何确认模拟构型没有超出模型的有效适用域。"
+        ]
+      },
+      {
+        "id": "mlip",
+        "heading": "4. 机器学习原子势细节",
+        "paragraphs": [
+          "说明模型架构与 checkpoint、训练代码及版本、参考计算方法、数据集版本、成分和构型覆盖、训练/验证/测试集划分、随机种子、损失项及权重、优化器、学习率计划、batch size、训练轮数和必要的硬件信息。还要说明模型是从头训练、微调，还是采用 replay 或多头结构进行适配。",
+          "分别报告能量、力和应力验证指标，并说明测试集与训练集的差异。必要时提供子组误差、分布外测试和物理稳定性检验。随机划分得到的低 RMSE，并不能证明模型可以迁移到新的成分、物相、表面或缺陷。"
+        ]
+      },
+      {
+        "id": "data-and-artifacts",
+        "heading": "5. 让每项结果都能追溯到具体文件",
+        "paragraphs": [
+          "归档输入文件、输出日志、结构文件、势函数或 checkpoint 标识、数据清单、分析脚本和绘图源文件。如果数据不能公开，应说明原因，并在数据协议允许的范围内提供最大程度的可复现信息。不要发布机构登录凭据、受许可限制的文件、私有输入文件或保密源记录。",
+          "尽可能使用有稳定版本号的代码仓库发布或带 DOI 的记录。保存精确 commit/release、软件构建选项和运行环境。Methods 应使读者能够判断究竟是哪些文件和版本生成了论文中的图或表。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "只写软件名称和版本是否足够？",
+        "answer": "不够。还需要物理模型、数值设置、数据来源，以及计算结果与论文所报告性质之间的对应关系。"
+      },
+      {
+        "question": "是否必须公开每个原始文件？",
+        "answer": "应遵守期刊规定和数据协议。合法可分享的输入、输出、脚本与参考数据应尽量提供；存在限制时要透明说明。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "CP2K 手册：SCF 收敛与数值设置",
+        "url": "https://manual.cp2k.org/cp2k-2026_2-branch/methods/dft/convergence.html"
+      },
+      {
+        "label": "VASP Wiki：电子收敛排查",
+        "url": "https://vasp.at/wiki/Troubleshooting_electronic_convergence"
+      },
+      {
+        "label": "MACE 文档：微调",
+        "url": "https://mace-docs.readthedocs.io/en/latest/guide/finetuning.html"
+      }
+    ]
+  },
+  {
+    "slug": "major-revision-triage",
+    "locale": "en",
+    "category": "Peer review and manuscripts",
+    "categoryKey": "manuscript",
+    "title": "Major Revision Triage: Prioritize New Calculations, Experiments, and Manuscript Changes",
+    "description": "Turn a major-revision deadline into a ranked work plan: identify claim-critical requests, choose discriminating evidence, and avoid low-value scope expansion.",
+    "summary": "A practical triage matrix for deciding which reviewer comments require new experiments, calculations, re-analysis, clarification, or a narrower claim.",
+    "keywords": [
+      "major revision strategy",
+      "major revision experiment planning",
+      "reviewer comments prioritization",
+      "journal revision deadline plan"
+    ],
+    "readingMinutes": 8,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "point-by-point-rebuttal-evidence-chain",
+      "reviewer-mechanistic-calculations-minimal-dft",
+      "scientific-manuscript-llm-language-editing"
+    ],
+    "sections": [
+      {
+        "id": "inventory",
+        "heading": "1. Convert the decision letter into a complete task inventory",
+        "paragraphs": [
+          "Read the editor decision and all reviewer reports together, then split compound comments into atomic requests. Each request should describe the concern, the claim it affects, the evidence currently available, and the expected revision. Do not start experiments after reading only the first reviewer; later comments may change the scope or reveal a shared underlying issue.",
+          "Mark dependencies. A new calculation may require a revised structural model; a new control experiment may require sample preparation; a figure correction may depend on reprocessing the raw data. Record the responsible person, expected artifact, and the earliest date on which the task can be reviewed."
+        ]
+      },
+      {
+        "id": "rank",
+        "heading": "2. Rank requests by claim risk and information value",
+        "paragraphs": [
+          "Prioritize requests that could invalidate the central result, reveal an uncontrolled variable, or undermine reproducibility. Then consider whether the proposed action can distinguish between competing explanations. A high-cost experiment with little discriminating power may be less useful than a targeted calculation or a careful re-analysis.",
+          "Use four practical classes: essential evidence, important clarification, presentation correction, and optional scope expansion. The first class protects the core claim; the second removes ambiguity; the third improves readability; the last should be accepted only when it materially strengthens the paper and fits the available time."
+        ],
+        "bullets": [
+          "Claim-critical: a missing control, unsupported mechanism, or inconsistent key measurement.",
+          "High-value: a comparison that rules out a credible alternative explanation.",
+          "Clarification: a method, uncertainty, or limitation that was not stated clearly.",
+          "Low-value expansion: additional work that does not change the conclusion or reviewer decision."
+        ]
+      },
+      {
+        "id": "choose-action",
+        "heading": "3. Choose the least expensive action that still answers the question",
+        "paragraphs": [
+          "Match the action to the reviewer concern. A missing calibration may need a control measurement; a disputed mechanism may need a targeted DFT comparison; an unclear trend may need uncertainty analysis; and a reproducibility concern may need the exact input files and settings. The smallest action is not the action with the fewest calculations—it is the action that resolves the uncertainty without changing the question.",
+          "If the requested work is infeasible within the revision period, assess whether a defensible limitation statement, alternative analysis, or narrower claim can address the concern. If the editor's decision makes the request essential, communicate the constraint early and ask for a realistic path rather than pretending the evidence exists."
+        ]
+      },
+      {
+        "id": "schedule",
+        "heading": "4. Protect time for analysis, writing, and verification",
+        "paragraphs": [
+          "Build a schedule that includes time for failed runs, data checks, figure exports, co-author review, and final consistency checks. Parallelize tasks only when their inputs are stable. Avoid leaving the rebuttal letter until the end: record the completed action and its evidence location as each task finishes.",
+          "Freeze the revised data and figure versions before generating page and line references. Re-run the manuscript's reference, figure, unit, and supplementary-information checks after the final round of edits. A technically correct new result can still be weakened by inconsistent captions or stale line numbers."
+        ]
+      },
+      {
+        "id": "decision-log",
+        "heading": "5. Keep a decision log for every request",
+        "paragraphs": [
+          "Record the chosen action, rationale, owner, status, artifact, manuscript location, and remaining limitation. For any request you decline, write down why it is outside the claim, not technically justified, or infeasible, and what alternative evidence is supplied. This decision log becomes the source of truth for the point-by-point response.",
+          "The purpose of triage is not to do the least work possible. It is to spend effort where it most improves the validity and clarity of the scientific claim, while keeping every response truthful and auditable."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should I accept every request for an additional experiment?",
+        "answer": "No. First assess whether it tests a claim-critical uncertainty and whether it can distinguish competing explanations. Explain scientifically why a request is not appropriate when you decline it."
+      },
+      {
+        "question": "When should I start writing the rebuttal?",
+        "answer": "From the beginning. Maintain a decision and evidence log as each task is completed, then assemble the final point-by-point document after the manuscript is stable."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nature Computational Science — How to respond to reviewers",
+        "url": "https://www.nature.com/articles/s43588-025-00931-5"
+      }
+    ]
+  },
+  {
+    "slug": "major-revision-triage",
+    "locale": "zh",
+    "category": "审稿返修与论文",
+    "categoryKey": "manuscript",
+    "title": "Major Revision 返修任务如何排序：计算、实验与稿件修改的优先级",
+    "description": "把大修期限转化为有序工作计划：识别影响核心结论的要求，选择有判别力的证据，避免低价值扩展。",
+    "summary": "用一套可执行的优先级矩阵，判断审稿意见需要新增实验、计算、重新分析、澄清说明，还是收窄原有主张。",
+    "keywords": [
+      "Major Revision 返修策略",
+      "大修 补实验 计划",
+      "审稿意见 优先级",
+      "论文返修时间安排"
+    ],
+    "readingMinutes": 8,
+    "publishedAt": "2026-12-17",
+    "modifiedAt": "2026-12-17",
+    "related": [
+      "point-by-point-rebuttal-evidence-chain",
+      "reviewer-mechanistic-calculations-minimal-dft",
+      "scientific-manuscript-llm-language-editing"
+    ],
+    "sections": [
+      {
+        "id": "inventory",
+        "heading": "1. 把编辑决定信转化为完整任务清单",
+        "paragraphs": [
+          "将编辑决定信和所有审稿报告放在一起阅读，再把复合意见拆分为原子级任务。每项任务都应明确：审稿人的疑虑、受影响的科学主张、当前已有证据和预期修订。不要只读完第一位审稿人的意见就开始做实验；后续意见可能改变工作范围，也可能揭示几个问题背后的共同原因。",
+          "标记任务之间的依赖关系。新增计算可能需要先修订结构模型；新增控制实验可能需要重新制备样品；图件修正可能依赖原始数据重新处理。记录负责人、预期交付物和最早可供复核的时间。"
+        ]
+      },
+      {
+        "id": "rank",
+        "heading": "2. 按结论风险和信息价值排列优先级",
+        "paragraphs": [
+          "优先处理可能推翻核心结果、暴露未控制变量或破坏可重复性的要求。随后判断拟采取的行动能否区分竞争解释。一个成本很高、却缺乏判别力的实验，可能不如针对性的计算或严谨的再分析有价值。",
+          "可以把任务分为四类：核心证据、重要澄清、表达修正和可选范围扩展。第一类保护主要科学主张；第二类消除歧义；第三类改善可读性；最后一类只有在确实强化论文且时间允许时才应接受。"
+        ],
+        "bullets": [
+          "影响核心结论：缺失对照、缺乏机理证据或关键测量不一致。",
+          "高信息价值：能够排除可信替代解释的对比。",
+          "澄清类：此前没有说清楚的方法、不确定度或局限。",
+          "低价值扩展：不会改变结论或审稿判断的额外工作。"
+        ]
+      },
+      {
+        "id": "choose-action",
+        "heading": "3. 选择能够回答问题的最低成本行动",
+        "paragraphs": [
+          "让行动与审稿疑虑匹配。缺失校准可能需要控制测量；机理争议可能需要针对性的 DFT 对比；趋势解释不清可能需要不确定度分析；可重复性问题可能需要完整输入文件和参数。最小行动并不等于计算次数最少，而是能够在不改变问题本身的前提下消除不确定性。",
+          "如果要求无法在返修周期内完成，应判断能否通过有依据的局限说明、替代分析或收窄主张回应。如果编辑决定明确将其列为必要事项，应尽早沟通客观约束并讨论可行路径，而不是假装证据已经存在。"
+        ]
+      },
+      {
+        "id": "schedule",
+        "heading": "4. 为分析、写作和验证预留时间",
+        "paragraphs": [
+          "制定计划时应包含失败计算、数据检查、图件导出、合作者审阅和最终一致性检查的时间。只有输入已经稳定的任务才适合并行推进。不要把回复信留到最后才开始写；每项工作完成时就记录实际行动和证据所在位置。",
+          "在生成页码和行号之前，先冻结修订后的数据和图件版本。最后一轮修改后重新检查参考文献、图件、单位和补充信息。新增结果即使技术上正确，也可能因为图注不一致或行号过期而削弱说服力。"
+        ]
+      },
+      {
+        "id": "decision-log",
+        "heading": "5. 为每项审稿要求保留决策记录",
+        "paragraphs": [
+          "记录所选行动、理由、负责人、状态、证据文件、稿件位置和剩余局限。对于决定不执行的要求，写明它为何超出论文主张、缺乏技术依据或无法实现，以及采用了什么替代证据。这个决策记录应成为逐条回复信的事实来源。",
+          "返修分流的目的不是尽可能少做工作，而是把精力放在最能提高科学主张有效性和清晰度的地方，同时保证每一条回复都真实、可审计。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "审稿人要求新增实验时，是否应该全部接受？",
+        "answer": "不应直接全部接受。先判断它是否检验影响核心结论的不确定性，以及能否区分竞争解释。如果决定不做，要给出科学理由。"
+      },
+      {
+        "question": "应该什么时候开始写回复信？",
+        "answer": "从返修一开始就记录。每完成一项任务便登记决策和证据，待稿件稳定后再组织最终逐条回复文件。"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nature Computational Science：如何回复审稿人",
+        "url": "https://www.nature.com/articles/s43588-025-00931-5"
+      }
+    ]
+  }
+]
