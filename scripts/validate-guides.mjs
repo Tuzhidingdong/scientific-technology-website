@@ -4,7 +4,7 @@ import path from "node:path";
 const root = process.cwd();
 const guidesPath = path.join(root, "src/data/guides.json");
 const outputDirectory = path.join(root, "dist");
-const siteUrl = (process.env.SITE_URL ?? "").trim().replace(/\\/+$/, "");
+const siteUrl = (process.env.SITE_URL ?? "").trim().replace(/\/+$/, "");
 const guides = JSON.parse(await readFile(guidesPath, "utf8"));
 const errors = [];
 
@@ -73,7 +73,7 @@ for (const [slug, entries] of bySlug) {
     if (await exists(htmlPath)) {
       const html = await readFile(htmlPath, "utf8");
       assert(html.includes(guide.title), prefix + ": generated page does not contain the guide title.");
-      assert(/<h1[\\s>]/i.test(html), prefix + ": generated page has no H1.");
+      assert(/<h1[\s>]/i.test(html), prefix + ": generated page has no H1.");
       assert(html.includes('"@type":"TechArticle"'), prefix + ": TechArticle JSON-LD is missing.");
       assert(html.includes('"@type":"FAQPage"'), prefix + ": FAQPage JSON-LD is missing.");
       if (siteUrl) {
