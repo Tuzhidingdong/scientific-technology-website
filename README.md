@@ -49,6 +49,7 @@ Aequo 通过五个基础方面帮助用户建设自己的 Agent：
 - **Expertise / 专业能力** — 完整专业工作过程、科学与工程方法、多尺度计算和工业知识。
 - **Agent Enablement / 智能体赋能** — 如何将能力构建并集成到用户自己的 Agent 环境。
 - **Products / 产品与框架** — 真实软件、工作流和开发框架，明确标注成熟度。
+- **Guides / 技术指南** — `src/data/guides.json` 驱动的中英文长尾技术指南，覆盖计算排错、机理验证、审稿返修与出版图件规范。
 - **Applications / 应用实践** — 适当装备后的 Agent 可以参与的任务示例。
 - **Collaboration / 合作方式** — 采用现有资产、共同构建能力，或寻求范围明确的专家支持。
 
@@ -86,7 +87,7 @@ npm run build
 npm run preview
 ~~~
 
-`npm run build` executes Astro checks, static generation, sitemap generation, SEO validation, and the internal-link integrity check. The generated site is in `dist/`.
+`npm run build` executes Astro checks, static generation, sitemap generation, bilingual guide validation, SEO validation, and the internal-link integrity check. The generated site is in `dist/`.
 
 ## Cloudflare Pages deployment / Cloudflare Pages 部署
 
@@ -111,6 +112,9 @@ The existing `www` → apex 301 redirect is a Cloudflare Single Redirect matchin
 ## Site configuration / 网站配置
 
 - `src/config/site.ts` — brand identity, contact channel, and navigation.
+- `src/data/guides.json` — bilingual guide registry, long-tail metadata, sections, FAQs, references, and related-guide relationships.
+- `src/components/GuideArticle.astro` and `GuideIndex.astro` — shared guide article and category-index layouts.
+- `src/pages/guides/` and `src/pages/zh/guides/` — English and Simplified Chinese static guide routes.
 - `src/i18n/labels.ts` — bilingual navigation and interface labels.
 - `src/data/products.ts` — English product catalogue and metadata.
 - `src/i18n/products.zh.ts` — Chinese product copy.
@@ -121,6 +125,7 @@ The existing `www` → apex 301 redirect is a Cloudflare Single Redirect matchin
 - `src/pages/services/` — collaboration model pages.
 - `scripts/generate-sitemap.mjs` — sitemap and robots generation.
 - `scripts/validate-seo.mjs` — SEO build gate.
+- `scripts/validate-guides.mjs` — bilingual guide-pair, content-depth, metadata, structured-data, and generated-route validation.
 - `scripts/validate-internal-links.mjs` — internal-link integrity check.
 
 ## Content and launch safeguards / 内容与上线规范
