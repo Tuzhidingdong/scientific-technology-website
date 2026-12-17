@@ -1,0 +1,156 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site } from "@/config/site";
+import guides from "@/data/guides.json";
+import "@/styles/guides.css";
+
+interface Props {
+  guide: any;
+  locale: "en" | "zh";
+}
+const { guide, locale } = Astro.props as Props;
+const isZh = locale === "zh";
+const prefix = isZh ? "/zh" : "";
+const relatedGuides = guides.filter((item) =>
+  item.locale === locale && guide.related.includes(item.slug)
+);
+const articleUrl = new URL(Astro.url.pathname, site.url || "https://aequoai.com").toString();
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: guide.title,
+  description: guide.description,
+  datePublished: guide.publishedAt,
+  dateModified: guide.modifiedAt,
+  inLanguage: isZh ? "zh-CN" : "en",
+  articleSection: guide.category,
+  keywords: guide.keywords,
+  mainEntityOfPage: articleUrl,
+  author: { "@type": "Organization", name: "Aequo" },
+  publisher: { "@type": "Organization", name: "Aequo", url: site.url || "https://aequoai.com" },
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: guide.faq.map((item: any) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+---
+<BaseLayout
+  locale={locale}
+  title={guide.title}
+  description={guide.description}
+  keywords={guide.keywords}
+  ogType="article"
+  publishedTime={guide.publishedAt}
+  modifiedTime={guide.modifiedAt}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <article class="guide-article">
+    <div class="guide-container">
+      <nav class="guide-breadcrumbs" aria-label={isZh ? "面包屑导航" : "Breadcrumb"}>
+        <a href={prefix || "/"}>{isZh ? "首页" : "Home"}</a>
+        <span aria-hidden="true">/</span>
+        <a href={prefix + "/guides/"}>{isZh ? "技术指南" : "Guides"}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{guide.title}</span>
+      </nav>
+
+      <header class="guide-hero">
+        <div class="guide-meta">
+          <span class:list={["guide-category", guide.categoryKey]}>{guide.category}</span>
+          <span>{guide.readingMinutes} {isZh ? "分钟阅读" : "min read"}</span>
+          <span>{isZh ? "更新于" : "Updated"} {guide.modifiedAt}</span>
+        </div>
+        <h1>{guide.title}</h1>
+        <p class="guide-summary">{guide.summary}</p>
+      </header>
+
+      <div class="guide-layout">
+        <aside class="guide-toc" aria-label={isZh ? "文章目录" : "Table of contents"}>
+          <h2>{isZh ? "本文目录" : "In this guide"}</h2>
+          <ol>
+            {guide.sections.map((section: any) => (
+              <li><a href={`#${section.id}`}>{section.heading}</a></li>
+            ))}
+            <li><a href="#faq">{isZh ? "常见问题" : "FAQ"}</a></li>
+          </ol>
+        </aside>
+
+        <div class="guide-body">
+          {guide.sections.map((section: any, index: number) => (
+            <section class="guide-section" id={section.id}>
+              <h2>{section.heading}</h2>
+              {section.paragraphs?.map((paragraph: string) => <p>{paragraph}</p>)}
+              {section.bullets && (
+                <ul>
+                  {section.bullets.map((item: string) => <li>{item}</li>)}
+                </ul>
+              )}
+              {section.code && <pre class="guide-code"><code>{section.code}</code></pre>}
+              {section.note && <p class="guide-note">{section.note}</p>}
+            </section>
+          ))}
+
+          <section class="guide-faq" id="faq">
+            <h2>{isZh ? "常见问题" : "Frequently asked questions"}</h2>
+            {guide.faq.map((item: any) => (
+              <details>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </section>
+
+          <section class="guide-sources">
+            <h2>{isZh ? "官方文档与参考资料" : "Official documentation and references"}</h2>
+            <ol>
+              {guide.sources.map((source: any) => (
+                <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>
+              ))}
+            </ol>
+            <p class="guide-source-note">
+              {isZh
+                ? "软件关键词和工作流可能随版本变化。正式计算前，请核对所安装版本的官方手册，并保存完整输入、输出和环境信息。"
+                : "Software keywords and workflows can change between releases. Check the manual for your installed version and archive the complete inputs, outputs, and environment before production calculations."}
+            </p>
+          </section>
+        </div>
+      </div>
+
+      {relatedGuides.length > 0 && (
+        <section class="guide-related">
+          <div class="guide-related-heading">
+            <span>{isZh ? "继续阅读" : "KEEP EXPLORING"}</span>
+            <h2>{isZh ? "相关技术指南" : "Related guides"}</h2>
+          </div>
+          <div class="guide-related-grid">
+            {relatedGuides.map((item: any) => (
+              <a class="guide-related-card" href={`${prefix}/guides/${item.slug}/`}>
+                <span>{item.category}</span>
+                <strong>{item.title}</strong>
+                <small>{isZh ? "阅读全文 →" : "Read guide →"}</small>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="guide-contact">
+        <div>
+          <span>{isZh ? "需要针对具体体系的技术支持？" : "NEED HELP WITH A SPECIFIC SYSTEM?"}</span>
+          <h2>{isZh ? "把真实输入与报错带进讨论。" : "Bring the real input and failure log."}</h2>
+          <p>{isZh
+            ? "可围绕计算模型、参数选择、审稿证据和可重复性要求，讨论范围明确的专业任务。"
+            : "Discuss a scoped task around computational models, method selection, reviewer evidence, or reproducibility requirements."}</p>
+        </div>
+        <a href={`${prefix}/contact/`}>{isZh ? "联系一合" : "Contact Aequo"} <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
