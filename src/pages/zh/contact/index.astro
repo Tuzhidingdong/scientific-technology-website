@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import DiagnosticWidget from "@/components/DiagnosticWidget.astro";
 import { site } from "@/config/site";
 ---
 <BaseLayout locale="zh" title="联系一合与能力构建合作" description="联系一合，采用现有工具，为自己的 Agent 构建专业能力与工作流，或讨论范围明确的专家协作项目。">
@@ -24,4 +25,5 @@ import { site } from "@/config/site";
     </div>
   </div></section>
   <section class="section contact-note-section"><div class="container contact-note"><span>隐私提示</span><p>请勿通过普通邮件发送未发表论文、保密数据、账户凭据或受机构访问限制的材料。确认合作范围后，可以另行商定安全的文件传输方式。</p></div></section>
+  <DiagnosticWidget locale="zh" />
 </BaseLayout>

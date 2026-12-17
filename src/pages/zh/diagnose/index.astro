@@ -1,0 +1,23 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import DiagnosticWidget from "@/components/DiagnosticWidget.astro";
+---
+<BaseLayout
+  locale="zh"
+  title="免费 AI 初诊"
+  description="免费初步分析科学与专业任务中的可能根因、表达风险、自查步骤、任务复杂度与参考周期，帮助判断下一步是否需要合作。"
+>
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/zh/">首页</a><span>/</span><span>免费初诊</span></div>
+      <div class="page-hero-grid">
+        <div>
+          <div class="hero-eyebrow"><span class="eyebrow-dot"></span> FREE FIRST LOOK / 免费初诊</div>
+          <h1>先看清问题，<br/><em>再决定下一步。</em></h1>
+        </div>
+        <p>提交一段脱敏的任务描述，先获得结构化初步分析，再判断需要工具、自主工作流，还是专家参与。</p>
+      </div>
+    </div>
+  </section>
+  <DiagnosticWidget locale="zh" />
+</BaseLayout>

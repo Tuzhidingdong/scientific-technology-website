@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import DiagnosticWidget from "@/components/DiagnosticWidget.astro";
 import { site } from "@/config/site";
 ---
 <BaseLayout title="Contact Aequo" description="Contact Aequo to adopt an existing asset, equip your own Agent, co-develop a professional workflow, or discuss a scoped specialist engagement.">
@@ -24,4 +25,5 @@ import { site } from "@/config/site";
     </div>
   </div></section>
   <section class="section contact-note-section"><div class="container contact-note"><span>PRIVACY NOTE</span><p>Please do not email unpublished manuscripts, confidential datasets, credentials, or institution-restricted materials. A secure transfer method can be agreed after the collaboration scope is discussed.</p></div></section>
+  <DiagnosticWidget locale="en" />
 </BaseLayout>

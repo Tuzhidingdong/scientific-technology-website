@@ -1,0 +1,569 @@
+---
+import { site } from "@/config/site";
+
+interface Props {
+  locale?: "en" | "zh";
+}
+
+const { locale = "en" } = Astro.props;
+const zh = locale === "zh";
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+const copy = zh
+  ? {
+      eyebrow: "免费 AI 初诊 / FREE FIRST LOOK",
+      title: "先看清问题，再决定是否需要合作。",
+      intro: "提交一段脱敏的任务描述或文本片段。初诊会梳理可能根因、表达风险、自查步骤、复杂度与参考周期。",
+      track: "任务类型",
+      tracks: [
+        ["research-writing", "论文、科研写作与学术表达"],
+        ["scientific-computing", "科学计算、模拟与模型"],
+        ["data-analysis", "数据处理、图表与结果分析"],
+        ["agent-workflow", "Agent、Skills 与工作流集成"],
+        ["other", "其他专业任务"],
+      ],
+      text: "任务描述 / 脱敏文本",
+      placeholder: "请说明目标、遇到的问题、当前方法或错误信息。建议至少 50 个字符；请先删除姓名、邮箱、机构内部信息及未公开数据。",
+      privacy: "请勿提交未发表论文全文、保密数据、凭据或可识别个人的信息。提交内容会发送至配置的 AI 服务商，并在 KV 中临时保存最多 24 小时以便后续估价。",
+      submit: "生成免费初诊",
+      unavailable: "当前预览环境尚未启用在线初诊。你仍可通过商务邮箱描述需求：",
+      captcha: "请完成安全验证后继续。",
+      working: "正在分析任务范围与文本风险…",
+      rootCause: "可能的根因 / 核心问题",
+      risks: "表达与语言风险点",
+      excerpt: "原文片段",
+      risk: "风险",
+      revision: "可尝试的修改",
+      checklist: "可以直接尝试的自查清单",
+      tier: "任务复杂度",
+      timeline: "参考周期",
+      recommendation: "建议的下一步",
+      disclaimer: "这是基于当前输入的初步分诊，不是正式技术审查或报价。复杂度档位不代表固定价格；最终范围、周期与费用需人工确认。",
+      requestEstimate: "提交联系方式，获取人工范围评估",
+      leadTitle: "让我们进一步判断任务范围",
+      leadIntro: "提交邮箱后，初诊快照会随线索卡片发送给 Aequo，便于人工判断是否适合承接。",
+      name: "称呼",
+      email: "联系邮箱",
+      organization: "机构 / 团队（选填）",
+      note: "补充说明（选填）",
+      notePlaceholder: "期望交付物、截止日期或其他约束…",
+      consent: "我同意将联系方式、原始输入和初诊结果发送给 Aequo，仅用于回复本次咨询。",
+      sendLead: "发送咨询线索",
+      completeTitle: "已收到咨询线索",
+      completeText: "线索已提交至 Aequo 的咨询通知通道。请留意后续邮件回复。",
+      tierLabels: ["", "Tier 1 · 基础档", "Tier 2 · 标准档", "Tier 3 · 深度档"],
+      fitLabels: {
+        self_service: "先按自查清单独立处理",
+        guided: "适合共同构建能力或工作流",
+        expert_support: "建议先进行专家范围评估",
+      },
+      errors: {
+        rate_limited: "提交过于频繁，请稍后再试。",
+        turnstile_failed: "安全验证已过期或未通过，请重新验证。",
+        diagnostic_service_unavailable: "在线初诊服务尚未配置完成，请稍后再试或通过邮箱联系。",
+        lead_delivery_unavailable: "线索通知服务尚未配置完成；本次没有显示为提交成功。",
+        diagnosis_snapshot_expired: "初诊快照已过期，请重新运行初诊。",
+        lead_delivery_failed: "通知发送失败，请稍后重试。",
+        default: "暂时无法完成请求，请检查网络或稍后重试。",
+      },
+    }
+  : {
+      eyebrow: "FREE AI TRIAGE / FIRST LOOK",
+      title: "Understand the problem before scoping the work.",
+      intro: "Share a short, anonymised task description or excerpt. The first-pass review highlights likely causes, communication risks, practical checks, complexity, and an indicative timeline.",
+      track: "Task area",
+      tracks: [
+        ["research-writing", "Research writing and academic communication"],
+        ["scientific-computing", "Scientific computing, simulation, and models"],
+        ["data-analysis", "Data processing, figures, and result analysis"],
+        ["agent-workflow", "Agents, Skills, and workflow integration"],
+        ["other", "Other professional task"],
+      ],
+      text: "Task description / anonymised text",
+      placeholder: "Describe the goal, problem, current method, or error message. Use at least 50 characters. Remove names, email addresses, internal organisation details, and unpublished data first.",
+      privacy: "Do not submit full unpublished manuscripts, confidential datasets, credentials, or identifiable personal information. Your text is sent to the configured AI provider and temporarily stored in KV for up to 24 hours so you can optionally request a follow-up estimate.",
+      submit: "Generate free diagnosis",
+      unavailable: "Online diagnosis is not enabled in this preview environment. You can still describe your needs by email:",
+      captcha: "Complete the security check to continue.",
+      working: "Reviewing the task scope and text risks…",
+      rootCause: "Likely root cause / core issue",
+      risks: "Language and communication risks",
+      excerpt: "Excerpt",
+      risk: "Risk",
+      revision: "Suggested revision",
+      checklist: "Practical self-check list",
+      tier: "Task complexity",
+      timeline: "Indicative timeline",
+      recommendation: "Suggested next step",
+      disclaimer: "This is an initial triage based on the submitted information, not a formal technical review or quotation. The complexity band is not a fixed price; scope, timeline, and fees require human confirmation.",
+      requestEstimate: "Share contact details for a human scope review",
+      leadTitle: "Let us assess the scope more carefully",
+      leadIntro: "When you submit your email, the diagnosis snapshot is sent to Aequo with the enquiry card so a person can decide whether the task is a fit.",
+      name: "Name",
+      email: "Contact email",
+      organization: "Organisation / team (optional)",
+      note: "Additional context (optional)",
+      notePlaceholder: "Expected deliverable, deadline, or other constraints…",
+      consent: "I agree that my contact details, original input, and diagnosis may be sent to Aequo solely to respond to this enquiry.",
+      sendLead: "Send enquiry",
+      completeTitle: "Enquiry received",
+      completeText: "Your enquiry was sent to Aequo's notification channel. Please watch for a follow-up email.",
+      tierLabels: ["", "Tier 1 · Basic", "Tier 2 · Standard", "Tier 3 · Advanced"],
+      fitLabels: {
+        self_service: "Start with the self-check list",
+        guided: "Co-building a capability or workflow may fit",
+        expert_support: "A specialist scope review is recommended",
+      },
+      errors: {
+        rate_limited: "Too many submissions. Please try again later.",
+        turnstile_failed: "The security check expired or failed. Please verify again.",
+        diagnostic_service_unavailable: "Online diagnosis is not configured yet. Please try later or contact us by email.",
+        lead_delivery_unavailable: "Lead notifications are not configured yet; your enquiry has not been marked as submitted.",
+        diagnosis_snapshot_expired: "The diagnosis snapshot has expired. Please run the diagnosis again.",
+        lead_delivery_failed: "The notification could not be sent. Please try again later.",
+        default: "The request could not be completed. Check your connection and try again.",
+      },
+    };
+---
+
+<section
+  class="diagnostic-section"
+  data-diagnostic-widget
+  data-sitekey={siteKey}
+  data-locale={locale}
+>
+  <div class="container diagnostic-inner">
+    <div class="diagnostic-heading">
+      <div class="section-kicker"><span class="section-index">AI</span><span>{copy.eyebrow}</span></div>
+      <h2>{copy.title}</h2>
+      <p>{copy.intro}</p>
+    </div>
+
+    <form class="diagnostic-form" data-diagnose-form>
+      <div class="diagnostic-form-grid">
+        <label class="diagnostic-field">
+          <span>{copy.track}</span>
+          <select name="track" required>
+            {copy.tracks.map(([value, label]) => <option value={value}>{label}</option>)}
+          </select>
+        </label>
+        <label class="diagnostic-field diagnostic-field--wide">
+          <span>{copy.text}</span>
+          <textarea
+            name="text"
+            required
+            minlength="50"
+            maxlength="12000"
+            rows="7"
+            placeholder={copy.placeholder}
+          ></textarea>
+        </label>
+      </div>
+      <p class="diagnostic-privacy">{copy.privacy}</p>
+      {siteKey ? (
+        <div class="diagnostic-captcha" data-captcha-diagnose aria-label="Cloudflare Turnstile"></div>
+      ) : (
+        <p class="diagnostic-unavailable">{copy.unavailable} <a href={"mailto:" + site.contact.email}>{site.contact.email}</a></p>
+      )}
+      <div class="diagnostic-form-actions">
+        <button class="button button-primary" type="submit" data-diagnose-button disabled={!siteKey}>{copy.submit} <span aria-hidden="true">↗</span></button>
+        <p class="diagnostic-status" data-diagnose-status role="status" aria-live="polite">{siteKey ? "" : copy.unavailable}</p>
+      </div>
+    </form>
+
+    <section class="diagnostic-result" data-diagnosis-result hidden aria-live="polite">
+      <div class="diagnostic-result-top">
+        <div>
+          <span class="eyebrow-small">{copy.rootCause}</span>
+          <p class="diagnostic-root-cause" data-root-cause></p>
+        </div>
+        <div class="diagnostic-tier">
+          <span>{copy.tier}</span>
+          <strong data-tier></strong>
+        </div>
+      </div>
+      <div class="diagnostic-result-grid">
+        <section class="diagnostic-result-card">
+          <h3>{copy.risks}</h3>
+          <ul class="diagnostic-risk-list" data-risks></ul>
+        </section>
+        <section class="diagnostic-result-card">
+          <h3>{copy.checklist}</h3>
+          <ul class="diagnostic-check-list" data-checklist></ul>
+        </section>
+        <section class="diagnostic-result-card">
+          <h3>{copy.timeline}</h3>
+          <p data-timeline></p>
+        </section>
+        <section class="diagnostic-result-card">
+          <h3>{copy.recommendation}</h3>
+          <p data-recommendation></p>
+          <p class="diagnostic-fit" data-service-fit></p>
+        </section>
+      </div>
+      <p class="diagnostic-disclaimer">{copy.disclaimer}</p>
+      <button class="button button-primary" type="button" data-open-lead>{copy.requestEstimate} <span aria-hidden="true">↗</span></button>
+    </section>
+
+    <section class="diagnostic-lead" data-lead-panel hidden>
+      <div>
+        <span class="eyebrow-small">{copy.eyebrow}</span>
+        <h3>{copy.leadTitle}</h3>
+        <p>{copy.leadIntro}</p>
+      </div>
+      <form class="diagnostic-lead-form" data-lead-form>
+        <label class="diagnostic-field"><span>{copy.name}</span><input name="name" type="text" required maxlength="100" autocomplete="name" /></label>
+        <label class="diagnostic-field"><span>{copy.email}</span><input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
+        <label class="diagnostic-field"><span>{copy.organization}</span><input name="organization" type="text" maxlength="140" autocomplete="organization" /></label>
+        <label class="diagnostic-field diagnostic-field--wide"><span>{copy.note}</span><textarea name="note" rows="3" maxlength="1200" placeholder={copy.notePlaceholder}></textarea></label>
+        <div class="diagnostic-captcha diagnostic-captcha--lead" data-captcha-lead aria-label="Cloudflare Turnstile"></div>
+        <label class="diagnostic-consent"><input type="checkbox" name="consent" required /><span>{copy.consent}</span></label>
+        <div class="diagnostic-form-actions">
+          <button class="button button-primary" type="submit" data-lead-button disabled>{copy.sendLead} <span aria-hidden="true">↗</span></button>
+          <p class="diagnostic-status" data-lead-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="diagnostic-complete" data-lead-complete hidden>
+      <span class="eyebrow-small">{copy.eyebrow}</span>
+      <h3>{copy.completeTitle}</h3>
+      <p>{copy.completeText}</p>
+    </section>
+  </div>
+</section>
+
+<script>
+  type TurnstileOptions = {
+    sitekey: string;
+    action: string;
+    callback: (token: string) => void;
+    "expired-callback"?: () => void;
+    "error-callback"?: () => void;
+    theme?: "light" | "dark" | "auto";
+  };
+
+  type TurnstileApi = {
+    render: (container: HTMLElement, options: TurnstileOptions) => string;
+    reset: (widgetId?: string) => void;
+  };
+
+  type Diagnosis = {
+    rootCause: string;
+    languageRisks: Array<{ excerpt: string; risk: string; revision: string }>;
+    selfCheckChecklist: string[];
+    complexityTier: 1 | 2 | 3;
+    referenceTimeline: string;
+    serviceRecommendation: string;
+    serviceFit: "self_service" | "guided" | "expert_support";
+    confidence: "low" | "medium" | "high";
+  };
+
+  type ApiPayload = {
+    error?: string;
+    snapshotId?: string;
+    diagnosis?: Diagnosis;
+    ok?: boolean;
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-diagnostic-widget]");
+  if (root) {
+    const locale = root.dataset.locale === "zh" ? "zh" : "en";
+    const sitekey = root.dataset.sitekey ?? "";
+    const diagnoseForm = root.querySelector<HTMLFormElement>("[data-diagnose-form]");
+    const trackSelect = diagnoseForm?.querySelector<HTMLSelectElement>('select[name="track"]');
+    const requestedTrack = new URLSearchParams(window.location.search).get("track");
+    if (trackSelect && requestedTrack && [...trackSelect.options].some((option) => option.value === requestedTrack)) {
+      trackSelect.value = requestedTrack;
+    }
+    const diagnoseButton = root.querySelector<HTMLButtonElement>("[data-diagnose-button]");
+    const diagnoseStatus = root.querySelector<HTMLElement>("[data-diagnose-status]");
+    const resultPanel = root.querySelector<HTMLElement>("[data-diagnosis-result]");
+    const leadPanel = root.querySelector<HTMLElement>("[data-lead-panel]");
+    const leadForm = root.querySelector<HTMLFormElement>("[data-lead-form]");
+    const leadButton = root.querySelector<HTMLButtonElement>("[data-lead-button]");
+    const leadStatus = root.querySelector<HTMLElement>("[data-lead-status]");
+    const leadComplete = root.querySelector<HTMLElement>("[data-lead-complete]");
+    const openLeadButton = root.querySelector<HTMLButtonElement>("[data-open-lead]");
+
+    const messages = locale === "zh"
+      ? {
+          captcha: "请先完成安全验证。",
+          loading: "正在生成初诊，请稍候…",
+          leadLoading: "正在发送咨询线索…",
+          network: "网络或服务暂时不可用，请稍后重试。",
+          request: "请求失败，请重新验证后重试。",
+          tier: ["", "Tier 1 · 基础档", "Tier 2 · 标准档", "Tier 3 · 深度档"],
+          fit: {
+            self_service: "建议先按自查清单独立处理。",
+            guided: "适合共同构建专业能力或工作流。",
+            expert_support: "建议进一步进行专家范围评估。",
+          },
+          excerpt: "原文片段",
+          risk: "风险",
+          revision: "可尝试的修改",
+        }
+      : {
+          captcha: "Complete the security check first.",
+          loading: "Generating your first-pass diagnosis…",
+          leadLoading: "Sending your enquiry…",
+          network: "The network or service is temporarily unavailable. Please retry later.",
+          request: "The request failed. Please verify again and retry.",
+          tier: ["", "Tier 1 · Basic", "Tier 2 · Standard", "Tier 3 · Advanced"],
+          fit: {
+            self_service: "Start with the self-check list.",
+            guided: "Co-building a capability or workflow may fit.",
+            expert_support: "A specialist scope review is recommended.",
+          },
+          excerpt: "Excerpt",
+          risk: "Risk",
+          revision: "Suggested revision",
+        };
+
+    type WindowWithTurnstile = Window & { turnstile?: TurnstileApi };
+    let turnstilePromise: Promise<TurnstileApi> | undefined;
+    let diagnoseWidgetId = "";
+    let leadWidgetId = "";
+    let diagnoseToken = "";
+    let leadToken = "";
+    let snapshotId = "";
+
+    function loadTurnstile(): Promise<TurnstileApi> {
+      const existing = (window as WindowWithTurnstile).turnstile;
+      if (existing) return Promise.resolve(existing);
+      if (turnstilePromise) return turnstilePromise;
+
+      turnstilePromise = new Promise<TurnstileApi>((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.defer = true;
+        script.onload = () => {
+          const api = (window as WindowWithTurnstile).turnstile;
+          if (api) resolve(api);
+          else reject(new Error("Turnstile did not initialise"));
+        };
+        script.onerror = () => reject(new Error("Turnstile failed to load"));
+        document.head.append(script);
+      });
+      return turnstilePromise;
+    }
+
+    async function mountCaptcha(
+      selector: string,
+      action: "diagnose" | "lead",
+    ): Promise<string> {
+      const container = root?.querySelector<HTMLElement>(selector);
+      if (!container || !sitekey) return "";
+      const api = await loadTurnstile();
+      return api.render(container, {
+        sitekey,
+        action,
+        theme: "light",
+        callback: (token) => {
+          if (action === "diagnose") {
+            diagnoseToken = token;
+            if (diagnoseButton) diagnoseButton.disabled = false;
+          } else {
+            leadToken = token;
+            if (leadButton) leadButton.disabled = false;
+          }
+        },
+        "expired-callback": () => {
+          if (action === "diagnose") {
+            diagnoseToken = "";
+            if (diagnoseButton) diagnoseButton.disabled = true;
+          } else {
+            leadToken = "";
+            if (leadButton) leadButton.disabled = true;
+          }
+        },
+        "error-callback": () => {
+          if (action === "diagnose" && diagnoseStatus) diagnoseStatus.textContent = messages.network;
+          if (action === "lead" && leadStatus) leadStatus.textContent = messages.network;
+        },
+      });
+    }
+
+    function errorMessage(code?: string): string {
+      if (locale === "zh") {
+        const mapped: Record<string, string> = {
+          rate_limited: "提交过于频繁，请稍后再试。",
+          turnstile_failed: "安全验证已过期或未通过，请重新验证。",
+          diagnostic_service_unavailable: "在线初诊服务尚未配置完成，请稍后再试或通过商务邮箱联系。",
+          diagnostic_model_unavailable: "AI 初诊服务暂时不可用，请稍后重试。",
+          lead_delivery_unavailable: "线索通知服务尚未配置完成；本次没有显示为提交成功。",
+          diagnosis_snapshot_expired: "初诊快照已过期，请重新运行初诊。",
+          lead_delivery_failed: "通知发送失败，请稍后重试。",
+        };
+        return (code && mapped[code]) || messages.request;
+      }
+      const mapped: Record<string, string> = {
+        rate_limited: "Too many submissions. Please try again later.",
+        turnstile_failed: "The security check expired or failed. Please verify again.",
+        diagnostic_service_unavailable: "Online diagnosis is not configured yet. Please try later or contact us.",
+        diagnostic_model_unavailable: "The AI diagnosis service is temporarily unavailable. Please retry later.",
+        lead_delivery_unavailable: "Lead notifications are not configured; the enquiry has not been marked as submitted.",
+        diagnosis_snapshot_expired: "The diagnosis snapshot expired. Please run the diagnosis again.",
+        lead_delivery_failed: "The notification could not be sent. Please retry later.",
+      };
+      return (code && mapped[code]) || messages.request;
+    }
+
+    function appendRisk(container: HTMLElement, item: Diagnosis["languageRisks"][number]) {
+      const li = document.createElement("li");
+      const excerpt = document.createElement("p");
+      const risk = document.createElement("p");
+      const revision = document.createElement("p");
+      const excerptLabel = document.createElement("strong");
+      const riskLabel = document.createElement("strong");
+      const revisionLabel = document.createElement("strong");
+      excerptLabel.textContent = messages.excerpt + ": ";
+      riskLabel.textContent = messages.risk + ": ";
+      revisionLabel.textContent = messages.revision + ": ";
+      excerpt.append(excerptLabel, document.createTextNode(item.excerpt));
+      risk.append(riskLabel, document.createTextNode(item.risk));
+      revision.append(revisionLabel, document.createTextNode(item.revision));
+      li.append(excerpt, risk, revision);
+      container.append(li);
+    }
+
+    function renderDiagnosis(diagnosis: Diagnosis) {
+      const set = (selector: string, value: string) => {
+        const element = root?.querySelector<HTMLElement>(selector);
+        if (element) element.textContent = value;
+      };
+      set("[data-root-cause]", diagnosis.rootCause);
+      set("[data-tier]", messages.tier[diagnosis.complexityTier] ?? messages.tier[1]);
+      set("[data-timeline]", diagnosis.referenceTimeline);
+      set("[data-recommendation]", diagnosis.serviceRecommendation);
+      set("[data-service-fit]", messages.fit[diagnosis.serviceFit]);
+
+      const risks = root?.querySelector<HTMLElement>("[data-risks]");
+      const checklist = root?.querySelector<HTMLElement>("[data-checklist]");
+      if (risks) {
+        risks.replaceChildren();
+        if (diagnosis.languageRisks.length) {
+          diagnosis.languageRisks.forEach((item) => appendRisk(risks, item));
+        } else {
+          const li = document.createElement("li");
+          li.textContent = locale === "zh" ? "当前输入未显示明确语言风险。" : "No clear language risk was identified in the submitted excerpt.";
+          risks.append(li);
+        }
+      }
+      if (checklist) {
+        checklist.replaceChildren();
+        diagnosis.selfCheckChecklist.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          checklist.append(li);
+        });
+      }
+      if (resultPanel) resultPanel.hidden = false;
+    }
+
+    if (sitekey) {
+      void mountCaptcha("[data-captcha-diagnose]", "diagnose").then((id) => {
+        diagnoseWidgetId = id;
+      }).catch(() => {
+        if (diagnoseStatus) diagnoseStatus.textContent = messages.network;
+        if (diagnoseButton) diagnoseButton.disabled = true;
+      });
+    }
+
+    diagnoseForm?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!diagnoseToken) {
+        if (diagnoseStatus) diagnoseStatus.textContent = messages.captcha;
+        return;
+      }
+      const formData = new FormData(event.currentTarget as HTMLFormElement);
+      const text = String(formData.get("text") ?? "").trim();
+      const track = String(formData.get("track") ?? "");
+      if (diagnoseButton) diagnoseButton.disabled = true;
+      if (diagnoseStatus) diagnoseStatus.textContent = messages.loading;
+
+      try {
+        const response = await fetch("/api/diagnose", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            text,
+            track,
+            locale,
+            turnstileToken: diagnoseToken,
+          }),
+        });
+        const payload = await response.json().catch(() => null) as ApiPayload | null;
+        if (!response.ok || !payload?.snapshotId || !payload.diagnosis) {
+          if (diagnoseStatus) diagnoseStatus.textContent = errorMessage(payload?.error);
+          diagnoseToken = "";
+          if (diagnoseWidgetId) (window as WindowWithTurnstile).turnstile?.reset(diagnoseWidgetId);
+          return;
+        }
+        snapshotId = payload.snapshotId;
+        renderDiagnosis(payload.diagnosis);
+        diagnoseForm.hidden = true;
+        if (diagnoseStatus) diagnoseStatus.textContent = "";
+      } catch {
+        if (diagnoseStatus) diagnoseStatus.textContent = messages.network;
+        diagnoseToken = "";
+        if (diagnoseWidgetId) (window as WindowWithTurnstile).turnstile?.reset(diagnoseWidgetId);
+      }
+    });
+
+    openLeadButton?.addEventListener("click", () => {
+      if (!leadPanel) return;
+      leadPanel.hidden = false;
+      openLeadButton.disabled = true;
+      if (!leadWidgetId) {
+        void mountCaptcha("[data-captcha-lead]", "lead").then((id) => {
+          leadWidgetId = id;
+          if (!id && leadStatus) leadStatus.textContent = messages.network;
+        }).catch(() => {
+          if (leadStatus) leadStatus.textContent = messages.network;
+        });
+      }
+      leadPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    leadForm?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!leadToken) {
+        if (leadStatus) leadStatus.textContent = messages.captcha;
+        return;
+      }
+      const formData = new FormData(event.currentTarget as HTMLFormElement);
+      if (leadButton) leadButton.disabled = true;
+      if (leadStatus) leadStatus.textContent = messages.leadLoading;
+
+      try {
+        const response = await fetch("/api/lead", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            snapshotId,
+            name: String(formData.get("name") ?? ""),
+            email: String(formData.get("email") ?? ""),
+            organization: String(formData.get("organization") ?? ""),
+            note: String(formData.get("note") ?? ""),
+            consent: formData.get("consent") === "on",
+            turnstileToken: leadToken,
+          }),
+        });
+        const payload = await response.json().catch(() => null) as ApiPayload | null;
+        if (!response.ok || !payload?.ok) {
+          if (leadStatus) leadStatus.textContent = errorMessage(payload?.error);
+          leadToken = "";
+          if (leadWidgetId) (window as WindowWithTurnstile).turnstile?.reset(leadWidgetId);
+          return;
+        }
+        if (leadPanel) leadPanel.hidden = true;
+        if (leadComplete) leadComplete.hidden = false;
+      } catch {
+        if (leadStatus) leadStatus.textContent = messages.network;
+        leadToken = "";
+        if (leadWidgetId) (window as WindowWithTurnstile).turnstile?.reset(leadWidgetId);
+      }
+    });
+  }
+</script>

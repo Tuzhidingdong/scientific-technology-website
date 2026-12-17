@@ -1,6 +1,6 @@
 ---
-import type { ResearchService } from "@/data/services";
-interface Props { service: ResearchService; locale?: "en" | "zh"; }
+import type { SpecialistService } from "@/data/services";
+interface Props { service: SpecialistService; locale?: "en" | "zh"; }
 const { service, locale = "en" } = Astro.props;
 ---
 <article class="service-card">
@@ -9,7 +9,7 @@ const { service, locale = "en" } = Astro.props;
     <span class="eyebrow-small">{service.eyebrow}</span>
     <h3>{service.title}</h3>
     <p>{service.summary}</p>
-    <div class="tag-list">{service.methods.slice(0, 3).map((method) => <span>{method}</span>)}</div>
+    <div class="tag-list">{service.scope.slice(0, 3).map((item) => <span>{item}</span>)}</div>
   </div>
   <a class="round-arrow" href={locale === "zh" ? "/zh/services/" : "/services/"} aria-label={locale === "zh" ? `了解${service.title}` : `Learn about ${service.title}`}>↗</a>
 </article>
