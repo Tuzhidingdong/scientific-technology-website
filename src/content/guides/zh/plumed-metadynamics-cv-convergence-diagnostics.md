@@ -26,7 +26,10 @@ sources:
     url: "https://www.plumed.org/doc-v2.10/user-doc/html/_c_o_o_r_d_i_n_a_t_i_o_n.html"
   - label: "PLUMED 教程：元动力学、自由能误差与收敛"
     url: "https://www.plumed.org/doc-v2.9/user-doc/html/advanced-methods.html"
-related: []
+related:
+  - "cp2k-aimd-energy-drift-thermostat-troubleshooting"
+  - "computational-methods-reproducibility-checklist"
+  - "lammps-lost-atoms-neighbor-potential"
 faqs:
   - question: "自由能面看起来噪声很大时，是否应该直接增加集体变量？"
     answer: "不应直接增加。先检查已有变量能否区分目标亚稳态，以及是否存在遗漏的慢坐标造成滞后或不同重复之间转变路径不一致。"

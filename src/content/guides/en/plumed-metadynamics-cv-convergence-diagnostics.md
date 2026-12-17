@@ -26,7 +26,10 @@ sources:
     url: "https://www.plumed.org/doc-v2.10/user-doc/html/_c_o_o_r_d_i_n_a_t_i_o_n.html"
   - label: "PLUMED Tutorial — Metadynamics, Free-Energy Error and Convergence"
     url: "https://www.plumed.org/doc-v2.9/user-doc/html/advanced-methods.html"
-related: []
+related:
+  - "cp2k-aimd-energy-drift-thermostat-troubleshooting"
+  - "computational-methods-reproducibility-checklist"
+  - "lammps-lost-atoms-neighbor-potential"
 faqs:
   - question: "Should I add more collective variables whenever a free-energy surface looks noisy?"
     answer: "Not automatically. First test whether the existing variables distinguish relevant metastable states and whether an omitted slow coordinate causes hysteresis or inconsistent transitions."

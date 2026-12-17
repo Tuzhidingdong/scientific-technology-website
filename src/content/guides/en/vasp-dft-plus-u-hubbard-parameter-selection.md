@@ -28,7 +28,10 @@ sources:
     url: "https://vasp.at/wiki/index.php/MAGMOM"
   - label: "VASP Tutorial — DFT+U and DFT+DMFT"
     url: "https://vasp.at/tutorials/latest/strongly_correlated/part2/"
-related: []
+related:
+  - "vasp-neb-climbing-image-convergence-guide"
+  - "vasp-electronic-convergence-magnetic-systems"
+  - "multiwfn-charge-analysis-bader-cm5-hirshfeld-guide"
 faqs:
   - question: "Can I copy a published U value for the same transition-metal element?"
     answer: "Not safely without checking the functional, PAW dataset, oxidation state, coordination, projector definition, and whether the source reports U, J, or Ueff. Treat literature values as context, not a universal constant."

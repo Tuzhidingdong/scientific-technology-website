@@ -26,7 +26,10 @@ sources:
     url: "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/irc.html"
   - label: "CP2K Documentation — Molecular Dynamics and AIMD"
     url: "https://manual.cp2k.org/trunk/methods/sampling/molecular_dynamics.html"
-related: []
+related:
+  - "rebuttal-letter-disagreeing-with-reviewer-politely"
+  - "reviewer-mechanistic-calculations-minimal-dft"
+  - "point-by-point-rebuttal-evidence-chain"
 faqs:
   - question: "Should every reviewer request for mechanism calculations be answered with AIMD?"
     answer: "No. AIMD is justified when thermal fluctuations, solvent or interface dynamics, or finite-temperature structural stability are central to the disputed claim. A targeted static DFT comparison may answer a local energetic or electronic question more directly."
