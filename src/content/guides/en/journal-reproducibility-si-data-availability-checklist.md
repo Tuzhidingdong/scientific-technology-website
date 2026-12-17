@@ -26,7 +26,10 @@ sources:
     url: "https://www.nature.com/nature/for-authors/supp-info"
   - label: "ACS Author Guidelines — Supporting Information and Research Data Policy"
     url: "https://researcher-resources.acs.org/publish/author_guidelines?coden=aastgj"
-related: []
+related:
+  - "cover-letter-highlights-editor-desk-rejection-prevention"
+  - "computational-methods-reproducibility-checklist"
+  - "reviewer-comment-mechanism-needs-dft-validation"
 faqs:
   - question: "Should every raw dataset be placed directly inside the SI PDF?"
     answer: "No. Journals often distinguish concise SI from large or structured datasets better suited to a trusted repository. Link the minimum data needed to interpret and verify the claims, and follow the target journal's file and repository rules."

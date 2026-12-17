@@ -26,7 +26,10 @@ sources:
     url: "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/irc.html"
   - label: "ORCA 6.1 教程：Intrinsic Reaction Coordinate"
     url: "https://www.faccts.de/docs/orca/6.1/tutorials/react/irc.html"
-related: []
+related:
+  - "vasp-neb-climbing-image-convergence-guide"
+  - "cp2k-aimd-energy-drift-thermostat-troubleshooting"
+  - "reviewer-comment-mechanism-needs-dft-validation"
 faqs:
   - question: "NEB-TS 阶段收敛是否代表最终结构一定是正确过渡态？"
     answer: "不代表。NEB-TS 提供路径引导的鞍点精修，但仍需独立检查最终 Hessian、反应坐标振动模式以及两个方向的 IRC 连接关系。"

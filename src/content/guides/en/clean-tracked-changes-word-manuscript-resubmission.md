@@ -24,7 +24,10 @@ sources:
     url: "https://support.microsoft.com/en-us/word/training/track-changes-in-word"
   - label: "Microsoft Support — Accept or Reject Tracked Changes"
     url: "https://support.microsoft.com/en-us/word/accept-or-reject-tracked-changes-in-word"
-related: []
+related:
+  - "removing-llm-writing-patterns-materials-chemistry-papers"
+  - "peer-review-revision-human-centred-editing"
+  - "point-by-point-rebuttal-evidence-chain"
 faqs:
   - question: "Is choosing No Markup the same as removing tracked changes?"
     answer: "No. No Markup only changes the current view. Revision history remains in the file and can reappear for editors; accept or reject changes deliberately in a separate approved clean copy."

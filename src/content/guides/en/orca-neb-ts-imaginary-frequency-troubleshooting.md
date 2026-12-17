@@ -26,7 +26,10 @@ sources:
     url: "https://orca-manual.mpi-muelheim.mpg.de/contents/structurereactivity/irc.html"
   - label: "ORCA 6.1 Tutorials — Intrinsic Reaction Coordinate"
     url: "https://www.faccts.de/docs/orca/6.1/tutorials/react/irc.html"
-related: []
+related:
+  - "vasp-neb-climbing-image-convergence-guide"
+  - "cp2k-aimd-energy-drift-thermostat-troubleshooting"
+  - "reviewer-comment-mechanism-needs-dft-validation"
 faqs:
   - question: "Does NEB-TS convergence prove that the final structure is a valid transition state?"
     answer: "No. NEB-TS provides a pathway-informed saddle-point refinement, but the final Hessian, reaction-coordinate mode, and downhill connectivity still need independent checks."

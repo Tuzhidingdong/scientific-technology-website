@@ -24,7 +24,10 @@ sources:
     url: "https://support.microsoft.com/en-us/word/training/track-changes-in-word"
   - label: "Microsoft 官方支持：接受或拒绝修订"
     url: "https://support.microsoft.com/en-us/word/accept-or-reject-tracked-changes-in-word"
-related: []
+related:
+  - "removing-llm-writing-patterns-materials-chemistry-papers"
+  - "peer-review-revision-human-centred-editing"
+  - "point-by-point-rebuttal-evidence-chain"
 faqs:
   - question: "选择 No Markup 是否等同于删除了修订记录？"
     answer: "不等同。No Markup 只改变当前显示方式，修订历史仍保存在文件中，编辑部打开后可能再次显示。应在经确认的副本中逐项接受或拒绝修订。"

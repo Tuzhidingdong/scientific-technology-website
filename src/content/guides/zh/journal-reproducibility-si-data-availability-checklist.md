@@ -26,7 +26,10 @@ sources:
     url: "https://www.nature.com/nature/for-authors/supp-info"
   - label: "ACS 作者指南：Supporting Information 与研究数据政策"
     url: "https://researcher-resources.acs.org/publish/author_guidelines?coden=aastgj"
-related: []
+related:
+  - "cover-letter-highlights-editor-desk-rejection-prevention"
+  - "computational-methods-reproducibility-checklist"
+  - "reviewer-comment-mechanism-needs-dft-validation"
 faqs:
   - question: "是否应该把所有原始数据都放进 SI PDF？"
     answer: "不应该。期刊通常区分适合阅读的精简 SI 和更适合可信数据仓库的大型或结构化数据。应提供解释和验证论文主张所需的最小数据集，并遵守目标期刊的文件与仓库规则。"
