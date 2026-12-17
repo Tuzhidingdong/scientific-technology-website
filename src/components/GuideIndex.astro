@@ -21,7 +21,7 @@ const groups = [...new Set(localizedGuides.map((guide) => guide.categoryKey))].m
     ? "面向科研计算、分子模拟、机器学习原子势、期刊审稿返修和出版图件的双语实操技术指南。"
     : "Practical bilingual guides for scientific computing, molecular simulation, machine-learning interatomic potentials, peer review, manuscript revision, and publication figures."}
 >
-  <main class="guides-index">
+  <div class="guides-index">
     <div class="guide-container">
       <nav class="guide-breadcrumbs" aria-label={isZh ? "面包屑导航" : "Breadcrumb"}>
         <a href={prefix || "/"}>{isZh ? "首页" : "Home"}</a>
@@ -75,5 +75,5 @@ const groups = [...new Set(localizedGuides.map((guide) => guide.categoryKey))].m
           : "These guides provide general diagnostic frameworks. They do not replace model validation for a specific system, the manual for the installed software version, journal submission instructions, or the authors' responsibility for scientific claims."}</p>
       </section>
     </div>
-  </main>
+  </div>
 </BaseLayout>
