@@ -10,6 +10,10 @@ interface Props {
   eyebrow?: string;
   noIndex?: boolean;
   locale?: "en" | "zh";
+  keywords?: string[];
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 const {
@@ -17,6 +21,10 @@ const {
   description = site.description,
   noIndex: noIndexProp = false,
   locale: localeProp,
+  keywords = [],
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
 
 const locale: "en" | "zh" = localeProp ?? (Astro.url.pathname === "/zh" || Astro.url.pathname.startsWith("/zh/") ? "zh" : "en");
@@ -39,6 +47,7 @@ const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101c2c" />
     <meta name="description" content={description} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
     {googleSiteVerification && !noIndex && <meta name="google-site-verification" content={googleSiteVerification} />}
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
@@ -46,12 +55,14 @@ const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";
     {chineseUrl && <link rel="alternate" hreflang="zh-CN" href={chineseUrl} />}
     {englishUrl && <link rel="alternate" hreflang="x-default" href={englishUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={locale === "zh" ? "zh_CN" : "en_US"} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    {ogType === "article" && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === "article" && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <title>{pageTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify({
