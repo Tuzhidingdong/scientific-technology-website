@@ -1,28 +1,83 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
+import { services } from "@/data/services";
 ---
-<BaseLayout title="Collaboration with Aequo" description="Choose how to work with Aequo: adopt existing tools, co-build professional capabilities into your own agents, or engage specialist support for a scoped scientific or engineering task.">
-  <section class="page-hero page-hero--compact"><div class="container">
-    <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Collaboration</span></div>
-    <div class="page-hero-grid"><div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> COLLABORATION / WORK WITH AEQUO</div><h1>Choose the support<br/><em>your work needs.</em></h1></div><p>Some users need a reusable tool. Others need help equipping an existing Agent, integrating a workflow, or getting specialist input on a defined problem. The scope should fit the need—not the other way around.</p></div>
-  </div></section>
-  <section class="section"><div class="container">
-    <SectionHeading eyebrow="THREE WAYS TO WORK TOGETHER" title="From independent use to <em>joint capability building.</em>" text="You do not need to purchase an entire research lifecycle. Start with a self-contained component, expand it later, or request direct expert involvement when the task calls for it." />
-    <div class="collaboration-grid">
-      <article class="collaboration-card"><span>01 / ADOPT</span><h3>Use existing assets</h3><p>Start with an available software package, workflow, Skill, or framework. Review its current status, prerequisites, licence, and boundaries before adopting it in your environment.</p><ul><li>Public software and tools</li><li>Reusable workflows and templates</li><li>Documented inputs and outputs</li></ul><a class="text-link" href="/products/">Explore products <span>→</span></a></article>
-      <article class="collaboration-card"><span>02 / CO-BUILD</span><h3>Equip your own Agent</h3><p>Work with Aequo to turn a particular domain task into a capability your Agent can use, with the knowledge, methods, tools, workflow, and validation your context requires.</p><ul><li>Custom knowledge and Skills</li><li>Tools and workflow integration</li><li>Testing, documentation, and handover</li></ul><a class="text-link" href="/enablement/">Explore Agent Enablement <span>→</span></a></article>
-      <article class="collaboration-card"><span>03 / SPECIALIST SUPPORT</span><h3>Bring in expert work</h3><p>When direct professional input is more appropriate, discuss a bounded scientific or engineering engagement. This is an optional collaboration mode—not the definition of Aequo's core purpose.</p><ul><li>Method and model assessment</li><li>Scoped computation or analysis</li><li>Industrial data and workflow advice</li></ul><a class="text-link" href="/contact/">Discuss a scoped task <span>→</span></a></article>
+<BaseLayout title="Specialist Support and Collaboration with Aequo" description="Choose a collaboration model or request specialist support for custom quantum-chemical calculations, scientific editing, and peer-review revisions.">
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Collaboration</span></div>
+      <div class="page-hero-grid">
+        <div><div class="hero-eyebrow"><span class="eyebrow-dot"></span> COLLABORATION / WORK WITH AEQUO</div><h1>Choose the support<br/><em>your work needs.</em></h1></div>
+        <p>Use an existing asset, co-build a capability for your own Agent, or bring in a specialist for a clearly scoped scientific or manuscript task. The engagement should fit the evidence and the work—not a preset package.</p>
+      </div>
     </div>
-  </div></section>
-  <section class="section section-stack"><div class="container">
-    <SectionHeading eyebrow="HOW WE SCOPE WORK" title="Start from the user's capability gap, <em>not a preset package.</em>" text="Before proposing work, we clarify what the user wants their Agent or team to achieve and what is already available." />
-    <div class="process-grid">
-      <div><span>01</span><h3>Need</h3><p>Define the task, desired output, users, and the reason current tools or agents are insufficient.</p></div>
-      <div><span>02</span><h3>Context</h3><p>Review the user's Agent environment, data, software, access permissions, and constraints.</p></div>
-      <div><span>03</span><h3>Scope</h3><p>Agree on reusable assets, integration boundaries, tests, deliverables, and human review points.</p></div>
-      <div><span>04</span><h3>Transfer</h3><p>Document what was built, how to use it, known limitations, and how the user can extend it.</p></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="THREE WAYS TO WORK TOGETHER" title="From independent use to <em>specialist involvement.</em>" text="You do not need to purchase an entire research lifecycle. Start with a self-contained component, build a reusable capability, or request direct professional input for a defined task." />
+      <div class="collaboration-grid">
+        <article class="collaboration-card">
+          <span>01 / ADOPT</span><h3>Use existing assets</h3>
+          <p>Start with available software, workflows, Skills, or frameworks. Review their current status, prerequisites, licence, and boundaries before adopting them.</p>
+          <ul><li>Public software and tools</li><li>Reusable workflows and templates</li><li>Documented inputs and outputs</li></ul>
+          <a class="text-link" href="/products/">Explore products <span>→</span></a>
+        </article>
+        <article class="collaboration-card">
+          <span>02 / CO-BUILD</span><h3>Equip your own Agent</h3>
+          <p>Turn a domain task into a capability your Agent can use, with the knowledge, methods, tools, workflow, and validation your context requires.</p>
+          <ul><li>Custom knowledge and Skills</li><li>Tools and workflow integration</li><li>Testing, documentation, and handover</li></ul>
+          <a class="text-link" href="/enablement/">Explore Agent Enablement <span>→</span></a>
+        </article>
+        <article class="collaboration-card collaboration-card--specialist">
+          <span>03 / SPECIALIST SUPPORT</span><h3>Bring in expert work</h3>
+          <p>Choose a focused computational or manuscript engagement. Scope, assumptions, deliverables, and author or researcher review points are agreed before work begins.</p>
+          <ul><li>Custom quantum-chemical calculations</li><li>Deep scientific editing and peer-review revisions</li><li>Evidence-led technical handover</li></ul>
+          <a class="text-link" href="#specialist-support">Explore specialist support <span>↓</span></a>
+        </article>
+      </div>
     </div>
-  </div></section>
-  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">TEACH THE METHOD. KEEP THE CAPABILITY.</span><h2>Build something your team<br/><em>can keep using.</em></h2><p>Tell us what your Agent should be able to do and what it already has.</p></div><a class="button button-outline-light" href="/contact/">Start a conversation <span>↗</span></a></div></section>
+  </section>
+
+  <section class="section specialist-section" id="specialist-support">
+    <div class="container">
+      <SectionHeading eyebrow="SPECIALIST SUPPORT / TWO CLEAR SERVICE LINES" title="Professional input for <em>specific, reviewable work.</em>" text="These services are optional, scoped engagements. Each starts with a review of the available material and a clear agreement on what can be established from the evidence." />
+      <div class="specialist-support-grid">
+        {services.map((service) => (
+          <article class="specialist-support-card">
+            <div class="specialist-card-heading">
+              <span class="specialist-number">{service.number}</span>
+              <span class="specialist-eyebrow">{service.eyebrow}</span>
+            </div>
+            <h3>{service.title}</h3>
+            <p class="specialist-summary">{service.summary}</p>
+            <div class="specialist-detail-grid">
+              <div><h4>Scope may include</h4><ul>{service.scope.map((item) => <li>{item}</li>)}</ul></div>
+              <div><h4>Possible deliverables</h4><ul>{service.deliverables.map((item) => <li>{item}</li>)}</ul></div>
+            </div>
+            <div class="specialist-card-actions">
+              <a class="button button-primary" href={service.ctaHref}>{service.ctaLabel} <span>↗</span></a>
+              <a class="text-link" href={service.guideHref}>{service.guideLabel} <span>→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="specialist-boundary-note">Scientific claims, data interpretation, and final manuscript content remain subject to researcher or author review. Editing does not replace missing evidence and no calculation outcome, publication, or acceptance decision is guaranteed.</p>
+    </div>
+  </section>
+
+  <section class="section section-stack">
+    <div class="container">
+      <SectionHeading eyebrow="HOW WE SCOPE WORK" title="Start from the capability gap, <em>not a fixed package.</em>" text="Before proposing work, we clarify the objective, available evidence, technical environment, and the decisions the work needs to support." />
+      <div class="process-grid">
+        <div><span>01</span><h3>Need</h3><p>Define the question, intended output, audience, and why current tools or methods are insufficient.</p></div>
+        <div><span>02</span><h3>Context</h3><p>Review structures, data, manuscript versions, software, access permissions, and constraints.</p></div>
+        <div><span>03</span><h3>Scope</h3><p>Agree on assumptions, methods, deliverables, validation, limitations, and human review points.</p></div>
+        <div><span>04</span><h3>Transfer</h3><p>Document what was done, how to evaluate it, known limitations, and how the work can be continued.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-cta"><div class="container dark-cta-inner"><div><span class="section-kicker section-kicker--light">TEACH THE METHOD. KEEP THE CAPABILITY.</span><h2>Build something your team<br/><em>can keep using.</em></h2><p>Tell us what you need to establish and what evidence or material is already available.</p></div><a class="button button-outline-light" href="/contact/">Start a conversation <span>↗</span></a></div></section>
 </BaseLayout>

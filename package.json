@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/generate-sitemap.mjs && node scripts/validate-seo.mjs && node scripts/validate-internal-links.mjs",
+    "build": "astro check && astro build && node scripts/generate-sitemap.mjs && node scripts/validate-seo.mjs && node scripts/validate-internal-links.mjs && node scripts/validate-guides.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "build:static": "astro build && node scripts/generate-sitemap.mjs && node scripts/validate-seo.mjs && node scripts/validate-internal-links.mjs",
-    "validate:links": "node scripts/validate-internal-links.mjs"
+    "build:static": "astro build && node scripts/generate-sitemap.mjs && node scripts/validate-seo.mjs && node scripts/validate-internal-links.mjs && node scripts/validate-guides.mjs",
+    "validate:links": "node scripts/validate-internal-links.mjs",
+    "validate:guides": "node scripts/validate-guides.mjs"
   },
   "dependencies": {
     "astro": "^7.4.7"

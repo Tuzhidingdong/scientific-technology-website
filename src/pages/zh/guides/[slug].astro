@@ -1,0 +1,15 @@
+---
+import { getCollection } from "astro:content";
+import GuideDetail from "@/components/GuideDetail.astro";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides", ({ data }) => data.lang === "zh" && data.status === "published");
+  return guides.map((guide) => ({
+    params: { slug: guide.data.routeSlug },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+---
+<GuideDetail guide={guide} locale="zh" />

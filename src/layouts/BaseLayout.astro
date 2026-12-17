@@ -10,6 +10,7 @@ interface Props {
   eyebrow?: string;
   noIndex?: boolean;
   locale?: "en" | "zh";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   description = site.description,
   noIndex: noIndexProp = false,
   locale: localeProp,
+  jsonLd: jsonLdProp,
 } = Astro.props;
 
 const locale: "en" | "zh" = localeProp ?? (Astro.url.pathname === "/zh" || Astro.url.pathname.startsWith("/zh/") ? "zh" : "en");
@@ -31,6 +33,18 @@ const ogImage = site.url ? new URL(site.defaultOgImage, site.url).toString() : s
 const noIndex = noIndexProp || !site.url;
 const googleSiteVerification = import.meta.env.GOOGLE_SITE_VERIFICATION?.trim();
 const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  alternateName: site.nameZh,
+  description,
+  url: site.url || undefined,
+  sameAs: [site.social.github],
+  availableLanguage: ["English", "Chinese"],
+};
+const pageJsonLd = Array.isArray(jsonLdProp) ? jsonLdProp : (jsonLdProp ? [jsonLdProp] : []);
+const safeJsonLd = (value: Record<string, unknown>) => JSON.stringify(value).replaceAll("<", "\\u003c");
 ---
 <!doctype html>
 <html lang={locale === "zh" ? "zh-CN" : "en"}>
@@ -54,16 +68,8 @@ const skipLabel = locale === "zh" ? "跳转至正文" : "Skip to content";
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{pageTitle}</title>
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: site.name,
-      alternateName: site.nameZh,
-      description,
-      url: site.url || undefined,
-      sameAs: [site.social.github],
-      availableLanguage: ["English", "Chinese"],
-    })} />
+    <script type="application/ld+json" set:html={safeJsonLd(organizationJsonLd)} />
+    {pageJsonLd.map((item) => <script type="application/ld+json" set:html={safeJsonLd(item)} />)}
   </head>
   <body>
     <a class="skip-link" href="#main">{skipLabel}</a>
