@@ -20,6 +20,7 @@ export const site = {
     { label: "Expertise", href: "/technology/" },
     { label: "Agent Enablement", href: "/enablement/" },
     { label: "Products", href: "/products/" },
+    { label: "Guides", href: "/guides/" },
     { label: "Applications", href: "/applications/" },
     { label: "Collaboration", href: "/services/" },
   ],
