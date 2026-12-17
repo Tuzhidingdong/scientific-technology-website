@@ -25,6 +25,9 @@ function escapeHtml(value: string): string {
 }
 
 export async function onRequestPost({ request, env }: PagesContext): Promise<Response> {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 8_192) return jsonResponse({ error: "request_too_large" }, 413);
+
   if (!isSameOrigin(request)) {
     return jsonResponse({ error: "origin_not_allowed" }, 403);
   }

@@ -380,7 +380,6 @@ const copy = zh
     }
 
     function errorMessage(code?: string): string {
-      const data = root?.dataset;
       if (locale === "zh") {
         const mapped: Record<string, string> = {
           rate_limited: "提交过于频繁，请稍后再试。",
@@ -472,7 +471,7 @@ const copy = zh
         if (diagnoseStatus) diagnoseStatus.textContent = messages.captcha;
         return;
       }
-      const formData = new FormData(diagnoseForm);
+      const formData = new FormData(event.currentTarget as HTMLFormElement);
       const text = String(formData.get("text") ?? "").trim();
       const track = String(formData.get("track") ?? "");
       if (diagnoseButton) diagnoseButton.disabled = true;
@@ -528,7 +527,7 @@ const copy = zh
         if (leadStatus) leadStatus.textContent = messages.captcha;
         return;
       }
-      const formData = new FormData(leadForm);
+      const formData = new FormData(event.currentTarget as HTMLFormElement);
       if (leadButton) leadButton.disabled = true;
       if (leadStatus) leadStatus.textContent = messages.leadLoading;
 

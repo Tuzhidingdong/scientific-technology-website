@@ -6,6 +6,7 @@ import {
   isRecord,
   isTrack,
   jsonResponse,
+  verifyTurnstile,
   type DiagnosisSnapshot,
   type PagesContext,
 } from "../_lib/diagnostics";
@@ -13,6 +14,9 @@ import {
 const MAX_TEXT_LENGTH = 12_000;
 
 export async function onRequestPost({ request, env }: PagesContext): Promise<Response> {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 50_000) return jsonResponse({ error: "request_too_large" }, 413);
+
   if (!isSameOrigin(request)) {
     return jsonResponse({ error: "origin_not_allowed" }, 403);
   }
@@ -54,7 +58,6 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
       );
     }
 
-    const { verifyTurnstile } = await import("../_lib/diagnostics");
     const verified = await verifyTurnstile(request, env, token, "diagnose");
     if (!verified) return jsonResponse({ error: "turnstile_failed" }, 403);
 
