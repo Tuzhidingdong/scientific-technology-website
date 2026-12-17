@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/generate-sitemap.mjs && node scripts/validate-seo.mjs && node scripts/validate-internal-links.mjs",
+    "build": "npm run check && astro build && node scripts/generate-sitemap.mjs && node scripts/validate-seo.mjs && node scripts/validate-internal-links.mjs",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro check && npm run check:functions",
     "build:static": "astro build && node scripts/generate-sitemap.mjs && node scripts/validate-seo.mjs && node scripts/validate-internal-links.mjs",
-    "validate:links": "node scripts/validate-internal-links.mjs"
+    "validate:links": "node scripts/validate-internal-links.mjs",
+    "check:functions": "tsc --noEmit --project functions/tsconfig.json"
   },
   "dependencies": {
     "astro": "^7.4.7"
