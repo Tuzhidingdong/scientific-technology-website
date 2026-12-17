@@ -1,0 +1,79 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import guides from "@/data/guides.json";
+import "@/styles/guides.css";
+
+interface Props { locale: "en" | "zh"; }
+const { locale } = Astro.props as Props;
+const isZh = locale === "zh";
+const prefix = isZh ? "/zh" : "";
+const localizedGuides = guides.filter((guide) => guide.locale === locale);
+const groups = [...new Set(localizedGuides.map((guide) => guide.categoryKey))].map((key) => ({
+  key,
+  title: localizedGuides.find((guide) => guide.categoryKey === key)?.category ?? key,
+  items: localizedGuides.filter((guide) => guide.categoryKey === key),
+}));
+---
+<BaseLayout
+  locale={locale}
+  title={isZh ? "科研计算与论文返修技术指南" : "Scientific Computing and Manuscript Guides"}
+  description={isZh
+    ? "面向科研计算、分子模拟、机器学习原子势、期刊审稿返修和出版图件的双语实操技术指南。"
+    : "Practical bilingual guides for scientific computing, molecular simulation, machine-learning interatomic potentials, peer review, manuscript revision, and publication figures."}
+>
+  <main class="guides-index">
+    <div class="guide-container">
+      <nav class="guide-breadcrumbs" aria-label={isZh ? "面包屑导航" : "Breadcrumb"}>
+        <a href={prefix || "/"}>{isZh ? "首页" : "Home"}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{isZh ? "技术指南" : "Guides"}</span>
+      </nav>
+
+      <header class="guides-index-hero">
+        <span>{isZh ? "AEQUO / 专业知识库" : "AEQUO / PRACTICAL KNOWLEDGE BASE"}</span>
+        <h1>{isZh ? "把复杂的专业问题，拆解成可执行的方法。" : "Turn difficult professional problems into actionable methods."}</h1>
+        <p>{isZh
+          ? "围绕真实科研工作流整理的技术指南：从电子结构计算与分子动力学排错，到机理补算、审稿回复和出版级图件检查。"
+          : "Technical guides grounded in real research workflows—from electronic-structure and molecular-dynamics troubleshooting to mechanistic calculations, reviewer responses, and publication-ready figures."}</p>
+        <div class="guides-index-stats">
+          <div><strong>{localizedGuides.length}</strong><small>{isZh ? "篇双语指南" : "bilingual guides"}</small></div>
+          <div><strong>{groups.length}</strong><small>{isZh ? "个专业方向" : "specialist tracks"}</small></div>
+          <div><strong>{new Set(localizedGuides.map((guide) => guide.slug)).size}</strong><small>{isZh ? "个核心主题" : "core topics"}</small></div>
+        </div>
+      </header>
+
+      <div class="guide-track-nav">
+        {groups.map((group) => <a href={`#track-${group.key}`}>{group.title} <span>{group.items.length}</span></a>)}
+      </div>
+
+      {groups.map((group) => (
+        <section class="guide-track" id={`track-${group.key}`}>
+          <div class="guide-track-heading">
+            <span>{group.key === "computational" ? "01" : "02"} / {group.key.toUpperCase()}</span>
+            <h2>{group.title}</h2>
+            <p>{group.key === "computational"
+              ? (isZh ? "电子结构、分子动力学、机器学习原子势与计算收敛。" : "Electronic structure, molecular dynamics, machine-learning potentials, and numerical convergence.")
+              : (isZh ? "机理证据、论文语言、审稿返修和出版图件质量控制。" : "Mechanistic evidence, scientific writing, peer review, and publication artwork quality.")}</p>
+          </div>
+          <div class="guide-card-grid">
+            {group.items.map((guide) => (
+              <a class="guide-index-card" href={`${prefix}/guides/${guide.slug}/`}>
+                <div class="guide-index-card-meta"><span>{guide.category}</span><small>{guide.readingMinutes} {isZh ? "分钟" : "min"}</small></div>
+                <h3>{guide.title}</h3>
+                <p>{guide.summary}</p>
+                <strong>{isZh ? "阅读指南" : "Read guide"} <span aria-hidden="true">→</span></strong>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section class="guides-disclaimer">
+        <strong>{isZh ? "适用边界" : "Scope and limitations"}</strong>
+        <p>{isZh
+          ? "指南提供通用排查框架，不替代具体体系的模型验证、软件版本手册、期刊投稿规范或作者对科学结论的责任。涉及计算参数时，应以实际体系和安装版本为准。"
+          : "These guides provide general diagnostic frameworks. They do not replace model validation for a specific system, the manual for the installed software version, journal submission instructions, or the authors' responsibility for scientific claims."}</p>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
